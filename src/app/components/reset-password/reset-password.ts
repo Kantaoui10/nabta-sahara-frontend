@@ -4,6 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { HttpClient } from "@angular/common/http";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
+import { AuthService } from "../../services/auth";
 
 @Component({
   selector: "app-reset-password",
@@ -23,74 +24,96 @@ import { TranslateService } from "@ngx-translate/core";
           </button>
         </div>
 
-        <h2 class="rp-title">
-          {{
-            currentLang === 'fr'
-              ? 'Nouveau mot de passe'
-              : currentLang === 'en'
-                ? 'Set New Password'
-                : 'تعيين كلمة السر الجديدة'
-          }}
-        </h2>
+        @if (!token) {
+          <h2 class="rp-title">
+            {{
+              currentLang === 'fr'
+                ? 'Lien invalide'
+                : currentLang === 'en'
+                  ? 'Invalid link'
+                  : 'رابط غير صالح'
+            }}
+          </h2>
 
-        <label class="rp-field">
-          <span>{{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email' : 'البريد الإلكتروني' }}</span>
-          <input
-            type="email"
-            [(ngModel)]="email"
-            [readonly]="!!emailFromLink"
-            [placeholder]="currentLang === 'fr' ? 'Votre e-mail' : currentLang === 'en' ? 'Your email' : 'بريدك الإلكتروني'"
-          />
-        </label>
+          <p class="rp-note">
+            {{
+              currentLang === 'fr'
+                ? 'Ce lien est incomplet ou expiré. Demandez un nouveau lien depuis la page de connexion via « Mot de passe oublié ? ».'
+                : currentLang === 'en'
+                  ? 'This link is incomplete or has expired. Request a new one from the login page via "Forgot password?".'
+                  : 'هذا الرابط غير مكتمل أو منتهي الصلاحية. اطلب رابطاً جديداً من صفحة تسجيل الدخول عبر «نسيت كلمة السر؟».'
+            }}
+          </p>
+        } @else {
+          <h2 class="rp-title">
+            {{
+              currentLang === 'fr'
+                ? 'Nouveau mot de passe'
+                : currentLang === 'en'
+                  ? 'Set New Password'
+                  : 'تعيين كلمة السر الجديدة'
+            }}
+          </h2>
 
-        <label class="rp-field">
-          <span>{{ currentLang === 'fr' ? 'Nouveau mot de passe' : currentLang === 'en' ? 'New Password' : 'كلمة السر الجديدة' }}</span>
-          <div class="rp-input-wrap">
+          <label class="rp-field">
+            <span>{{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email' : 'البريد الإلكتروني' }}</span>
             <input
-              [type]="showNewPassword ? 'text' : 'password'"
-              [(ngModel)]="newPassword"
-              [placeholder]="currentLang === 'fr' ? 'Minimum 6 caractères' : currentLang === 'en' ? 'At least 6 characters' : '6 أحرف على الأقل'"
+              type="email"
+              [(ngModel)]="email"
+              [readonly]="!!emailFromLink"
+              [placeholder]="currentLang === 'fr' ? 'Votre e-mail' : currentLang === 'en' ? 'Your email' : 'بريدك الإلكتروني'"
             />
-            <button type="button" class="rp-eye-btn" (click)="showNewPassword = !showNewPassword">
-              {{
-                showNewPassword
-                  ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء')
-                  : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار')
-              }}
-            </button>
-          </div>
-        </label>
+          </label>
 
-        <label class="rp-field">
-          <span>{{ currentLang === 'fr' ? 'Confirmer le mot de passe' : currentLang === 'en' ? 'Confirm Password' : 'تأكيد كلمة السر' }}</span>
-          <div class="rp-input-wrap">
-            <input
-              [type]="showConfirmPassword ? 'text' : 'password'"
-              [(ngModel)]="confirmPassword"
-              [placeholder]="currentLang === 'fr' ? 'Répétez le mot de passe' : currentLang === 'en' ? 'Repeat password' : 'أعد إدخال كلمة السر'"
-            />
-            <button type="button" class="rp-eye-btn" (click)="showConfirmPassword = !showConfirmPassword">
-              {{
-                showConfirmPassword
-                  ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء')
-                  : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار')
-              }}
-            </button>
-          </div>
-        </label>
+          <label class="rp-field">
+            <span>{{ currentLang === 'fr' ? 'Nouveau mot de passe' : currentLang === 'en' ? 'New Password' : 'كلمة السر الجديدة' }}</span>
+            <div class="rp-input-wrap">
+              <input
+                [type]="showNewPassword ? 'text' : 'password'"
+                [(ngModel)]="newPassword"
+                [placeholder]="currentLang === 'fr' ? 'Minimum 6 caractères' : currentLang === 'en' ? 'At least 6 characters' : '6 أحرف على الأقل'"
+              />
+              <button type="button" class="rp-eye-btn" (click)="showNewPassword = !showNewPassword">
+                {{
+                  showNewPassword
+                    ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء')
+                    : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار')
+                }}
+              </button>
+            </div>
+          </label>
 
-        <button
-          type="button"
-          class="rp-submit-btn"
-          (click)="saveNewPassword()"
-          [disabled]="loading"
-        >
-          {{
-            loading
-              ? (currentLang === 'fr' ? 'Enregistrement...' : currentLang === 'en' ? 'Saving...' : 'جاري الحفظ...')
-              : (currentLang === 'fr' ? 'Enregistrer le mot de passe' : currentLang === 'en' ? 'Save Password' : 'حفظ كلمة السر')
-          }}
-        </button>
+          <label class="rp-field">
+            <span>{{ currentLang === 'fr' ? 'Confirmer le mot de passe' : currentLang === 'en' ? 'Confirm Password' : 'تأكيد كلمة السر' }}</span>
+            <div class="rp-input-wrap">
+              <input
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                [(ngModel)]="confirmPassword"
+                [placeholder]="currentLang === 'fr' ? 'Répétez le mot de passe' : currentLang === 'en' ? 'Repeat password' : 'أعد إدخال كلمة السر'"
+              />
+              <button type="button" class="rp-eye-btn" (click)="showConfirmPassword = !showConfirmPassword">
+                {{
+                  showConfirmPassword
+                    ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء')
+                    : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار')
+                }}
+              </button>
+            </div>
+          </label>
+
+          <button
+            type="button"
+            class="rp-submit-btn"
+            (click)="saveNewPassword()"
+            [disabled]="loading"
+          >
+            {{
+              loading
+                ? (currentLang === 'fr' ? 'Enregistrement...' : currentLang === 'en' ? 'Saving...' : 'جاري الحفظ...')
+                : (currentLang === 'fr' ? 'Enregistrer le mot de passe' : currentLang === 'en' ? 'Save Password' : 'حفظ كلمة السر')
+            }}
+          </button>
+        }
 
         @if (message) {
           <p class="rp-msg" [class.rp-err]="isError">{{ message }}</p>
@@ -168,6 +191,11 @@ import { TranslateService } from "@ngx-translate/core";
       margin: 0;
       font-size: 20px;
       font-weight: 700;
+    }
+    .rp-note {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
     }
     .rp-field {
       display: grid;
@@ -256,6 +284,7 @@ export class ResetPassword implements OnInit {
   private router = inject(Router);
   private http = inject(HttpClient);
   private translate = inject(TranslateService);
+  private authService = inject(AuthService);
   private ngZone = inject(NgZone);
   private cdr = inject(ChangeDetectorRef);
 
@@ -312,6 +341,12 @@ export class ResetPassword implements OnInit {
     const cleanPass = this.newPassword;
     const cleanConfirm = this.confirmPassword;
 
+    if (!this.token) {
+      this.isError = true;
+      this.message = this.invalidLinkMessage();
+      return;
+    }
+
     if (!cleanEmail || cleanPass.length < 6) {
       this.isError = true;
       this.message =
@@ -343,15 +378,13 @@ export class ResetPassword implements OnInit {
       .post("http://localhost:8080/api/auth/reset-password", {
         email: cleanEmail,
         newPassword: cleanPass,
-        token: this.token || null,
+        token: this.token,
       })
       .subscribe({
         next: () => {
           this.ngZone.run(() => {
-            try {
-              localStorage.removeItem("nabta_sahara_user");
-              sessionStorage.clear();
-            } catch {}
+            // The server revoked every session of this user; drop any local one too.
+            this.authService.clearSession();
             this.loading = false;
             this.isError = false;
             this.message =
@@ -373,12 +406,8 @@ export class ResetPassword implements OnInit {
             this.loading = false;
             this.isError = true;
             this.message =
-              err?.status === 404
-                ? this.currentLang === "fr"
-                  ? "Aucun compte trouvé avec cet e-mail."
-                  : this.currentLang === "en"
-                    ? "No account found with this email."
-                    : "لا يوجد حساب بهذا البريد الإلكتروني في قاعدة البيانات."
+              err?.status === 400
+                ? this.invalidLinkMessage()
                 : this.currentLang === "fr"
                   ? "Échec de la mise à jour du mot de passe."
                   : this.currentLang === "en"
@@ -388,5 +417,13 @@ export class ResetPassword implements OnInit {
           });
         },
       });
+  }
+
+  private invalidLinkMessage(): string {
+    return this.currentLang === "fr"
+      ? "Le lien de réinitialisation est invalide ou expiré (30 minutes). Demandez-en un nouveau."
+      : this.currentLang === "en"
+        ? "The reset link is invalid or has expired (30 minutes). Please request a new one."
+        : "رابط إعادة التعيين غير صالح أو انتهت صلاحيته (30 دقيقة). اطلب رابطاً جديداً.";
   }
 }

@@ -175,12 +175,4 @@ export class Login implements OnInit {
       },
     });
   }
-
-  goToResetPage(event?: Event): void {
-    if (event) event.preventDefault();
-    const target = (this.resetEmail || this.email || "").trim();
-    this.router.navigate(["/reset-password"], {
-      queryParams: target ? { email: target } : {},
-    });
-  }
 }

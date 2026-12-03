@@ -1,5 +1,5 @@
 import { Injectable, inject, signal, computed } from "@angular/core";
-import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
 import { Observable, of, catchError, map, timeout } from "rxjs";
 import { AuthUser, LoginPayload, RegisterPayload } from "../models/auth.model";
 
@@ -86,7 +86,33 @@ export class AuthService {
     );
   }
 
+  /**
+   * Revokes the session on the server (best effort), then clears it locally.
+   * The local session is cleared immediately even if the server is unreachable.
+   */
   logout(): void {
+    const token = this.currentUserSignal()?.token;
+
+    if (token) {
+      this.http
+        .post("/api/auth/logout", null, {
+          headers: new HttpHeaders({ Authorization: `Bearer ${token}` }),
+        })
+        .pipe(
+          timeout(5000),
+          catchError(() => of(null)),
+        )
+        .subscribe();
+    }
+
+    this.clearSession();
+  }
+
+  /**
+   * Clears the local session only (no server call).
+   * Used by the HTTP interceptor on 401 and after a password reset.
+   */
+  clearSession(): void {
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     this.currentUserSignal.set(null);
   }
