@@ -1,0 +1,105 @@
+<div class="auth-shell">
+  <aside class="auth-brand-side" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+    <div class="brand-logo">
+      <span class="brand-mark">🌱</span>
+      <span>Nabta Sahara</span>
+    </div>
+    <div class="brand-copy">
+      <h2>
+        {{
+          currentLang === 'fr'
+            ? 'Créez votre espace agricole personnalisé'
+            : currentLang === 'en'
+              ? 'Create Your Personal Farm Workspace'
+              : 'أنشئ حسابك الخاص لإدارة أراضيك الزراعية'
+        }}
+      </h2>
+      <p>
+        {{
+          currentLang === 'fr'
+            ? 'Vos parcelles, vos relevés d’irrigation et vos recommandations sont sauvegardés dans votre compte.'
+            : currentLang === 'en'
+              ? 'Your plots, irrigation records, and smart recommendations are securely tied to your account.'
+              : 'تُحفظ أراضيك وسجلات الري والتوصيات الذكية بشكل مستقل وآمن داخل حسابك في قاعدة البيانات.'
+        }}
+      </p>
+      <ul class="brand-points">
+        <li>{{ currentLang === 'fr' ? 'Espace dédié par agriculteur' : currentLang === 'en' ? 'Dedicated workspace per farmer' : 'مساحة عمل مستقلة لكل مزارع' }}</li>
+        <li>{{ currentLang === 'fr' ? 'Interface multilingue (AR / FR / EN)' : currentLang === 'en' ? 'Multilingual interface (AR / FR / EN)' : 'دعم كامل للعربية والفرنسية والإنجليزية' }}</li>
+        <li>{{ currentLang === 'fr' ? 'Mode clair et sombre' : currentLang === 'en' ? 'Light & dark theme support' : 'تصميم متجاوب مع الوضع النهاري والداكن' }}</li>
+      </ul>
+    </div>
+    <div class="brand-foot">Nabta Sahara • Smart Agriculture</div>
+  </aside>
+
+  <main class="auth-form-side" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+    <div class="auth-topbar">
+      <button type="button" class="theme-pill" (click)="toggleTheme()">
+        {{ isDark ? (currentLang === 'fr' ? '☀️ Clair' : currentLang === 'en' ? '☀️ Light' : '☀️ نهاري') : (currentLang === 'fr' ? '🌙 Sombre' : currentLang === 'en' ? '🌙 Dark' : '🌙 داكن') }}
+      </button>
+      <div class="lang-group">
+        <button type="button" class="lang-pill" [class.active]="currentLang === 'ar'" (click)="setLang('ar')">العربية</button>
+        <button type="button" class="lang-pill" [class.active]="currentLang === 'fr'" (click)="setLang('fr')">Français</button>
+        <button type="button" class="lang-pill" [class.active]="currentLang === 'en'" (click)="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <div class="auth-box">
+      <h1>{{ currentLang === 'fr' ? 'Inscription' : currentLang === 'en' ? 'Create Account' : 'إنشاء حساب جديد' }}</h1>
+      <p class="auth-sub">
+        {{
+          currentLang === 'fr'
+            ? 'Renseignez vos informations pour démarrer.'
+            : currentLang === 'en'
+              ? 'Fill in your details to get started.'
+              : 'أدخل بياناتك لإنشاء حسابك والبدء في إدارة مزرعتك.'
+        }}
+      </p>
+
+      @if (errorMessage) {
+        <div class="auth-alert" role="alert">{{ errorMessage }}</div>
+      }
+
+      <form class="auth-form" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="regName">{{ currentLang === 'fr' ? 'Nom complet' : currentLang === 'en' ? 'Full Name' : 'الاسم الكامل' }}</label>
+          <input id="regName" type="text" name="fullName" [(ngModel)]="fullName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regFarm">{{ currentLang === 'fr' ? 'Exploitation / Région (optionnel)' : currentLang === 'en' ? 'Farm / Region (Optional)' : 'اسم المزرعة أو المنطقة (اختياري)' }}</label>
+          <input id="regFarm" type="text" name="farmName" [(ngModel)]="farmName" />
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">{{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email Address' : 'البريد الإلكتروني' }}</label>
+          <input id="regEmail" type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="regPass">{{ currentLang === 'fr' ? 'Mot de passe' : currentLang === 'en' ? 'Password' : 'كلمة المرور' }}</label>
+          <div class="password-row">
+            <input id="regPass" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+            <button type="button" class="password-toggle" (click)="showPassword = !showPassword">
+              {{ showPassword ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء') : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار') }}
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirm">{{ currentLang === 'fr' ? 'Confirmer le mot de passe' : currentLang === 'en' ? 'Confirm Password' : 'تأكيد كلمة المرور' }}</label>
+          <input id="regConfirm" [type]="showPassword ? 'text' : 'password'" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="auth-submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? '...' : (currentLang === 'fr' ? 'Créer mon compte' : currentLang === 'en' ? 'Create Account' : 'إنشاء الحساب') }}
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        {{ currentLang === 'fr' ? 'Vous avez déjà un compte ?' : currentLang === 'en' ? 'Already have an account?' : 'لديك حساب بالفعل؟' }}
+        <a routerLink="/login">{{ currentLang === 'fr' ? 'Se connecter' : currentLang === 'en' ? 'Sign in' : 'تسجيل الدخول' }}</a>
+      </p>
+    </div>
+  </main>
+</div>

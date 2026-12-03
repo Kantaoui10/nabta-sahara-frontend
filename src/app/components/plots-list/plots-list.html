@@ -1,0 +1,305 @@
+<section class="plots-page" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
+  <header class="plots-header">
+    <div class="plots-title-group">
+      <span class="plots-eyebrow">{{ t('eyebrow') }}</span>
+      <h1 class="plots-title">{{ t('title') }}</h1>
+      <p class="plots-subtitle">{{ t('subtitle') }}</p>
+    </div>
+
+    <button type="button" class="btn-add-plot" (click)="openModal()">
+      <span class="btn-plus">+</span>
+      <span>{{ t('addPlot') }}</span>
+    </button>
+  </header>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-meta">
+        <span class="stat-label">{{ t('totalPlots') }}</span>
+        <strong class="stat-value">{{ plots.length }}</strong>
+      </div>
+      <div class="stat-icon" aria-hidden="true">⌂</div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-meta">
+        <span class="stat-label">{{ t('totalArea') }}</span>
+        <strong class="stat-value">
+          <span class="stat-unit">{{ t('hectareUnit') }}</span>
+          {{ totalAreaHectares.toFixed(2) }}
+        </strong>
+      </div>
+      <div class="stat-icon" aria-hidden="true">▦</div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-meta">
+        <span class="stat-label">{{ t('cropTypes') }}</span>
+        <strong class="stat-value">{{ uniqueCropsCount }}</strong>
+      </div>
+      <div class="stat-icon" aria-hidden="true">♣</div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-meta">
+        <span class="stat-label">{{ t('irrigationSystems') }}</span>
+        <strong class="stat-value">{{ uniqueIrrigationCount }}</strong>
+      </div>
+      <div class="stat-icon" aria-hidden="true">💧</div>
+    </article>
+  </div>
+
+  <div class="filter-toolbar">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        [(ngModel)]="searchQuery"
+        [placeholder]="t('searchPlaceholder')"
+        [attr.aria-label]="t('searchPlaceholder')"
+      />
+    </div>
+
+    <div class="select-wrap">
+      <select
+        class="filter-select"
+        [(ngModel)]="selectedCrop"
+        [attr.aria-label]="t('allCrops')"
+      >
+        <option value="">{{ t('allCrops') }}</option>
+        @for (crop of availableCrops; track crop) {
+          <option [value]="crop">{{ translateCrop(crop) }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="plots-section-head">
+    <div>
+      <h2 class="section-title">{{ t('yourPlots') }}</h2>
+      <p class="section-count">{{ filteredPlots.length }} {{ t('plotWord') }}</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="state-box">
+      <p>{{ t('loading') }}</p>
+    </div>
+  } @else if (filteredPlots.length === 0) {
+    <div class="state-box">
+      <p>{{ t('emptyPlots') }}</p>
+      <button type="button" class="btn-add-plot" (click)="openModal()">
+        <span>+ {{ t('addPlot') }}</span>
+      </button>
+    </div>
+  } @else {
+    <div class="plots-grid">
+      @for (plot of filteredPlots; track plot.id ?? plot.name) {
+        <article class="plot-card">
+          <div class="plot-card-top">
+            <button
+              type="button"
+              class="btn-delete-plot"
+              (click)="requestDeletePlot(plot, $event)"
+              [title]="t('deletePlot')"
+              [attr.aria-label]="t('deletePlot')"
+            >
+              ×
+            </button>
+
+            <div class="crop-badge-icon" aria-hidden="true">🌱</div>
+          </div>
+
+          <div class="plot-card-body">
+            <h3 class="plot-name">{{ plot.name }}</h3>
+            <p class="plot-region">⌖ {{ getRegionLabel(plot.region || t('defaultRegion')) }}</p>
+
+            <div class="plot-tags">
+              <span class="crop-pill">{{ translateCrop(plot.crop) }}</span>
+              @if (getIrrigation(plot)) {
+                <span class="meta-pill">{{ translateIrrigation(getIrrigation(plot)) }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="plot-card-footer">
+            <div class="metric-item">
+              <span class="metric-label">{{ t('area') }}</span>
+              <strong class="metric-val" dir="ltr">{{ formatArea(getArea(plot)) }} m²</strong>
+            </div>
+            <div class="metric-item metric-end">
+              <span class="metric-label">{{ t('temperature') }}</span>
+              <strong class="metric-val" dir="ltr">{{ getTemp(plot) }} °C</strong>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  @if (showModal) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">{{ t('modalTitle') }}</h2>
+            <p class="modal-subtitle">{{ t('modalSubtitle') }}</p>
+          </div>
+          <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <form class="modal-body" (ngSubmit)="savePlot()">
+          <div class="form-field">
+            <label for="plotName">{{ t('plotName') }}</label>
+            <input
+              id="plotName"
+              type="text"
+              name="plotName"
+              [(ngModel)]="form.name"
+              [placeholder]="t('plotNamePlaceholder')"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="plotRegion">{{ t('region') }}</label>
+            <div class="select-wrap">
+              <select
+                id="plotRegion"
+                name="plotRegion"
+                [(ngModel)]="form.region" (ngModelChange)="onRegionChange($event)"
+                [attr.aria-label]="t('region')"
+              >
+                @for (reg of regionOptions; track reg.value) {
+                  <option [value]="reg.value">{{ getRegionLabel(reg.value) }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="plotArea">{{ t('areaSqm') }}</label>
+              <input
+                id="plotArea"
+                type="number"
+                min="1"
+                step="any"
+                name="plotArea"
+                [(ngModel)]="areaInput"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="plotCrop">{{ t('crop') }}</label>
+              <div class="select-wrap">
+                <select id="plotCrop" name="plotCrop" [(ngModel)]="form.crop" (ngModelChange)="onCropChange($event)">
+                  <option value="Wheat">{{ translateCrop('Wheat') }}</option>
+                  <option value="Dates">{{ translateCrop('Dates') }}</option>
+                  <option value="Tomato">{{ translateCrop('Tomato') }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="plotIrrigation">{{ t('irrigationType') }}</label>
+              <div class="select-wrap">
+                <select id="plotIrrigation" name="plotIrrigation" [(ngModel)]="irrigationInput">
+                  <option value="Drip">{{ translateIrrigation('Drip') }}</option>
+                  <option value="Sprinkler">{{ translateIrrigation('Sprinkler') }}</option>
+                  <option value="Surface">{{ translateIrrigation('Surface') }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="plotSoil">{{ t('soilType') }}</label>
+              <div class="select-wrap">
+                <select id="plotSoil" name="plotSoil" [(ngModel)]="soilInput">
+                  <option value="Sandy">{{ translateSoil('Sandy') }}</option>
+                  <option value="Clay">{{ translateSoil('Clay') }}</option>
+                  <option value="Loamy">{{ translateSoil('Loamy') }}</option>
+                  <option value="Sandy Loam">{{ translateSoil('Sandy Loam') }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="plotStage">{{ t('growthStage') }}</label>
+              <div class="select-wrap">
+                <select id="plotStage" name="plotStage" [(ngModel)]="stageInput">
+                  @for (stage of availableGrowthStages; track stage) {
+                    <option [value]="stage">{{ translateStage(stage) }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="plotTemp">{{ t('temperatureC') }}</label>
+              <input
+                id="plotTemp"
+                type="number"
+                step="0.5"
+                name="plotTemp"
+                [(ngModel)]="tempInput"
+              />
+            </div>
+          </div>
+
+          @if (formError) {
+            <p class="form-error">{{ formError }}</p>
+          }
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" (click)="closeModal()">
+              {{ t('cancel') }}
+            </button>
+            <button type="submit" class="btn-primary" [disabled]="saving">
+              {{ saving ? t('saving') : t('savePlot') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (plotToDelete) {
+    <div class="modal-backdrop" (click)="cancelDeletePlot()">
+      <div class="modal-card confirm-modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">{{ t('confirmDeleteTitle') }}</h2>
+            <p class="modal-subtitle">{{ t('confirmDeleteWarning') }}</p>
+          </div>
+          <button type="button" class="modal-close" (click)="cancelDeletePlot()" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="confirm-delete-text">
+            <bdi>{{ t('confirmDeleteMsg') }} <strong>« {{ plotToDelete.name }} »</strong>{{ isRtl ? '؟' : ' ?' }}</bdi>
+          </p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" (click)="cancelDeletePlot()" [disabled]="deleting">
+              {{ t('cancel') }}
+            </button>
+            <button type="button" class="btn-danger" (click)="confirmDeletePlot()" [disabled]="deleting">
+              {{ deleting ? t('deletingPlot') : t('confirmDeleteBtn') }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

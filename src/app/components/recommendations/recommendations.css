@@ -1,0 +1,1106 @@
+
+:host {
+  display: block;
+  color: #20352b;
+}
+
+.recommendations-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  display: block;
+  color: #36845b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #183d2c;
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.page-heading p {
+  margin: 9px 0 0;
+  color: #7b8981;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  background: #fff7e7;
+  color: #a66c18;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.demo-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #e5a333;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 19px;
+  background: #fff;
+  border: 1px solid #e9eee9;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(30, 65, 43, 0.035);
+}
+
+.summary-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-card span {
+  color: #829087;
+  font-size: 12px;
+}
+
+.summary-card strong {
+  color: #203d2d;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+}
+
+.summary-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  max-width: 23px;
+  flex: 0 0 23px;
+}
+
+.plots-icon {
+  color: #36845b;
+  background: #eaf5ee;
+}
+
+.pending-icon {
+  color: #b47b25;
+  background: #fff5e4;
+}
+
+.high-icon {
+  color: #cf5a4e;
+  background: #fff0ee;
+}
+
+.applied-icon {
+  color: #36845b;
+  background: #eaf5ee;
+}
+
+.filter-section,
+.recommendations-section {
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e9eee9;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(30, 65, 43, 0.035);
+}
+
+.filter-section {
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #244633;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  color: #89948d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.section-heading p strong {
+  color: #36845b;
+}
+
+.reset-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #e0e9e2;
+  border-radius: 9px;
+  background: #fff;
+  color: #54715f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reset-button:hover {
+  background: #f1f7f2;
+  border-color: #b9d6c1;
+}
+
+.reset-button svg {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  max-width: 16px;
+  flex: 0 0 16px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-field span {
+  color: #68796e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #e0e8e1;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfdfb;
+  color: #334b3b;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-field select:focus {
+  border-color: #64a77c;
+  box-shadow: 0 0 0 3px rgba(75, 145, 96, 0.1);
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.recommendation-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #e8eee9;
+  border-radius: 14px;
+  background: #fff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.recommendation-card:hover {
+  box-shadow: 0 7px 22px rgba(30, 65, 43, 0.07);
+  transform: translateY(-2px);
+}
+
+.dismissed-card {
+  background: #fafbfa;
+  opacity: 0.78;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.type-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #52685a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  border-radius: 10px;
+}
+
+.type-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  max-width: 19px;
+  flex: 0 0 19px;
+}
+
+.icon-heat {
+  color: #d17b35;
+  background: #fff2e7;
+}
+
+.icon-wind {
+  color: #4e8ca8;
+  background: #edf6fa;
+}
+
+.icon-rain {
+  color: #4887bb;
+  background: #edf5fc;
+}
+
+.icon-crop {
+  color: #36845b;
+  background: #eaf5ee;
+}
+
+.priority-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.priority-badge.high {
+  color: #b94c43;
+  background: #fff0ee;
+}
+
+.priority-badge.medium {
+  color: #a36c19;
+  background: #fff6e6;
+}
+
+.priority-badge.low {
+  color: #397d58;
+  background: #edf7ef;
+}
+
+.recommendation-content h3 {
+  margin: 0 0 8px;
+  color: #294b36;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.recommendation-description {
+  min-height: 43px;
+  margin: 0;
+  color: #7a8980;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.plot-information {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 15px;
+  margin: 17px 0;
+  padding: 12px 0;
+  border-top: 1px solid #edf1ed;
+  border-bottom: 1px solid #edf1ed;
+  color: #77867c;
+  font-size: 11px;
+}
+
+.plot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #345641;
+}
+
+.plot-name strong {
+  font-size: 12px;
+}
+
+.plot-name svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  max-width: 17px;
+  flex: 0 0 17px;
+}
+
+.weather-data {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.weather-data > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 7px;
+  border-radius: 9px;
+  background: #f6f9f6;
+  text-align: center;
+}
+
+.weather-data span {
+  color: #849187;
+  font-size: 10px;
+}
+
+.weather-data strong {
+  color: #355641;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.suggested-action {
+  padding: 12px 13px;
+  border-radius: 9px;
+  background: #f0f7f1;
+  border-inline-start: 3px solid #5a9c6e;
+}
+
+.suggested-action > span {
+  display: block;
+  margin-bottom: 6px;
+  color: #4a815b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.suggested-action p {
+  margin: 0;
+  color: #526e5b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.status-badge.pending {
+  color: #a36c19;
+  background: #fff6e6;
+}
+
+.status-badge.applied {
+  color: #36784e;
+  background: #eaf5ed;
+}
+
+.status-badge.dismissed {
+  color: #78827b;
+  background: #eef0ee;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+  flex: 0 0 auto;
+}
+
+.card-actions button svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  max-width: 14px;
+  flex: 0 0 14px;
+}
+
+.apply-button {
+  color: #fff;
+  background: #398557;
+}
+
+.apply-button:hover {
+  background: #2c6e46;
+}
+
+.dismiss-button {
+  color: #78847c;
+  background: #fff;
+  border-color: #e3e9e4 !important;
+}
+
+.dismiss-button:hover {
+  background: #f5f7f5;
+}
+
+.restore-button {
+  color: #397d58;
+  background: #edf7ef;
+}
+
+.irrigation-button {
+  color: #347b50;
+  background: #eff7f0;
+  border-color: #dcecdf !important;
+}
+
+.irrigation-button:hover {
+  background: #e1f0e4;
+}
+
+/* Irrigation history */
+.irrigation-history {
+  margin-top: 17px;
+  border: 1px solid #e3ece5;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #fbfdfb;
+}
+
+.irrigation-history-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 0;
+  background: #f3f8f4;
+  color: #345e42;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.irrigation-history-toggle:hover {
+  background: #eaf4ec;
+}
+
+.irrigation-history-toggle-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.irrigation-history-toggle-content > svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  max-width: 19px;
+  flex: 0 0 19px;
+  color: #4b9162;
+}
+
+.irrigation-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #e1f0e4;
+  color: #347b50;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.history-chevron {
+  display: block;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  max-width: 17px;
+  flex: 0 0 17px;
+  color: #64816c;
+  transition: transform 0.2s ease;
+}
+
+.history-chevron.expanded {
+  transform: rotate(180deg);
+}
+
+.irrigation-history-content {
+  padding: 13px;
+  border-top: 1px solid #e5eee6;
+}
+
+.irrigation-history-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.irrigation-history-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #e8efe9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.irrigation-history-summary span {
+  color: #849187;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.irrigation-history-summary strong {
+  color: #345e42;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.irrigation-history-empty {
+  padding: 17px 12px;
+  border: 1px dashed #dce8de;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+
+.irrigation-history-empty p {
+  margin: 0;
+  color: #87948b;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.irrigation-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.irrigation-record-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e7eee8;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.irrigation-record-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #eef2ee;
+}
+
+.irrigation-record-date span,
+.irrigation-record-details span {
+  color: #89958c;
+  font-size: 10px;
+}
+
+.irrigation-record-date strong {
+  color: #355641;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.irrigation-record-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.irrigation-record-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.irrigation-record-details strong {
+  color: #42634c;
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #eff6f0;
+  color: #59916a;
+}
+
+.empty-icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  max-width: 26px;
+  flex: 0 0 26px;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  color: #345641;
+  font-size: 16px;
+}
+
+.empty-state p {
+  max-width: 420px;
+  margin: 0 0 17px;
+  color: #89948d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.demo-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px 17px;
+  border: 1px solid #f0e4c8;
+  border-radius: 11px;
+  background: #fffaf0;
+  color: #8c713e;
+}
+
+.demo-disclaimer svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  max-width: 19px;
+  flex: 0 0 19px;
+  margin-top: 2px;
+}
+
+.demo-disclaimer p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .recommendations-page {
+    padding: 17px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .summary-grid {
+    gap: 10px;
+  }
+
+  .summary-card {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .summary-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .summary-card strong {
+    font-size: 21px;
+  }
+
+  .summary-card span {
+    font-size: 10px;
+  }
+
+  .filter-section,
+  .recommendations-section {
+    padding: 15px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .weather-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .irrigation-history-content {
+    padding: 10px;
+  }
+
+  .irrigation-history-summary {
+    gap: 7px;
+  }
+
+  .irrigation-history-summary > div {
+    padding: 9px;
+  }
+
+  .irrigation-record-details {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+:host-context([dir="rtl"]) .recommendation-content,
+:host-context([dir="rtl"]) .suggested-action,
+:host-context([dir="rtl"]) .demo-disclaimer {
+  text-align: right;
+}
+
+:host-context([dir="ltr"]) .recommendation-content,
+:host-context([dir="ltr"]) .suggested-action,
+:host-context([dir="ltr"]) .demo-disclaimer {
+  text-align: left;
+}
+
+
+/* 2G Recommendations Dark Mode & Polish */
+.recommendations-page {
+  padding-bottom: 96px;
+}
+
+.summary-card strong,
+.weather-data strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:host-context([data-theme="dark"]),
+:host-context(html[data-theme="dark"]) {
+  color: #eef5f0;
+}
+
+:host-context([data-theme="dark"]) .page-heading h1,
+:host-context([data-theme="dark"]) .section-heading h2,
+:host-context([data-theme="dark"]) .summary-card strong,
+:host-context([data-theme="dark"]) .recommendation-content h3,
+:host-context([data-theme="dark"]) .plot-name,
+:host-context([data-theme="dark"]) .weather-data strong,
+:host-context([data-theme="dark"]) .irrigation-history-toggle,
+:host-context([data-theme="dark"]) .irrigation-history-summary strong,
+:host-context([data-theme="dark"]) .irrigation-record-date strong,
+:host-context([data-theme="dark"]) .irrigation-record-details strong,
+:host-context([data-theme="dark"]) .empty-state h3,
+:host-context(html[data-theme="dark"]) .page-heading h1,
+:host-context(html[data-theme="dark"]) .section-heading h2,
+:host-context(html[data-theme="dark"]) .summary-card strong,
+:host-context(html[data-theme="dark"]) .recommendation-content h3,
+:host-context(html[data-theme="dark"]) .plot-name,
+:host-context(html[data-theme="dark"]) .weather-data strong,
+:host-context(html[data-theme="dark"]) .irrigation-history-toggle,
+:host-context(html[data-theme="dark"]) .irrigation-history-summary strong,
+:host-context(html[data-theme="dark"]) .irrigation-record-date strong,
+:host-context(html[data-theme="dark"]) .irrigation-record-details strong,
+:host-context(html[data-theme="dark"]) .empty-state h3 {
+  color: #eef5f0;
+}
+
+:host-context([data-theme="dark"]) .page-heading p,
+:host-context([data-theme="dark"]) .section-heading p,
+:host-context([data-theme="dark"]) .summary-card span,
+:host-context([data-theme="dark"]) .filter-field span,
+:host-context([data-theme="dark"]) .type-label,
+:host-context([data-theme="dark"]) .recommendation-description,
+:host-context([data-theme="dark"]) .plot-information,
+:host-context([data-theme="dark"]) .weather-data span,
+:host-context([data-theme="dark"]) .irrigation-history-summary span,
+:host-context([data-theme="dark"]) .irrigation-history-empty p,
+:host-context([data-theme="dark"]) .irrigation-record-date span,
+:host-context([data-theme="dark"]) .irrigation-record-details span,
+:host-context([data-theme="dark"]) .empty-state p,
+:host-context(html[data-theme="dark"]) .page-heading p,
+:host-context(html[data-theme="dark"]) .section-heading p,
+:host-context(html[data-theme="dark"]) .summary-card span,
+:host-context(html[data-theme="dark"]) .filter-field span,
+:host-context(html[data-theme="dark"]) .type-label,
+:host-context(html[data-theme="dark"]) .recommendation-description,
+:host-context(html[data-theme="dark"]) .plot-information,
+:host-context(html[data-theme="dark"]) .weather-data span,
+:host-context(html[data-theme="dark"]) .irrigation-history-summary span,
+:host-context(html[data-theme="dark"]) .irrigation-history-empty p,
+:host-context(html[data-theme="dark"]) .irrigation-record-date span,
+:host-context(html[data-theme="dark"]) .irrigation-record-details span,
+:host-context(html[data-theme="dark"]) .empty-state p {
+  color: #b7c9be;
+}
+
+:host-context([data-theme="dark"]) .eyebrow,
+:host-context([data-theme="dark"]) .section-heading p strong,
+:host-context(html[data-theme="dark"]) .eyebrow,
+:host-context(html[data-theme="dark"]) .section-heading p strong {
+  color: #6fd396;
+}
+
+:host-context([data-theme="dark"]) .summary-card,
+:host-context([data-theme="dark"]) .filter-section,
+:host-context([data-theme="dark"]) .recommendations-section,
+:host-context([data-theme="dark"]) .recommendation-card,
+:host-context(html[data-theme="dark"]) .summary-card,
+:host-context(html[data-theme="dark"]) .filter-section,
+:host-context(html[data-theme="dark"]) .recommendations-section,
+:host-context(html[data-theme="dark"]) .recommendation-card {
+  background: #15201b;
+  border-color: #2d4238;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+:host-context([data-theme="dark"]) .dismissed-card,
+:host-context(html[data-theme="dark"]) .dismissed-card {
+  background: #111a16;
+  opacity: 0.78;
+}
+
+:host-context([data-theme="dark"]) .filter-field select,
+:host-context(html[data-theme="dark"]) .filter-field select {
+  background: #0f1814;
+  color: #eef5f0;
+  border-color: #2d4238;
+}
+
+:host-context([data-theme="dark"]) .reset-button,
+:host-context([data-theme="dark"]) .dismiss-button,
+:host-context(html[data-theme="dark"]) .reset-button,
+:host-context(html[data-theme="dark"]) .dismiss-button {
+  background: #101915;
+  color: #cde0d5;
+  border-color: #2d4238 !important;
+}
+
+:host-context([data-theme="dark"]) .reset-button:hover,
+:host-context([data-theme="dark"]) .dismiss-button:hover,
+:host-context(html[data-theme="dark"]) .reset-button:hover,
+:host-context(html[data-theme="dark"]) .dismiss-button:hover {
+  background: #1b2a23;
+}
+
+:host-context([data-theme="dark"]) .plot-information,
+:host-context([data-theme="dark"]) .irrigation-record-date,
+:host-context(html[data-theme="dark"]) .plot-information,
+:host-context(html[data-theme="dark"]) .irrigation-record-date {
+  border-color: #273930;
+}
+
+:host-context([data-theme="dark"]) .weather-data > div,
+:host-context(html[data-theme="dark"]) .weather-data > div {
+  background: #101915;
+}
+
+:host-context([data-theme="dark"]) .suggested-action,
+:host-context(html[data-theme="dark"]) .suggested-action {
+  background: rgba(53, 159, 102, 0.12);
+  border-inline-start-color: #56c27e;
+}
+
+:host-context([data-theme="dark"]) .suggested-action > span,
+:host-context(html[data-theme="dark"]) .suggested-action > span {
+  color: #78d69c;
+}
+
+:host-context([data-theme="dark"]) .suggested-action p,
+:host-context(html[data-theme="dark"]) .suggested-action p {
+  color: #d6e6dc;
+}
+
+:host-context([data-theme="dark"]) .irrigation-history,
+:host-context(html[data-theme="dark"]) .irrigation-history {
+  background: #101915;
+  border-color: #273930;
+}
+
+:host-context([data-theme="dark"]) .irrigation-history-toggle,
+:host-context(html[data-theme="dark"]) .irrigation-history-toggle {
+  background: #14201a;
+}
+
+:host-context([data-theme="dark"]) .irrigation-history-summary > div,
+:host-context([data-theme="dark"]) .irrigation-history-empty,
+:host-context([data-theme="dark"]) .irrigation-record-item,
+:host-context(html[data-theme="dark"]) .irrigation-history-summary > div,
+:host-context(html[data-theme="dark"]) .irrigation-history-empty,
+:host-context(html[data-theme="dark"]) .irrigation-record-item {
+  background: #15201b;
+  border-color: #273930;
+}
+
+:host-context([data-theme="dark"]) .irrigation-history-count,
+:host-context(html[data-theme="dark"]) .irrigation-history-count {
+  background: rgba(86, 194, 126, 0.18);
+  color: #8ee5b0;
+}
+
+:host-context([data-theme="dark"]) .irrigation-button,
+:host-context([data-theme="dark"]) .restore-button,
+:host-context(html[data-theme="dark"]) .irrigation-button,
+:host-context(html[data-theme="dark"]) .restore-button {
+  background: rgba(53, 159, 102, 0.16);
+  color: #8ee5b0;
+  border-color: rgba(86, 194, 126, 0.28) !important;
+}
+
+:host-context([data-theme="dark"]) .empty-icon,
+:host-context(html[data-theme="dark"]) .empty-icon {
+  background: rgba(53, 159, 102, 0.16);
+  color: #78d69c;
+}

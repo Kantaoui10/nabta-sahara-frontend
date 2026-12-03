@@ -1,0 +1,676 @@
+<div class="dashboard-page">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="breadcrumb">
+      <span>{{ 'APP_NAME' | translate }}</span>
+      <span class="breadcrumb-separator">/</span>
+      <strong>{{ 'DASHBOARD' | translate }}</strong>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="database-badge">
+        <span class="database-dot"></span>
+        {{ 'DASHBOARD_WATER.DATABASE_DATA' | translate }}
+      </span>
+      <div class="user-avatar">NS</div>
+    </div>
+  </header>
+
+  <section class="dashboard">
+
+    <!-- Welcome -->
+    <div class="welcome-section">
+      <div>
+        <span class="eyebrow">{{ 'OVERVIEW' | translate }}</span>
+        <h1>{{ 'WELCOME' | translate }}</h1>
+        <p>{{ 'SUBTITLE' | translate }}</p>
+      </div>
+
+      <a class="primary-button" routerLink="/plots">
+        <span>＋</span>
+        {{ 'ADD_PLOT' | translate }}
+      </a>
+    </div>
+
+    <!-- Loading errors -->
+    <div class="dashboard-error" *ngIf="plotsLoadError">
+      {{ 'DASHBOARD_WATER.LOAD_PLOTS_ERROR' | translate }}
+    </div>
+
+    <div class="dashboard-error" *ngIf="recommendationsLoadError">
+      {{ 'DASHBOARD_RECOMMENDATIONS.LOAD_ERROR' | translate }}
+    </div>
+
+    <!-- General Stats -->
+    <div class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon water-icon">💧</div>
+          <span class="stat-label">{{ 'WATER_USAGE' | translate }}</span>
+        </div>
+        <div class="stat-value">
+          <bdi class="ltr-unit">{{ totalWaterLiters | number:'1.0-2' }} L</bdi>
+        </div>
+        <div class="stat-bottom">
+          <span class="status-text">
+            {{ 'DASHBOARD_WATER.ACTUAL_RECORDS' | translate }}
+          </span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon soil-icon">🌱</div>
+          <span class="stat-label">
+            {{ 'DASHBOARD_WATER.TOTAL_AREA' | translate }}
+          </span>
+        </div>
+        <div class="stat-value">
+          <bdi class="ltr-unit">{{ totalAreaM2 | number:'1.0-2' }} m²</bdi>
+        </div>
+        <div class="stat-bottom">
+          <span class="status-text">{{ 'PLOTS_REGISTERED' | translate }}</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon plot-icon">♧</div>
+          <span class="stat-label">{{ 'ACTIVE_PLOTS' | translate }}</span>
+        </div>
+        <div class="stat-value">
+          {{ activePlotsCount | number:'1.0-0' }}
+          <span>{{ 'PLOTS_UNIT' | translate }}</span>
+        </div>
+        <div class="stat-bottom">
+          <span class="status-text">{{ 'PLOTS_REGISTERED' | translate }}</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon saved-icon">⏱</div>
+          <span class="stat-label">
+            {{ 'DASHBOARD_WATER.IRRIGATION_DURATION' | translate }}
+          </span>
+        </div>
+        <div class="stat-value">
+          {{ totalIrrigationMinutes | number:'1.0-0' }} <span>{{ getDurationLabel(totalIrrigationMinutes) }}</span>
+        </div>
+        <div class="stat-bottom">
+          <span class="status-text">
+            {{ 'DASHBOARD_WATER.ACTUAL_RECORDS' | translate }}
+          </span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Irrigation Statistics -->
+    <section class="panel irrigation-statistics-panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>{{ 'DASHBOARD_WATER.IRRIGATION_STATISTICS' | translate }}</h2>
+          <p>{{ 'DASHBOARD_WATER.IRRIGATION_STATISTICS_SUBTITLE' | translate }}</p>
+        </div>
+        <span class="recommendation-icon">📊</span>
+      </div>
+
+      <!-- Total operations -->
+      <div class="irrigation-summary">
+        <div class="irrigation-summary-item">
+          <span class="summary-icon">🚿</span>
+          <div>
+            <span class="summary-label">
+              {{ 'DASHBOARD_WATER.TOTAL_OPERATIONS' | translate }}
+            </span>
+            <strong>{{ totalIrrigationOperations }}</strong>
+          </div>
+        </div>
+
+        <div class="irrigation-summary-item">
+          <span class="summary-icon">💧</span>
+          <div>
+            <span class="summary-label">
+              {{ 'DASHBOARD_WATER.TOTAL_CONSUMPTION' | translate }}
+            </span>
+            <strong><bdi class="ltr-unit">{{ totalWaterLiters | number:'1.0-2' }} L</bdi></strong>
+          </div>
+        </div>
+
+        <div class="irrigation-summary-item">
+          <span class="summary-icon">⏱</span>
+          <div>
+            <span class="summary-label">
+              {{ 'DASHBOARD_WATER.TOTAL_DURATION' | translate }}
+            </span>
+            <strong>
+              {{ totalIrrigationMinutes }} <span>{{ getDurationLabel(totalIrrigationMinutes) }}</span>
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source breakdown -->
+      <div class="source-statistics-grid">
+
+        <article class="source-stat-card manual-source">
+          <div class="source-stat-header">
+            <span class="source-stat-icon">👤</span>
+            <h3>{{ 'DASHBOARD_WATER.MANUAL_IRRIGATION' | translate }}</h3>
+          </div>
+
+          <div class="source-stat-value">
+            <bdi class="ltr-unit">{{ manualUsageStatistics.totalWaterLiters | number:'1.0-2' }} L</bdi>
+          </div>
+
+          <div class="source-stat-details">
+            <div>
+              <span>{{ 'DASHBOARD_WATER.TOTAL_OPERATIONS' | translate }}</span>
+              <strong>{{ manualUsageStatistics.totalOperations }}</strong>
+            </div>
+            <div>
+              <span>{{ 'DASHBOARD_WATER.TOTAL_DURATION' | translate }}</span>
+              <strong>
+                {{ manualUsageStatistics.totalDurationMinutes }} {{ getDurationLabel(manualUsageStatistics.totalDurationMinutes) }}
+              </strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="source-stat-card recommendation-source">
+          <div class="source-stat-header">
+            <span class="source-stat-icon">✦</span>
+            <h3>{{ 'DASHBOARD_WATER.RECOMMENDATION_IRRIGATION' | translate }}</h3>
+          </div>
+
+          <div class="source-stat-value">
+            <bdi class="ltr-unit">{{ recommendationUsageStatistics.totalWaterLiters | number:'1.0-2' }} L</bdi>
+          </div>
+
+          <div class="source-stat-details">
+            <div>
+              <span>{{ 'DASHBOARD_WATER.TOTAL_OPERATIONS' | translate }}</span>
+              <strong>{{ recommendationUsageStatistics.totalOperations }}</strong>
+            </div>
+            <div>
+              <span>{{ 'DASHBOARD_WATER.TOTAL_DURATION' | translate }}</span>
+              <strong>
+                {{ recommendationUsageStatistics.totalDurationMinutes }} {{ getDurationLabel(recommendationUsageStatistics.totalDurationMinutes) }}
+              </strong>
+            </div>
+          </div>
+
+          <small class="source-stat-note">
+            {{ 'DASHBOARD_WATER.LINKED_RECORDS_ONLY' | translate }}
+          </small>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Recommendation Statistics -->
+    <section class="panel recommendation-statistics-panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>{{ 'DASHBOARD_RECOMMENDATIONS.TITLE' | translate }}</h2>
+          <p>{{ 'DASHBOARD_RECOMMENDATIONS.SUBTITLE' | translate }}</p>
+        </div>
+        <span class="recommendation-icon">✦</span>
+      </div>
+
+      <!-- Main summary -->
+      <div class="recommendation-statistics-summary">
+
+        <div class="recommendation-total-card">
+          <div class="recommendation-total-icon">📋</div>
+          <div>
+            <span class="recommendation-stat-label">
+              {{ 'DASHBOARD_RECOMMENDATIONS.TOTAL' | translate }}
+            </span>
+            <strong>{{ totalRecommendationsCount }}</strong>
+          </div>
+        </div>
+
+        <div class="recommendation-applied-card">
+          <div class="recommendation-applied-heading">
+            <span class="recommendation-stat-label">
+              {{ 'DASHBOARD_RECOMMENDATIONS.APPLIED_RATE' | translate }}
+            </span>
+            <strong>{{ appliedRecommendationsPercentage | number:'1.0-1' }}%</strong>
+          </div>
+
+          <div
+            class="recommendation-progress-track"
+            role="progressbar"
+            [attr.aria-valuenow]="appliedRecommendationsPercentage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="'DASHBOARD_RECOMMENDATIONS.APPLIED_RATE' | translate"
+          >
+            <div
+              class="recommendation-progress-fill"
+              [style.width.%]="appliedRecommendationsPercentage"
+            ></div>
+          </div>
+
+          <span class="recommendation-progress-caption">
+            {{ appliedRecommendationsCount }}
+            {{ 'DASHBOARD_RECOMMENDATIONS.APPLIED' | translate }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Priority breakdown -->
+      <div class="recommendation-breakdown">
+
+        <div class="recommendation-breakdown-header">
+          <h3>{{ 'DASHBOARD_RECOMMENDATIONS.BY_PRIORITY' | translate }}</h3>
+        </div>
+
+        <div class="recommendation-breakdown-grid">
+
+          <article class="recommendation-breakdown-card priority-high">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.HIGH' | translate }}
+              </span>
+            </div>
+            <strong>{{ highPriorityRecommendationsCount }}</strong>
+          </article>
+
+          <article class="recommendation-breakdown-card priority-medium">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.MEDIUM' | translate }}
+              </span>
+            </div>
+            <strong>{{ mediumPriorityRecommendationsCount }}</strong>
+          </article>
+
+          <article class="recommendation-breakdown-card priority-low">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.LOW' | translate }}
+              </span>
+            </div>
+            <strong>{{ lowPriorityRecommendationsCount }}</strong>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Status breakdown -->
+      <div class="recommendation-breakdown recommendation-status-breakdown">
+
+        <div class="recommendation-breakdown-header">
+          <h3>{{ 'DASHBOARD_RECOMMENDATIONS.BY_STATUS' | translate }}</h3>
+        </div>
+
+        <div class="recommendation-breakdown-grid">
+
+          <article class="recommendation-breakdown-card status-pending">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.STATUSES.PENDING' | translate }}
+              </span>
+            </div>
+            <strong>{{ pendingSavedRecommendationsCount }}</strong>
+          </article>
+
+          <article class="recommendation-breakdown-card status-applied">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.STATUSES.APPLIED' | translate }}
+              </span>
+            </div>
+            <strong>{{ appliedRecommendationsCount }}</strong>
+          </article>
+
+          <article class="recommendation-breakdown-card status-dismissed">
+            <div class="recommendation-breakdown-top">
+              <span class="recommendation-breakdown-dot"></span>
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.STATUSES.DISMISSED' | translate }}
+              </span>
+            </div>
+            <strong>{{ dismissedRecommendationsCount }}</strong>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Main Grid -->
+    <div class="content-grid">
+
+      <!-- Water Chart -->
+      <section class="panel water-chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>{{ 'WATER_CONSUMPTION' | translate }}</h2>
+            <p>{{ 'DASHBOARD_WATER.CHART_SUBTITLE' | translate }}</p>
+          </div>
+
+          <select
+            class="period-select"
+            [ngModel]="chartPeriod"
+            (ngModelChange)="onChartPeriodChange($event)"
+           [attr.aria-label]="'DASHBOARD_WATER.CHART_PERIOD' | translate"
+          >
+            <option value="week">
+              {{ 'DASHBOARD_WATER.THIS_WEEK' | translate }}
+            </option>
+            <option value="month">
+              {{ 'DASHBOARD_WATER.THIS_MONTH' | translate }}
+            </option>
+          </select>
+        </div>
+
+        <div class="chart-legend">
+          <span class="legend-dot"></span>
+          {{ 'WATER_USAGE' | translate }}
+          <span class="chart-unit">(L)</span>
+        </div>
+
+        <div class="chart" *ngIf="chartHasData; else noWaterChartData">
+          <div class="chart-y-axis">
+            <span>{{ chartMaxLiters | number:'1.0-0' }}</span>
+            <span>{{ chartMaxLiters * 0.8 | number:'1.0-0' }}</span>
+            <span>{{ chartMaxLiters * 0.6 | number:'1.0-0' }}</span>
+            <span>{{ chartMaxLiters * 0.4 | number:'1.0-0' }}</span>
+            <span>{{ chartMaxLiters * 0.2 | number:'1.0-0' }}</span>
+            <span>0</span>
+          </div>
+
+          <div class="chart-area">
+            <div class="chart-grid-lines">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+
+            <svg
+              class="chart-svg"
+              viewBox="0 0 600 220"
+              preserveAspectRatio="none"
+              role="img"
+              [attr.aria-label]="'DASHBOARD_WATER.CHART_ARIA' | translate"
+            >
+              <defs>
+                <linearGradient id="waterGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2f9b70" stop-opacity=".28" />
+                  <stop offset="100%" stop-color="#2f9b70" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <path [attr.d]="chartAreaPath" fill="url(#waterGradient)" />
+
+              <path
+                [attr.d]="chartPath"
+                fill="none"
+                stroke="#2f9b70"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="chart-x-axis">
+              <span
+                *ngFor="let point of chartPoints"
+                [class.chart-label-hidden]="!point.showLabel"
+                [attr.aria-hidden]="!point.showLabel"
+              >
+                {{ point.label }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noWaterChartData>
+          <div class="chart-empty-state">
+            <div class="chart-empty-icon">💧</div>
+            <p>{{ 'DASHBOARD_WATER.NO_RECORDS' | translate }}</p>
+            <span>{{ 'DASHBOARD_WATER.NO_RECORDS_HINT' | translate }}</span>
+          </div>
+        </ng-template>
+      </section>
+
+      <!-- Weather -->
+      <section class="panel weather-panel">
+        <div class="panel-header">
+          <div>
+            <h2>{{ 'WEATHER' | translate }}</h2>
+            <p>{{ 'LOCAL_CONDITIONS' | translate }}</p>
+          </div>
+          <span class="weather-symbol">{{ getWeatherSymbol() }}</span>
+        </div>
+
+        <div class="weather-main">
+          <div class="temperature" dir="ltr">
+            {{ weather?.temperatureC ?? '—' }} <span>°C</span>
+          </div>
+          <div class="weather-description">
+            {{ weather?.conditionKey | translate }}
+          </div>
+          <div class="weather-location">
+            {{ weatherCityNameKey | translate }}
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div>
+            <span>💧</span>
+            <small>{{ 'HUMIDITY' | translate }}</small>
+            <strong>{{ weather?.humidityPercent ?? '—' }}%</strong>
+          </div>
+          <div>
+            <span>💨</span>
+            <small>{{ 'WIND' | translate }}</small>
+            <strong>{{ weather?.windSpeedKmh ?? '—' }} km/h</strong>
+          </div>
+        </div>
+</section>
+
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+
+      <!-- Recommendation -->
+      <section class="panel recommendation-panel">
+        <div class="panel-header">
+          <div>
+            <h2>{{ 'SMART_RECOMMENDATION' | translate }}</h2>
+            <p>{{ 'RECOMMENDATION_SUBTITLE' | translate }}</p>
+          </div>
+          <span class="recommendation-icon">✦</span>
+        </div>
+
+        <div
+          class="recommendation-content"
+          *ngIf="featuredRecommendation; else noRecommendation"
+        >
+          <div class="recommendation-status">
+            <span class="status-indicator"></span>
+            {{ 'IRRIGATION_REQUIRED' | translate }}
+          </div>
+
+          <h3>{{ featuredRecommendation.titleKey | translate }}</h3>
+          <p>{{ featuredRecommendation.descriptionKey | translate }}</p>
+
+          <div class="recommendation-footer">
+            <div>
+              <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.PRIORITY' | translate }}</span>
+              <strong>
+                {{
+                  ('RECOMMENDATIONS_PAGE.PRIORITIES.' + featuredRecommendation.priority)
+                    | translate
+                }}
+              </strong>
+            </div>
+            <div>
+              <span>{{ 'DASHBOARD_WATER.PENDING_COUNT' | translate }}</span>
+              <strong>{{ pendingRecommendationsCount }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noRecommendation>
+          <div class="recommendation-content">
+            <p>{{ 'DASHBOARD_WATER.NO_RECOMMENDATION' | translate }}</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <!-- Plots -->
+      <section class="panel plots-panel">
+        <div class="panel-header">
+          <div>
+            <h2>{{ 'MY_PLOTS' | translate }}</h2>
+            <p>{{ 'PLOTS_OVERVIEW' | translate }}</p>
+          </div>
+          <a class="text-button" routerLink="/plots">
+            {{ 'VIEW_ALL' | translate }} →
+          </a>
+        </div>
+
+        <ng-container *ngIf="plots.length > 0; else noPlots">
+          <div class="plot-row" *ngFor="let plot of plots">
+            <div class="plot-thumb plot-thumb-one">🌱</div>
+            <div class="plot-info">
+              <strong>{{ plot.name }}</strong>
+              <span>{{ getCropTranslationKey(plot.crop) | translate }}</span>
+            </div>
+            <span class="plot-area">
+              {{ plot.areaM2 | number:'1.0-2' }} m²
+            </span>
+          </div>
+        </ng-container>
+
+        <ng-template #noPlots>
+          <div class="plots-empty-state">
+            {{ 'DASHBOARD_WATER.NO_PLOTS' | translate }}
+          </div>
+        </ng-template>
+      </section>
+
+    </div>
+
+    <!-- Water Usage By Plot -->
+    <section class="panel plot-water-panel">
+      <div class="panel-header">
+        <div>
+          <h2>{{ 'DASHBOARD_WATER.WATER_USAGE_BY_PLOT' | translate }}</h2>
+          <p>{{ 'DASHBOARD_WATER.WATER_USAGE_BY_PLOT_SUBTITLE' | translate }}</p>
+        </div>
+        <span class="recommendation-icon">🌱</span>
+      </div>
+
+      <ng-container *ngIf="plotWaterStatistics.length > 0; else noPlotWaterStatistics">
+        <div class="plot-water-list">
+          <div class="plot-water-row" *ngFor="let item of plotWaterStatistics">
+
+            <div class="plot-water-heading">
+              <div class="plot-thumb plot-thumb-one">🌱</div>
+              <div class="plot-info">
+                <strong>{{ item.plot.name }}</strong>
+                <span>{{ getCropTranslationKey(item.plot.crop) | translate }}</span>
+              </div>
+            </div>
+
+            <div class="plot-water-metrics">
+              <div>
+                <span>{{ 'DASHBOARD_WATER.TOTAL_CONSUMPTION' | translate }}</span>
+                <strong><bdi class="ltr-unit">{{ item.totalWaterLiters | number:'1.0-2' }} L</bdi></strong>
+              </div>
+              <div>
+                <span>{{ 'DASHBOARD_WATER.TOTAL_OPERATIONS' | translate }}</span>
+                <strong>{{ item.totalOperations }}</strong>
+              </div>
+              <div>
+                <span>{{ 'DASHBOARD_WATER.TOTAL_DURATION' | translate }}</span>
+                <strong class="plot-duration-value"><span class="dur-num">{{ item.totalDurationMinutes }}</span>&#160;<span class="dur-unit">{{ getDurationLabel(item.totalDurationMinutes) }}</span></strong>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noPlotWaterStatistics>
+        <div class="plots-empty-state">
+          {{ 'DASHBOARD_WATER.NO_PLOTS' | translate }}
+        </div>
+      </ng-template>
+    </section>
+
+    <!-- Recent Irrigation Records -->
+    <section class="panel recent-records-panel">
+      <div class="panel-header">
+        <div>
+          <h2>{{ 'DASHBOARD_WATER.RECENT_RECORDS' | translate }}</h2>
+          <p>{{ 'DASHBOARD_WATER.ACTUAL_RECORDS' | translate }}</p>
+        </div>
+        <a class="text-button" routerLink="/irrigation">
+          {{ 'VIEW_ALL' | translate }} →
+        </a>
+      </div>
+
+      <div class="records-error" *ngIf="recordsLoadError">
+        {{ 'DASHBOARD_WATER.LOAD_RECORDS_ERROR' | translate }}
+      </div>
+
+      <ng-container *ngIf="recentIrrigationRecords.length > 0; else noRecentRecords">
+        <div class="record-row" *ngFor="let record of recentIrrigationRecords">
+          <div class="record-icon">💧</div>
+
+          <div class="record-info">
+            <strong>{{ record.plotName }}</strong>
+            <span>{{ getRecordDateLabel(record.irrigationDate) }}</span>
+            <small *ngIf="record.source === 'MANUAL'">
+              {{ 'DASHBOARD_WATER.MANUAL_IRRIGATION' | translate }}
+            </small>
+            <small *ngIf="record.source === 'RECOMMENDATION' && record.recommendationId">
+              {{ 'DASHBOARD_WATER.RECOMMENDATION_IRRIGATION' | translate }}
+            </small>
+          </div>
+
+          <div class="record-metrics">
+            <strong><bdi class="ltr-unit">{{ record.waterAmountLiters | number:'1.0-2' }} L</bdi></strong>
+            <span>
+              {{ record.durationMinutes }} {{ getDurationLabel(record.durationMinutes) }}
+            </span>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noRecentRecords>
+        <div class="records-empty-state">
+          {{ 'DASHBOARD_WATER.NO_RECENT_RECORDS' | translate }}
+        </div>
+      </ng-template>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <span>© 2026 Nabta Sahara</span>
+      <span>{{ 'FOOTER_TEXT' | translate }}</span>
+    </footer>
+
+  </section>
+</div>
+
+
+

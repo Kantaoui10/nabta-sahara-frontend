@@ -1,0 +1,81 @@
+<section class="profile-page">
+  <header class="profile-header">
+    <div>
+      <span class="profile-kicker">
+        {{ lang === 'fr' ? 'COMPTE UTILISATEUR' : lang === 'en' ? 'USER ACCOUNT' : 'حساب المستخدم' }}
+      </span>
+      <h1>{{ lang === 'fr' ? 'Profil utilisateur' : lang === 'en' ? 'User Profile' : 'الملف الشخصي' }}</h1>
+      <p>
+        {{
+          lang === 'fr'
+            ? 'Modifiez votre nom et le nom de votre ferme.'
+            : lang === 'en'
+              ? 'Update your display name and farm name.'
+              : 'حدّث اسمك المعروض واسم مزرعتك ليظهرا في التطبيق والمساعد الزراعي.'
+        }}
+      </p>
+    </div>
+  </header>
+
+  <form class="profile-card" (ngSubmit)="saveProfile()">
+    <div class="field-group">
+      <label for="profileEmail">
+        {{ lang === 'fr' ? 'Adresse e-mail' : lang === 'en' ? 'Email Address' : 'البريد الإلكتروني' }}
+      </label>
+      <input id="profileEmail" type="email" dir="ltr" [value]="email" readonly />
+    </div>
+
+    <div class="field-group">
+      <label for="profileRole">
+        {{ lang === 'fr' ? 'Rôle' : lang === 'en' ? 'Role' : 'الصفة / الدور' }}
+      </label>
+      <input id="profileRole" type="text" [value]="roleLabel" readonly />
+    </div>
+
+    <div class="field-group">
+      <label for="profileFullName">
+        {{ lang === 'fr' ? 'Nom complet' : lang === 'en' ? 'Full Name' : 'الاسم الكامل' }}
+      </label>
+      <input
+        id="profileFullName"
+        name="fullName"
+        type="text"
+        [(ngModel)]="fullName"
+        required
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="profileFarmName">
+        {{ lang === 'fr' ? 'Nom de la ferme' : lang === 'en' ? 'Farm Name' : 'اسم المزرعة' }}
+      </label>
+      <input
+        id="profileFarmName"
+        name="farmName"
+        type="text"
+        [(ngModel)]="farmName"
+      />
+    </div>
+
+    @if (statusMessage) {
+      <div
+        class="status-banner"
+        [class.is-success]="statusType === 'success'"
+        [class.is-info]="statusType === 'info'"
+        [class.is-error]="statusType === 'error'"
+      >
+        {{ statusMessage }}
+      </div>
+    }
+
+    <div class="profile-actions">
+      <button type="submit" class="btn-save" [disabled]="isSaving || !hasChanges">
+        {{
+          isSaving
+            ? (lang === 'fr' ? 'Enregistrement...' : lang === 'en' ? 'Saving...' : 'جاري الحفظ...')
+            : (lang === 'fr' ? 'Enregistrer les modifications' : lang === 'en' ? 'Save Changes' : 'حفظ التعديلات')
+        }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,618 @@
+{
+  "APP_NAME": "Nabta Sahara",
+  "MENU": "Main Menu",
+  "DASHBOARD": "Dashboard",
+  "PLOTS": "Agricultural Plots",
+  "IRRIGATION": "Irrigation Management",
+  "WEATHER": "Weather",
+  "RECOMMENDATIONS": "Smart Recommendations",
+  "WATER_TIP_TITLE": "Water-Saving Tip",
+  "WATER_TIP_TEXT": "Irrigating early in the morning reduces water loss caused by evaporation.",
+  "OVERVIEW": "Overview",
+  "WELCOME": "Welcome to Nabta Sahara",
+  "SUBTITLE": "Your smart assistant for irrigation management and water conservation",
+  "ADD_PLOT": "Add Plot",
+  "WATER_USAGE": "Water Usage",
+  "SOIL_MOISTURE": "Soil Moisture",
+  "ACTIVE_PLOTS": "Active Plots",
+  "PLOTS_UNIT": "plots",
+  "WATER_SAVED": "Water Saved",
+  "VS_LAST_WEEK": "Compared to last week",
+  "VS_LAST_MONTH": "Compared to last month",
+  "GOOD_LEVEL": "Good Level",
+  "PLOTS_REGISTERED": "Plots registered in the system",
+  "WATER_CONSUMPTION": "Water Consumption",
+  "WATER_CHART_SUBTITLE": "Track water consumption throughout the week",
+  "THIS_WEEK": "This Week",
+  "THIS_MONTH": "This Month",
+  "MON": "Mon",
+  "TUE": "Tue",
+  "WED": "Wed",
+  "THU": "Thu",
+  "FRI": "Fri",
+  "SAT": "Sat",
+  "SUN": "Sun",
+  "LOCAL_CONDITIONS": "Local Weather Conditions",
+  "SUNNY": "Sunny",
+  "SAHARA_REGION": "Sahara Region",
+  "HUMIDITY": "Humidity",
+  "WIND": "Wind",
+  "SMART_RECOMMENDATION": "Smart Recommendation",
+  "RECOMMENDATION_SUBTITLE": "Agricultural guidance based on available plot and weather information",
+  "IRRIGATION_REQUIRED": "Irrigation Recommended",
+  "RECOMMENDATION_TITLE": "A Suitable Time to Irrigate the Plot",
+  "RECOMMENDATION_TEXT": "Irrigating early in the morning may help reduce water loss through evaporation. Check soil moisture and local conditions before proceeding.",
+  "SUGGESTED_AMOUNT": "Suggested Amount",
+  "SUGGESTED_TIME": "Suggested Time",
+  "MY_PLOTS": "My Agricultural Plots",
+  "PLOTS_OVERVIEW": "Plots Overview",
+  "VIEW_ALL": "View All",
+  "PLOT_ONE": "Northern Plot",
+  "PLOT_TWO": "Palm Oasis",
+  "PLOT_THREE": "Southern Plot",
+  "WHEAT_CROP": "Wheat Crop",
+  "DATE_CROP": "Date Palm Crop",
+  "TOMATO_CROP": "Tomato Crop",
+  "NEEDS_WATER": "Needs Irrigation",
+  "FOOTER_TEXT": "Smart water management for sustainable agriculture",
+  "DASHBOARD_DATA_UNAVAILABLE": "No recorded data available yet",
+  "DASHBOARD_CHART_UNAVAILABLE": "The chart will appear after irrigation operations are recorded.",
+  "DASHBOARD_PENDING_RECOMMENDATIONS": "Pending Recommendations",
+  "DASHBOARD_RECOMMENDATIONS_NOTE": "Recommendations awaiting your review",
+  "DASHBOARD_RECOMMENDATION_PENDING": "Pending recommendation",
+  "DASHBOARD_RECOMMENDATION_OTHER": "Latest recommendation",
+  "DASHBOARD_RECOMMENDATION_PLOT": "Related plot",
+  "DASHBOARD_VIEW_RECOMMENDATIONS": "View recommendations",
+  "DASHBOARD_NO_RECOMMENDATIONS": "There are no recommendations at the moment.",
+  "DASHBOARD_NO_PLOTS": "No plots have been registered yet.",
+  "DASHBOARD_WATER": {
+    "DATABASE_DATA": "Live database data",
+    "TOTAL_AREA": "Total agricultural area",
+    "IRRIGATION_DURATION": "Total irrigation duration",
+    "MINUTES_UNIT": "min",
+    "RECENT_RECORDS": "Recent irrigation operations",
+    "NO_RECENT_RECORDS": "No irrigation operations have been recorded yet.",
+    "LOAD_PLOTS_ERROR": "Unable to load agricultural plots. Please try again.",
+    "LOAD_RECORDS_ERROR": "Unable to load irrigation records. Please try again.",
+    "ACTUAL_RECORDS": "Total Recorded Water",
+    "NOT_AVAILABLE": "No sensor data available",
+    "NOT_CALCULATED": "Not calculated yet",
+    "CHART_SUBTITLE": "Water consumption based on actual irrigation records",
+    "THIS_WEEK": "Last 7 Days",
+    "THIS_MONTH": "Last 30 Days",
+    "CHART_ARIA": "Actual water consumption chart",
+    "NO_RECORDS": "No irrigation records for this period",
+    "NO_RECORDS_HINT": "Record an actual irrigation operation to display water consumption in the chart.",
+    "PENDING_COUNT": "Pending Recommendations",
+    "NO_RECOMMENDATION": "There are no recommendations at the moment.",
+    "NO_PLOTS": "No plots have been added yet.",
+    "IRRIGATION_STATISTICS": "Irrigation Statistics",
+    "IRRIGATION_STATISTICS_SUBTITLE": "Water consumption summary by irrigation source",
+    "TOTAL_OPERATIONS": "Irrigation Operations",
+    "TOTAL_CONSUMPTION": "Total Consumption",
+    "TOTAL_DURATION": "Total Duration",
+    "MANUAL_IRRIGATION": "Manual Irrigation",
+    "RECOMMENDATION_IRRIGATION": "Recommendation Irrigation",
+    "LINKED_RECORDS_ONLY": "Only actual irrigation records linked to a recommendation are counted",
+    "WATER_USAGE_BY_PLOT": "Water Usage by Plot",
+    "WATER_USAGE_BY_PLOT_SUBTITLE": "Water consumption details for each registered plot",
+    "CHART_PERIOD": "Chart period"
+  },
+  "DASHBOARD_RECOMMENDATIONS": {
+    "TITLE": "Recommendation Statistics",
+    "SUBTITLE": "Overview of saved recommendations, their statuses, and priorities",
+    "TOTAL": "Total Recommendations",
+    "PRIORITY_DISTRIBUTION": "Distribution by Priority",
+    "BY_PRIORITY": "Distribution by Priority",
+    "STATUS_DISTRIBUTION": "Distribution by Status",
+    "BY_STATUS": "Distribution by Status",
+    "HIGH_PRIORITY": "High Priority",
+    "MEDIUM_PRIORITY": "Medium Priority",
+    "LOW_PRIORITY": "Low Priority",
+    "PENDING": "Pending",
+    "APPLIED": "Applied",
+    "DISMISSED": "Dismissed",
+    "APPLIED_RATE": "Applied Recommendations Rate",
+    "PENDING_COUNT": "Pending Recommendations",
+    "LOAD_ERROR": "Unable to load recommendation statistics. Please try again.",
+    "EMPTY": "No saved recommendations yet."
+  },
+  "PLOTS_PAGE": {
+    "EYEBROW": "Farm Management",
+    "TITLE": "Agricultural Plots",
+    "SUBTITLE": "Monitor and manage all your agricultural land and crops",
+    "ADD_PLOT": "Add Plot",
+    "TOTAL_PLOTS": "Total Plots",
+    "TOTAL_AREA": "Total Area",
+    "CROP_TYPES": "Crop Types",
+    "IRRIGATION_SYSTEMS": "Irrigation Systems",
+    "SEARCH": "Search by name, region or crop...",
+    "ALL_CROPS": "All Crops",
+    "YOUR_PLOTS": "Your Plots",
+    "PLOTS_FOUND": "plots",
+    "AREA": "Area",
+    "TEMPERATURE": "Temperature",
+    "SOIL": "Soil Type",
+    "IRRIGATION": "Irrigation",
+    "ACTIVE": "Active",
+    "DELETE": "Delete",
+    "NO_PLOTS": "No Plots Found",
+    "NO_PLOTS_DESC": "No plots match your search",
+    "ADD_TITLE": "Add Agricultural Plot",
+    "ADD_DESC": "Enter the new plot information",
+    "NAME": "Plot Name",
+    "NAME_PLACEHOLDER": "Example: Al Amal Farm",
+    "REGION": "Region",
+    "REGION_PLACEHOLDER": "Example: Guelmim",
+    "CROP": "Crop",
+    "CROP_PLACEHOLDER": "Example: Wheat",
+    "CANCEL": "Cancel",
+    "SAVE": "Save Plot",
+    "BACK_TO_DASHBOARD": "Back to Dashboard",
+    "DELETE_CONFIRM_TITLE": "Confirm Plot Deletion",
+    "DELETE_CONFIRM_MESSAGE": "Are you sure you want to delete the plot “{{name}}”? This action cannot be undone.",
+    "CONFIRM_DELETE": "Confirm Deletion",
+    "STATUS": {
+      "REGISTERED": "Registered"
+    },
+    "CROPS": {
+      "WHEAT": "Wheat",
+      "DATES": "Date Palm",
+      "TOMATO": "Tomato"
+    },
+    "SOILS": {
+      "SANDY": "Sandy",
+      "CLAY": "Clay",
+      "LOAMY": "Loamy",
+      "SANDY_LOAM": "Sandy Loam"
+    },
+    "IRRIGATION_TYPES": {
+      "DRIP": "Drip Irrigation",
+      "SPRINKLER": "Sprinkler Irrigation",
+      "SURFACE": "Surface Irrigation"
+    },
+    "OPTIONS": {
+      "UNKNOWN": "Not specified"
+    },
+    "GROWTH_STAGE": "Crop Growth Stage",
+    "GROWTH_STAGE_SAVING": "Saving growth stage...",
+    "GROWTH_STAGES": {
+      "UNSPECIFIED": "Stage not specified",
+      "WHEAT": {
+        "GERMINATION": "Germination",
+        "TILLERING": "Tillering",
+        "STEM_ELONGATION": "Stem Elongation",
+        "HEADING_FLOWERING": "Heading and Flowering",
+        "GRAIN_FILLING": "Grain Filling",
+        "MATURITY": "Maturity"
+      },
+      "TOMATO": {
+        "SEEDLING": "Seedling Stage",
+        "VEGETATIVE_GROWTH": "Vegetative Growth",
+        "FLOWERING": "Flowering",
+        "FRUIT_SET": "Fruit Set",
+        "FRUIT_RIPENING": "Fruit Ripening"
+      },
+      "DATES": {
+        "ESTABLISHMENT": "Establishment",
+        "VEGETATIVE_GROWTH": "Vegetative Growth",
+        "FLOWERING_POLLINATION": "Flowering and Pollination",
+        "FRUIT_DEVELOPMENT": "Fruit Development",
+        "FRUIT_RIPENING": "Date Ripening"
+      }
+    }
+  },
+  "IRRIGATION_PAGE": {
+    "EYEBROW": "WATER RESOURCE MANAGEMENT",
+    "TITLE": "Irrigation Management",
+    "SUBTITLE": "Estimate the water requirements of your agricultural plots.",
+    "SOURCE": {
+      "TITLE": "Plot Data Source",
+      "DESCRIPTION": "Select a registered plot or enter the data manually.",
+      "SAVED_PLOT": "Registered plot",
+      "MANUAL": "Manual entry",
+      "SELECT_PLOT": "Select an agricultural plot",
+      "SELECT_PLACEHOLDER": "Choose a plot...",
+      "AUTO_FILLED": "Plot data has been filled automatically. You can edit it.",
+      "NO_PLOTS": "No registered plots. You can use manual entry.",
+      "MANUAL_NOTICE": "Enter the plot and crop information manually."
+    },
+    "FORM": {
+      "TITLE": "Irrigation Parameters",
+      "DESCRIPTION": "Enter the plot and weather information to estimate its irrigation requirements.",
+      "CROP": "Crop",
+      "AREA": "Area",
+      "SOIL": "Soil Type",
+      "IRRIGATION": "Irrigation System",
+      "TEMPERATURE": "Temperature",
+      "HUMIDITY": "Relative Humidity",
+      "RESET": "Reset",
+      "CALCULATE": "Calculate Water Requirements"
+    },
+    "RESULT": {
+      "TITLE": "Irrigation Estimate",
+      "SUBTITLE": "The following results provide an estimate of the plot's irrigation requirements based on the entered information.",
+      "WATER_VOLUME": "Estimated Water Volume",
+      "LITERS_DAY": "liters / day",
+      "WATER_DEPTH": "Estimated Water Requirement",
+      "DAY": "day",
+      "EFFICIENCY": "Irrigation System Efficiency",
+      "SYSTEM_EFFICIENCY": "Efficiency value used in the estimate",
+      "RECOMMENDATION": "Irrigation Guidance",
+      "LOW": "The estimated water requirement is relatively low.",
+      "NORMAL": "The estimated water requirement is moderate.",
+      "HIGH": "The estimated water requirement is relatively high.",
+      "DISCLAIMER": "Important: This estimate is based on the information entered and the calculation parameters used by the application. Actual irrigation needs may vary according to field conditions. Check soil moisture, crop condition, and local conditions before making irrigation decisions.",
+      "DEMO_DISCLAIMER": "Disclaimer: These values are indicative estimates for simulation and decision support, and do not replace direct field measurements."
+    },
+    "HISTORY": {
+      "TITLE": "Calculation History",
+      "DESCRIPTION": "Recent estimates from the current application session.",
+      "EMPTY": "No calculations yet."
+    },
+    "RECORD": {
+      "ACTUAL_BADGE": "Actual Irrigation Record",
+      "TITLE": "Record Irrigation Operation",
+      "DESCRIPTION": "Record the amount of water used and irrigation duration for a registered plot.",
+      "SELECTED_PLOT": "Selected Plot",
+      "DATE": "Irrigation Date",
+      "TIME": "Irrigation Time",
+      "DURATION": "Irrigation Duration",
+      "WATER_AMOUNT": "Water Amount",
+      "METHOD": "Irrigation Method",
+      "NOTES": "Notes",
+      "SAVE": "Save Irrigation Record",
+      "SAVE_SUCCESS": "Irrigation operation recorded successfully.",
+      "SAVE_ERROR": "Could not record the irrigation operation.",
+      "ERROR_SELECT_PLOT": "Please select a registered plot first.",
+      "ERROR_DATE": "Please enter a valid date and time.",
+      "ERROR_DURATION": "Please enter a valid irrigation duration in minutes.",
+      "ERROR_WATER_AMOUNT": "Please enter a water amount greater than zero.",
+      "ERROR_METHOD": "Please select an irrigation method.",
+      "HISTORY_TITLE": "Irrigation Records",
+      "HISTORY_DESCRIPTION": "Recorded operations for this plot.",
+      "HISTORY_EMPTY": "No irrigation operations have been recorded yet.",
+      "MINUTES": "minutes",
+      "SOURCE_MANUAL": "Manual Entry",
+      "SOURCE_RECOMMENDATION": "Recommendation",
+      "DELETE": "Delete",
+      "CONFIRM_DELETE": "Are you sure you want to delete this irrigation record?"
+    }
+  },
+  "WEATHER_PAGE": {
+    "EYEBROW": "Agricultural Weather Monitoring",
+    "TITLE": "Weather Conditions",
+    "SUBTITLE": "Monitor weather conditions and their impact on agricultural plots and crops",
+    "LOADING": "Loading weather data...",
+    "ERROR": "Unable to load weather data. Check your connection and try again.",
+    "RETRY": "Retry",
+    "CITIES": {
+      "SMARA": "Smara",
+      "LAAYOUNE": "Laayoune",
+      "GUELMIM": "Guelmim",
+      "TANTAN": "Tan-Tan",
+      "DAKHLA": "Dakhla",
+      "BOUJDOUR": "Boujdour",
+      "TARFAYA": "Tarfaya"
+    },
+    "LOCATION": {
+      "TITLE": "Geographic Location",
+      "DESCRIPTION": "Choose a city or link the weather to one of your registered plots",
+      "CITY": "City",
+      "PLOT": "Registered Plot",
+      "PLOT_PLACEHOLDER": "Select a plot (optional)",
+      "NO_PLOTS": "No registered plots",
+      "ALL_PLOTS_FALLBACK": "No matching plots were found for this city. All registered plots are displayed."
+    },
+    "CURRENT": {
+      "TITLE": "Current Weather Conditions"
+    },
+    "METRICS": {
+      "HUMIDITY": "Humidity",
+      "HUMIDITY_NOTE": "Air humidity level",
+      "WIND": "Wind Speed",
+      "RAIN": "Rain Probability",
+      "RAIN_NOTE": "Chance of precipitation",
+      "EVAPORATION": "Evapotranspiration Index",
+      "DAY": "day"
+    },
+    "CONDITIONS": {
+      "SUNNY": "Sunny",
+      "PARTLY_CLOUDY": "Partly Cloudy",
+      "CLOUDY": "Cloudy",
+      "WINDY": "Windy",
+      "RAINY": "Rainy"
+    },
+    "FORECAST": {
+      "TITLE": "Upcoming Forecast",
+      "DESCRIPTION": "Weather forecast for the next five days"
+    },
+    "DAYS": {
+      "DAY_1": "Day One",
+      "DAY_2": "Day Two",
+      "DAY_3": "Day Three",
+      "DAY_4": "Day Four",
+      "DAY_5": "Day Five"
+    },
+    "ALERTS": {
+      "TITLE": "Agricultural Alerts",
+      "DESCRIPTION": "Agricultural guidance based on current weather conditions",
+      "HEAT_TITLE": "High Temperature Alert",
+      "HEAT": "Temperatures are high. Water loss through evaporation may increase. Monitor soil moisture and adjust irrigation schedules, avoiding the hottest hours of the day.",
+      "WIND_TITLE": "Strong Wind Alert",
+      "WIND": "Wind speed is high. This may reduce sprinkler irrigation efficiency and increase water loss. Check the irrigation system and avoid sprinkler irrigation during strong winds.",
+      "NORMAL_TITLE": "Stable Weather Conditions",
+      "NORMAL": "No specific weather alert is currently reported. Continue monitoring crop water requirements and soil moisture."
+    }
+  },
+  "RECOMMENDATIONS_PAGE": {
+    "TITLE": "Smart Recommendations",
+    "SUBTITLE": "Agricultural recommendations based on registered plots and available weather information",
+    "STATS": {
+      "PLOTS": "Registered plots",
+      "PENDING": "Pending recommendations",
+      "HIGH_PRIORITY": "High priority",
+      "APPLIED": "Applied recommendations"
+    },
+    "FILTERS": {
+      "TITLE": "Filter recommendations",
+      "DESCRIPTION": "Use the filters to find relevant recommendations",
+      "CITY": "City",
+      "PLOT": "Plot",
+      "TYPE": "Recommendation type",
+      "PRIORITY": "Priority",
+      "ALL_CITIES": "All cities",
+      "ALL_PLOTS": "All plots",
+      "ALL_TYPES": "All types",
+      "ALL_PRIORITIES": "All priorities",
+      "RESET": "Reset filters"
+    },
+    "LIST": {
+      "TITLE": "Available recommendations",
+      "RESULTS": "Number of results:"
+    },
+    "TYPES": {
+      "HEAT": "Heat alert",
+      "WIND": "Wind alert",
+      "RAIN": "Rain probability",
+      "CROP": "Crop requirements"
+    },
+    "PRIORITIES": {
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
+    },
+    "STATUSES": {
+      "PENDING": "Pending",
+      "APPLIED": "Applied",
+      "DISMISSED": "Dismissed"
+    },
+    "CARDS": {
+      "HEAT": {
+        "TITLE": "High temperature",
+        "DESCRIPTION": "High temperatures may increase water loss through evaporation and raise crop water requirements.",
+        "ACTION": "Review irrigation timing, avoid the hottest periods where possible, and check soil moisture before increasing the water supply."
+      },
+      "WIND": {
+        "TITLE": "High wind speed",
+        "DESCRIPTION": "High wind speeds may affect water distribution through sprinkler irrigation.",
+        "ACTION": "Monitor wind speed before starting irrigation and avoid sprinkler irrigation during strong winds."
+      },
+      "RAIN": {
+        "TITLE": "Chance of rainfall",
+        "DESCRIPTION": "The available forecast indicates a probability of rainfall.",
+        "ACTION": "Check the rainfall forecast and soil moisture before starting a new irrigation cycle to avoid overwatering."
+      },
+      "CROP": {
+        "TITLE": "Review crop requirements",
+        "DESCRIPTION": "Water requirements vary according to the crop, its growth stage, and soil type.",
+        "ACTION": "Review the crop requirements, soil type, and plot area, then use the irrigation calculator to estimate the required water quantity."
+      }
+    },
+    "CROP_ADVICE": {
+      "WHEAT": {
+        "HEAT": {
+          "TITLE": "Potential heat stress in wheat",
+          "DESCRIPTION": "High temperatures may affect wheat growth and increase water loss, particularly during sensitive growth stages.",
+          "ACTION": "Monitor soil moisture and the wheat growth stage. Check irrigation consistency and avoid increasing water without confirming the plot's needs."
+        },
+        "WIND": {
+          "TITLE": "Strong winds in the wheat plot",
+          "DESCRIPTION": "Strong winds may affect irrigation water distribution and increase the drying of the soil surface.",
+          "ACTION": "Check water distribution and monitor crop and soil conditions. Avoid sprinkler irrigation during strong winds."
+        },
+        "RAIN": {
+          "TITLE": "Possible rainfall in the wheat plot",
+          "DESCRIPTION": "The forecast indicates a chance of rainfall, which may contribute to meeting part of the wheat crop's water requirements.",
+          "ACTION": "Review the rainfall forecast and soil moisture before irrigating. Avoid adding water if the soil already contains sufficient moisture."
+        },
+        "CROP": {
+          "TITLE": "Monitor wheat water requirements",
+          "DESCRIPTION": "Wheat water requirements vary according to its growth stage, soil type, and climatic conditions.",
+          "ACTION": "Monitor the wheat growth stage and soil moisture before deciding on irrigation timing and water quantity."
+        }
+      },
+      "TOMATO": {
+        "HEAT": {
+          "TITLE": "Heat alert for tomato crops",
+          "DESCRIPTION": "High temperatures may cause heat stress in tomato plants, affect flowering and fruit setting, and increase water loss.",
+          "ACTION": "Monitor soil moisture regularly and maintain consistent irrigation according to plant needs. Avoid irrigating during the hottest hours."
+        },
+        "WIND": {
+          "TITLE": "Strong winds affecting tomato crops",
+          "DESCRIPTION": "Strong winds may increase water loss and affect plant stability and irrigation water distribution.",
+          "ACTION": "Check plant supports and monitor the irrigation system. Avoid sprinkler irrigation during strong winds."
+        },
+        "RAIN": {
+          "TITLE": "Possible rainfall in the tomato plot",
+          "DESCRIPTION": "Expected rainfall may increase soil moisture, so excessive irrigation should be avoided.",
+          "ACTION": "Check soil moisture and drainage. Delay irrigation when sufficient moisture is available to avoid waterlogging."
+        },
+        "CROP": {
+          "TITLE": "Monitor tomato water requirements",
+          "DESCRIPTION": "Tomatoes require regular soil moisture monitoring, and their water needs change according to growth stage and weather conditions.",
+          "ACTION": "Monitor moisture around the root zone and maintain consistent irrigation, taking soil type and plant growth stage into account."
+        }
+      },
+      "DATE_PALM": {
+        "HEAT": {
+          "TITLE": "High temperature in date palm plots",
+          "DESCRIPTION": "Date palms tolerate relatively high temperatures, but extreme heat may increase evaporation and water requirements.",
+          "ACTION": "Monitor soil moisture around the root zone and check water availability. Do not increase irrigation solely because of high temperatures."
+        },
+        "WIND": {
+          "TITLE": "Strong winds in the date palm orchard",
+          "DESCRIPTION": "Strong winds may increase evaporation and affect some agricultural operations in the date palm orchard.",
+          "ACTION": "Monitor soil moisture and irrigation network efficiency. Check tree and fruit conditions after strong winds."
+        },
+        "RAIN": {
+          "TITLE": "Possible rainfall in the date palm orchard",
+          "DESCRIPTION": "Expected rainfall may contribute to meeting part of the date palms' water requirements, depending on rainfall amount and soil type.",
+          "ACTION": "Check soil moisture and actual rainfall before starting the next irrigation cycle."
+        },
+        "CROP": {
+          "TITLE": "Monitor date palm water requirements",
+          "DESCRIPTION": "Date palm water requirements vary according to tree age, fruit development stage, soil type, and climatic conditions.",
+          "ACTION": "Monitor soil moisture around the root zone and consider tree age and growth stage when organizing irrigation schedules."
+        }
+      },
+      "GROWTH_STAGES": {
+        "WHEAT": {
+          "WHEAT_GERMINATION": {
+            "TITLE": "Monitor wheat germination",
+            "DESCRIPTION": "The germination stage requires suitable moisture in the seed zone to support germination and plant establishment.",
+            "ACTION": "Monitor soil moisture around the seeds and avoid both drying and waterlogging. Check that irrigation is distributed evenly."
+          },
+          "WHEAT_TILLERING": {
+            "TITLE": "Monitor wheat tillering",
+            "DESCRIPTION": "Tillering is important for developing an adequate number of shoots and is influenced by plant growth and the availability of water and nutrients.",
+            "ACTION": "Monitor soil moisture and the condition of the tillers. Maintain irrigation consistency according to crop needs and soil type."
+          },
+          "WHEAT_STEM_ELONGATION": {
+            "TITLE": "Monitor wheat stem elongation",
+            "DESCRIPTION": "During stem elongation, plant growth increases and water stress may affect crop development.",
+            "ACTION": "Monitor soil moisture and weather conditions. Check for signs of water stress before changing irrigation amounts."
+          },
+          "WHEAT_HEADING_FLOWERING": {
+            "TITLE": "Monitor wheat heading and flowering",
+            "DESCRIPTION": "Heading and flowering are important growth stages, and heat or water stress may affect grain formation.",
+            "ACTION": "Monitor temperature and soil moisture during this stage. Where irrigation can be managed, avoid exposing the crop to water stress."
+          },
+          "WHEAT_GRAIN_FILLING": {
+            "TITLE": "Monitor wheat grain filling",
+            "DESCRIPTION": "During grain filling, nutrients continue to move into the grains, and severe stress may affect their development.",
+            "ACTION": "Monitor soil moisture and temperature. Check plant and grain condition while considering how close the crop is to maturity."
+          },
+          "WHEAT_MATURITY": {
+            "TITLE": "Monitor wheat maturity",
+            "DESCRIPTION": "At maturity, crop requirements change as harvest approaches. Plant and soil conditions should be taken into account.",
+            "ACTION": "Monitor signs of maturity and grain condition. Avoid unnecessary irrigation close to harvest."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Specify the wheat growth stage",
+            "DESCRIPTION": "The wheat growth stage has not been specified for this plot, so advice cannot be tailored to its current stage.",
+            "ACTION": "Update the wheat growth stage on the Agricultural Plots page to receive more relevant advice."
+          }
+        },
+        "TOMATO": {
+          "TOMATO_SEEDLING": {
+            "TITLE": "Monitor the tomato seedling stage",
+            "DESCRIPTION": "Tomato seedlings require suitable moisture around the root zone while excessive irrigation should be avoided.",
+            "ACTION": "Monitor soil moisture around the seedlings. Ensure proper drainage and avoid drying out the root zone."
+          },
+          "TOMATO_VEGETATIVE_GROWTH": {
+            "TITLE": "Monitor tomato vegetative growth",
+            "DESCRIPTION": "During vegetative growth, leaves, stems, and roots develop, and plant condition is affected by the consistency of water availability.",
+            "ACTION": "Monitor plant growth and soil moisture. Maintain consistent irrigation according to soil type and weather conditions."
+          },
+          "TOMATO_FLOWERING": {
+            "TITLE": "Monitor tomato flowering",
+            "DESCRIPTION": "Flowering is important for fruit formation, and temperature conditions and water stress may affect flowering success.",
+            "ACTION": "Monitor temperature and soil moisture. Avoid large fluctuations in water availability during flowering."
+          },
+          "TOMATO_FRUIT_SET": {
+            "TITLE": "Monitor tomato fruit setting",
+            "DESCRIPTION": "During fruit setting, small fruits begin to develop, and consistent water availability is important for plant growth.",
+            "ACTION": "Monitor root-zone moisture and the condition of young fruits. Avoid excessive irrigation or allowing the soil to become severely dry."
+          },
+          "TOMATO_FRUIT_RIPENING": {
+            "TITLE": "Monitor tomato fruit ripening",
+            "DESCRIPTION": "Tomato requirements change during fruit ripening, and fluctuations in soil moisture may affect fruit quality.",
+            "ACTION": "Maintain soil moisture as consistently as possible. Monitor fruit ripening and condition before harvest."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Specify the tomato growth stage",
+            "DESCRIPTION": "The tomato growth stage has not been specified for this plot, so advice cannot be tailored to its current stage.",
+            "ACTION": "Update the tomato growth stage on the Agricultural Plots page to receive more relevant advice."
+          }
+        },
+        "DATE_PALM": {
+          "DATE_PALM_ESTABLISHMENT": {
+            "TITLE": "Monitor date palm establishment",
+            "DESCRIPTION": "Date palms during establishment require monitoring of root development and suitable moisture around the root zone.",
+            "ACTION": "Monitor soil moisture around the palm and ensure water is distributed evenly without excessive accumulation."
+          },
+          "DATE_PALM_VEGETATIVE_GROWTH": {
+            "TITLE": "Monitor date palm vegetative growth",
+            "DESCRIPTION": "During vegetative growth, palm fronds and other plant structures develop. Growth is affected by water availability and climatic conditions.",
+            "ACTION": "Monitor frond condition and soil moisture. Check the efficiency of the irrigation network around the root zone."
+          },
+          "DATE_PALM_FLOWERING_POLLINATION": {
+            "TITLE": "Monitor date palm flowering and pollination",
+            "DESCRIPTION": "Flowering and pollination are important for date production, and weather conditions may affect pollination activities.",
+            "ACTION": "Monitor flower and pollination conditions. Pay attention to wind and temperature during the pollination period."
+          },
+          "DATE_PALM_FRUIT_DEVELOPMENT": {
+            "TITLE": "Monitor date palm fruit development",
+            "DESCRIPTION": "During fruit development, it becomes increasingly important to monitor fruit growth and water availability according to tree and soil conditions.",
+            "ACTION": "Monitor fruit development and soil moisture. Check irrigation consistency and do not determine water quantity based on temperature alone."
+          },
+          "DATE_PALM_FRUIT_RIPENING": {
+            "TITLE": "Monitor date fruit ripening",
+            "DESCRIPTION": "Fruit conditions change during ripening, so fruit development and surrounding conditions should be monitored as harvest approaches.",
+            "ACTION": "Monitor date ripening and fruit condition. Review irrigation needs according to soil and tree conditions."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Specify the date palm growth stage",
+            "DESCRIPTION": "The date palm growth stage has not been specified for this plot, so advice cannot be tailored to its current stage.",
+            "ACTION": "Update the date palm growth stage on the Agricultural Plots page to receive more relevant advice."
+          }
+        }
+      }
+    },
+    "WEATHER": {
+      "TEMPERATURE": "Temperature",
+      "HUMIDITY": "Humidity",
+      "WIND": "Wind",
+      "RAIN": "Rain probability"
+    },
+    "ACTION_LABEL": "Suggested action",
+    "BUTTONS": {
+      "APPLY": "Apply recommendation",
+      "DISMISS": "Dismiss",
+      "RESTORE": "Restore",
+      "GO_TO_IRRIGATION": "Go to irrigation"
+    },
+    "EMPTY": {
+      "TITLE": "No matching recommendations",
+      "DESCRIPTION": "No recommendations match the selected filters. Try changing your filter options."
+    },
+    "IRRIGATION_HISTORY": {
+      "TITLE": "Recommendation irrigation history",
+      "RECORD_COUNT": "Irrigation records",
+      "TOTAL_WATER": "Total water used",
+      "LITERS": "liters",
+      "EMPTY": "No irrigation records are linked to this recommendation yet.",
+      "DATE": "Irrigation date",
+      "DURATION": "Irrigation duration",
+      "MINUTES": "minutes",
+      "WATER": "Water amount",
+      "METHOD": "Irrigation method"
+    },
+    "DISCLAIMER": "These recommendations are generated using available plot and weather information and predefined guidance rules. They are intended to support decision-making and do not replace on-site assessment. Check soil moisture and actual field conditions before making irrigation decisions."
+  },
+  "THEME": {
+    "DARK": "Dark Mode",
+    "LIGHT": "Light Mode"
+  }
+}

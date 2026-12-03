@@ -1,0 +1,533 @@
+
+<div class="recommendations-page">
+
+  <!-- Page heading -->
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">
+        NABTA SAHARA
+      </span>
+
+      <h1>{{ 'RECOMMENDATIONS_PAGE.TITLE' | translate }}</h1>
+
+      <p>
+        {{ 'RECOMMENDATIONS_PAGE.SUBTITLE' | translate }}
+      </p>
+    </div>
+</header>
+
+  <!-- Summary -->
+  <section class="summary-grid">
+
+    <article class="summary-card">
+      <div class="summary-icon plots-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5 12 4l9 6.5V21H3V10.5Z"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8 21v-7h8v7M7 10h.01M12 10h.01M17 10h.01"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <span>{{ 'RECOMMENDATIONS_PAGE.STATS.PLOTS' | translate }}</span>
+        <strong><bdi dir="ltr">{{ totalPlotsCount }}</bdi></strong>
+      </div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon pending-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"
+                  fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 7v5l3 2"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <span>{{ 'RECOMMENDATIONS_PAGE.STATS.PENDING' | translate }}</span>
+        <strong><bdi dir="ltr">{{ pendingCount }}</bdi></strong>
+      </div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon high-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 22 20H2L12 3Z"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5m0 3h.01"
+                fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <span>{{ 'RECOMMENDATIONS_PAGE.STATS.HIGH_PRIORITY' | translate }}</span>
+        <strong><bdi dir="ltr">{{ highPriorityCount }}</bdi></strong>
+      </div>
+    </article>
+
+    <article class="summary-card">
+      <div class="summary-icon applied-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 12 4 4L19 6"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <span>{{ 'RECOMMENDATIONS_PAGE.STATS.APPLIED' | translate }}</span>
+        <strong><bdi dir="ltr">{{ appliedCount }}</bdi></strong>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Filters -->
+  <section class="filter-section">
+    <div class="section-heading">
+      <div>
+        <h2>{{ 'RECOMMENDATIONS_PAGE.FILTERS.TITLE' | translate }}</h2>
+        <p>{{ 'RECOMMENDATIONS_PAGE.FILTERS.DESCRIPTION' | translate }}</p>
+      </div>
+
+      <button class="reset-button" type="button" (click)="resetFilters()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M10 7V4h4v3m-8 0 1 13h10l1-13"
+                fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+        {{ 'RECOMMENDATIONS_PAGE.FILTERS.RESET' | translate }}
+      </button>
+    </div>
+
+    <div class="filters-grid">
+
+      <label class="filter-field">
+        <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.CITY' | translate }}</span>
+        <select
+          [(ngModel)]="selectedCity"
+          (ngModelChange)="updateFilteredRecommendations()"
+        >
+          <option value="all">
+            {{ 'RECOMMENDATIONS_PAGE.FILTERS.ALL_CITIES' | translate }}
+          </option>
+          <option *ngFor="let city of cities" [value]="city.id">
+            {{ city.nameKey | translate }}
+          </option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.PLOT' | translate }}</span>
+        <select
+          [(ngModel)]="selectedPlot"
+          (ngModelChange)="updateFilteredRecommendations()"
+        >
+          <option value="all">
+            {{ 'RECOMMENDATIONS_PAGE.FILTERS.ALL_PLOTS' | translate }}
+          </option>
+          <option *ngFor="let plot of uniquePlots" [value]="plot.id">
+            {{ plot.name }}
+          </option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.TYPE' | translate }}</span>
+        <select
+          [(ngModel)]="selectedType"
+          (ngModelChange)="updateFilteredRecommendations()"
+        >
+          <option value="all">
+            {{ 'RECOMMENDATIONS_PAGE.FILTERS.ALL_TYPES' | translate }}
+          </option>
+          <option value="HEAT">{{ 'RECOMMENDATIONS_PAGE.TYPES.HEAT' | translate }}</option>
+          <option value="WIND">{{ 'RECOMMENDATIONS_PAGE.TYPES.WIND' | translate }}</option>
+          <option value="RAIN">{{ 'RECOMMENDATIONS_PAGE.TYPES.RAIN' | translate }}</option>
+          <option value="CROP">{{ 'RECOMMENDATIONS_PAGE.TYPES.CROP' | translate }}</option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.PRIORITY' | translate }}</span>
+        <select
+          [(ngModel)]="selectedPriority"
+          (ngModelChange)="updateFilteredRecommendations()"
+        >
+          <option value="all">
+            {{ 'RECOMMENDATIONS_PAGE.FILTERS.ALL_PRIORITIES' | translate }}
+          </option>
+          <option value="HIGH">{{ 'RECOMMENDATIONS_PAGE.PRIORITIES.HIGH' | translate }}</option>
+          <option value="MEDIUM">{{ 'RECOMMENDATIONS_PAGE.PRIORITIES.MEDIUM' | translate }}</option>
+          <option value="LOW">{{ 'RECOMMENDATIONS_PAGE.PRIORITIES.LOW' | translate }}</option>
+        </select>
+      </label>
+
+    </div>
+  </section>
+
+  <!-- Recommendations -->
+  <section class="recommendations-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>{{ 'RECOMMENDATIONS_PAGE.LIST.TITLE' | translate }}</h2>
+        <p>
+          {{ 'RECOMMENDATIONS_PAGE.LIST.RESULTS' | translate }}
+          <strong><bdi dir="ltr">{{ filteredRecommendations.length }}</bdi></strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div *ngIf="loading" class="empty-state">
+      <p>جاري تحميل الأراضي والتوصيات...</p>
+    </div>
+
+    <!-- Error state -->
+    <div *ngIf="!loading && error" class="empty-state">
+      <p>تعذر تحميل الأراضي. يرجى تحديث الصفحة.</p>
+    </div>
+
+    <!-- Recommendations list -->
+    <div
+      class="recommendations-grid"
+      *ngIf="!loading && !error && filteredRecommendations.length > 0; else emptyState"
+    >
+
+      <article
+        class="recommendation-card"
+        *ngFor="let recommendation of filteredRecommendations"
+        [class.dismissed-card]="recommendation.status === 'DISMISSED'"
+      >
+
+        <div class="card-top">
+          <div class="type-label">
+            <span class="type-icon" [ngClass]="'icon-' + getTypeIcon(recommendation.type)">
+
+              <svg *ngIf="recommendation.type === 'HEAT'" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"
+                        fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+
+              <svg *ngIf="recommendation.type === 'WIND'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h8a3 3 0 1 1-3 3"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+
+              <svg *ngIf="recommendation.type === 'RAIN'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 15a4 4 0 0 1-.3-8A6 6 0 0 1 18 9a3 3 0 0 1 0 6H7Z"
+                      fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m9 18-1 3m6-3-1 3m6-3-1 3"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+
+              <svg *ngIf="recommendation.type === 'CROP'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21V11m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+
+            </span>
+
+            <span>{{ getTypeTranslation(recommendation.type) | translate }}</span>
+          </div>
+
+          <span class="priority-badge" [ngClass]="getPriorityClass(recommendation.priority)">
+            {{ getPriorityTranslation(recommendation.priority) | translate }}
+          </span>
+        </div>
+
+        <div class="recommendation-content">
+          <h3>{{ recommendation.titleKey | translate }}</h3>
+          <p class="recommendation-description">
+            {{ recommendation.descriptionKey | translate }}
+          </p>
+        </div>
+
+        <div class="plot-information">
+          <div class="plot-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5 12 4l9 6.5V21H3V10.5Z"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8 21v-7h8v7"
+                    fill="none" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+            <strong>{{ recommendation.plotName }}</strong>
+          </div>
+
+          <span>{{ recommendation.cityNameKey | translate }}</span>
+          <span>{{ getCropTranslationKey(recommendation.crop) | translate }}</span>
+        </div>
+
+        <div class="weather-data">
+          <div>
+            <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.TEMPERATURE' | translate }}</span>
+            <strong><bdi dir="ltr">{{ recommendation.temperatureC }}°C</bdi></strong>
+          </div>
+
+          <div>
+            <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.HUMIDITY' | translate }}</span>
+            <strong><bdi dir="ltr">{{ recommendation.humidityPercent }}%</bdi></strong>
+          </div>
+
+          <div>
+            <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.WIND' | translate }}</span>
+            <strong><bdi dir="ltr">{{ recommendation.windSpeedKmh }} km/h</bdi></strong>
+          </div>
+
+          <div>
+            <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.RAIN' | translate }}</span>
+            <strong><bdi dir="ltr">{{ recommendation.rainProbability }}%</bdi></strong>
+          </div>
+        </div>
+
+        <div class="suggested-action">
+          <span>{{ 'RECOMMENDATIONS_PAGE.ACTION_LABEL' | translate }}</span>
+          <p>{{ recommendation.actionKey | translate }}</p>
+        </div>
+
+        <div class="card-footer">
+          <span class="status-badge" [ngClass]="getStatusClass(recommendation.status)">
+            {{ getStatusTranslation(recommendation.status) | translate }}
+          </span>
+
+          <div class="card-actions">
+
+            <button
+              *ngIf="recommendation.status === 'PENDING'"
+              class="apply-button"
+              type="button"
+              (click)="applyRecommendation(recommendation)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 4 4L19 6"
+                      fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+              {{ 'RECOMMENDATIONS_PAGE.BUTTONS.APPLY' | translate }}
+            </button>
+
+            <button
+              *ngIf="recommendation.status === 'PENDING'"
+              class="dismiss-button"
+              type="button"
+              (click)="dismissRecommendation(recommendation)"
+            >
+              {{ 'RECOMMENDATIONS_PAGE.BUTTONS.DISMISS' | translate }}
+            </button>
+
+            <button
+              *ngIf="recommendation.status !== 'PENDING'"
+              class="restore-button"
+              type="button"
+              (click)="restoreRecommendation(recommendation)"
+            >
+              {{ 'RECOMMENDATIONS_PAGE.BUTTONS.RESTORE' | translate }}
+            </button>
+
+            <button
+              class="irrigation-button"
+              type="button"
+              (click)="goToIrrigation(recommendation)"
+            >
+              {{ 'RECOMMENDATIONS_PAGE.BUTTONS.GO_TO_IRRIGATION' | translate }}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Linked irrigation history -->
+        <section class="irrigation-history">
+
+          <button
+            class="irrigation-history-toggle"
+            type="button"
+            [attr.aria-expanded]="isIrrigationHistoryExpanded(recommendation)"
+            (click)="toggleIrrigationHistory(recommendation)"
+          >
+            <span class="irrigation-history-toggle-content">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18m0-18C8 3 5 6 5 10c0 3 3 5 7 5m0-12c4 0 7 3 7 7 0 3-3 5-7 5"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.7" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+                <path d="M8 21h8"
+                      fill="none" stroke="currentColor"
+                      stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+
+              <span>
+                {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.TITLE' | translate }}
+              </span>
+
+              <span class="irrigation-history-count"><bdi dir="ltr">{{ getLinkedIrrigationCount(recommendation) }}</bdi></span>
+            </span>
+
+            <svg
+              class="history-chevron"
+              [class.expanded]="isIrrigationHistoryExpanded(recommendation)"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"
+                    fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div
+            class="irrigation-history-content"
+            *ngIf="isIrrigationHistoryExpanded(recommendation)"
+          >
+
+            <div class="irrigation-history-summary">
+              <div>
+                <span>
+                  {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.RECORD_COUNT' | translate }}
+                </span>
+                <strong><bdi dir="ltr">{{ getLinkedIrrigationCount(recommendation) }}</bdi></strong>
+              </div>
+
+              <div>
+                <span>
+                  {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.TOTAL_WATER' | translate }}
+                </span>
+                <strong><bdi dir="ltr">{{ getLinkedWaterTotal(recommendation) | number:'1.0-2' }}</bdi> {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.LITERS' | translate }}</strong>
+              </div>
+            </div>
+
+            <div
+              class="irrigation-history-empty"
+              *ngIf="getLinkedIrrigationCount(recommendation) === 0"
+            >
+              <p>
+                {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.EMPTY' | translate }}
+              </p>
+            </div>
+
+            <div
+              class="irrigation-record-list"
+              *ngIf="getLinkedIrrigationCount(recommendation) > 0"
+            >
+
+              <article
+                class="irrigation-record-item"
+                *ngFor="let record of getLinkedIrrigationRecords(recommendation)"
+              >
+
+                <div class="irrigation-record-date">
+                  <span>
+                    {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.DATE' | translate }}
+                  </span>
+                  <strong>
+                    {{ record.irrigationDate | date:'mediumDate' }}
+                  </strong>
+                </div>
+
+                <div class="irrigation-record-details">
+
+                  <div>
+                    <span>
+                      {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.DURATION' | translate }}
+                    </span>
+                    <strong><bdi dir="ltr">{{ record.durationMinutes }}</bdi> {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.MINUTES' | translate }}</strong>
+                  </div>
+
+                  <div>
+                    <span>
+                      {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.WATER' | translate }}
+                    </span>
+                    <strong><bdi dir="ltr">{{ record.waterAmountLiters | number:'1.0-2' }}</bdi> {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.LITERS' | translate }}</strong>
+                  </div>
+
+                  <div>
+                    <span>
+                      {{ 'RECOMMENDATIONS_PAGE.IRRIGATION_HISTORY.METHOD' | translate }}
+                    </span>
+                    <strong>
+                      {{ record.irrigationMethod }}
+                    </strong>
+                  </div>
+
+                </div>
+
+              </article>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </article>
+
+    </div>
+
+    <!-- Empty state -->
+    <ng-template #emptyState>
+      <div
+        class="empty-state"
+        *ngIf="!loading && !error && filteredRecommendations.length === 0"
+      >
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"
+                    fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 5 5"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h3>{{ 'RECOMMENDATIONS_PAGE.EMPTY.TITLE' | translate }}</h3>
+        <p>{{ 'RECOMMENDATIONS_PAGE.EMPTY.DESCRIPTION' | translate }}</p>
+
+        <button type="button" class="reset-button" (click)="resetFilters()">
+          {{ 'RECOMMENDATIONS_PAGE.FILTERS.RESET' | translate }}
+        </button>
+      </div>
+    </ng-template>
+
+  </section>
+
+  <!-- Disclaimer -->
+  <footer class="demo-disclaimer">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"
+              fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 11v5m0-8h.01"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <p>{{ 'RECOMMENDATIONS_PAGE.DISCLAIMER' | translate }}</p>
+  </footer>
+
+</div>
+
+

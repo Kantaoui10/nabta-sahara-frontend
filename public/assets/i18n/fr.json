@@ -1,0 +1,618 @@
+{
+  "APP_NAME": "Nabta Sahara",
+  "MENU": "Menu principal",
+  "DASHBOARD": "Tableau de bord",
+  "PLOTS": "Parcelles agricoles",
+  "IRRIGATION": "Gestion de l’irrigation",
+  "WEATHER": "Météo",
+  "RECOMMENDATIONS": "Recommandations intelligentes",
+  "WATER_TIP_TITLE": "Conseil pour économiser l’eau",
+  "WATER_TIP_TEXT": "L’irrigation tôt le matin réduit les pertes d’eau dues à l’évaporation.",
+  "OVERVIEW": "Vue d’ensemble",
+  "WELCOME": "Bienvenue sur Nabta Sahara",
+  "SUBTITLE": "Votre assistant intelligent pour gérer l’irrigation et économiser l’eau",
+  "ADD_PLOT": "Ajouter une parcelle",
+  "WATER_USAGE": "Consommation d’eau",
+  "SOIL_MOISTURE": "Humidité du sol",
+  "ACTIVE_PLOTS": "Parcelles actives",
+  "PLOTS_UNIT": "parcelles",
+  "WATER_SAVED": "Eau économisée",
+  "VS_LAST_WEEK": "Par rapport à la semaine dernière",
+  "VS_LAST_MONTH": "Par rapport au mois dernier",
+  "GOOD_LEVEL": "Bon niveau",
+  "PLOTS_REGISTERED": "Parcelles enregistrées dans le système",
+  "WATER_CONSUMPTION": "Consommation d’eau",
+  "WATER_CHART_SUBTITLE": "Suivi de la consommation d’eau durant la semaine",
+  "THIS_WEEK": "Cette semaine",
+  "THIS_MONTH": "Ce mois-ci",
+  "MON": "Lun",
+  "TUE": "Mar",
+  "WED": "Mer",
+  "THU": "Jeu",
+  "FRI": "Ven",
+  "SAT": "Sam",
+  "SUN": "Dim",
+  "LOCAL_CONDITIONS": "Conditions météorologiques locales",
+  "SUNNY": "Ensoleillé",
+  "SAHARA_REGION": "Région saharienne",
+  "HUMIDITY": "Humidité",
+  "WIND": "Vent",
+  "SMART_RECOMMENDATION": "Recommandation intelligente",
+  "RECOMMENDATION_SUBTITLE": "Conseils agricoles basés sur les informations disponibles concernant les parcelles et la météo",
+  "IRRIGATION_REQUIRED": "Irrigation recommandée",
+  "RECOMMENDATION_TITLE": "Moment favorable pour irriguer la parcelle",
+  "RECOMMENDATION_TEXT": "L’irrigation tôt le matin peut contribuer à réduire les pertes d’eau par évaporation. Vérifiez l’humidité du sol et les conditions locales avant de procéder.",
+  "SUGGESTED_AMOUNT": "Quantité suggérée",
+  "SUGGESTED_TIME": "Heure suggérée",
+  "MY_PLOTS": "Mes parcelles agricoles",
+  "PLOTS_OVERVIEW": "Aperçu des parcelles",
+  "VIEW_ALL": "Voir tout",
+  "PLOT_ONE": "Parcelle Nord",
+  "PLOT_TWO": "Oasis des palmiers",
+  "PLOT_THREE": "Parcelle Sud",
+  "WHEAT_CROP": "Culture de blé",
+  "DATE_CROP": "Culture de dattes",
+  "TOMATO_CROP": "Culture de tomates",
+  "NEEDS_WATER": "Besoin d’irrigation",
+  "FOOTER_TEXT": "Une gestion intelligente de l’eau pour une agriculture durable",
+  "DASHBOARD_DATA_UNAVAILABLE": "Aucune donnée enregistrée pour le moment",
+  "DASHBOARD_CHART_UNAVAILABLE": "Le graphique apparaîtra après l'enregistrement des opérations d'irrigation.",
+  "DASHBOARD_PENDING_RECOMMENDATIONS": "Recommandations en attente",
+  "DASHBOARD_RECOMMENDATIONS_NOTE": "Recommandations à examiner",
+  "DASHBOARD_RECOMMENDATION_PENDING": "Recommandation en attente",
+  "DASHBOARD_RECOMMENDATION_OTHER": "Dernière recommandation",
+  "DASHBOARD_RECOMMENDATION_PLOT": "Parcelle concernée",
+  "DASHBOARD_VIEW_RECOMMENDATIONS": "Voir les recommandations",
+  "DASHBOARD_NO_RECOMMENDATIONS": "Aucune recommandation pour le moment.",
+  "DASHBOARD_NO_PLOTS": "Aucune parcelle enregistrée pour le moment.",
+  "DASHBOARD_WATER": {
+    "DATABASE_DATA": "Données de la base de données en temps réel",
+    "TOTAL_AREA": "Surface agricole totale",
+    "IRRIGATION_DURATION": "Durée totale d'irrigation",
+    "MINUTES_UNIT": "min",
+    "RECENT_RECORDS": "Opérations d'irrigation récentes",
+    "NO_RECENT_RECORDS": "Aucune opération d'irrigation enregistrée.",
+    "LOAD_PLOTS_ERROR": "Impossible de charger les parcelles agricoles. Veuillez réessayer.",
+    "LOAD_RECORDS_ERROR": "Impossible de charger les opérations d'irrigation. Veuillez réessayer.",
+    "ACTUAL_RECORDS": "Consommation d’eau enregistrée",
+    "NOT_AVAILABLE": "Aucune donnée de capteur disponible",
+    "NOT_CALCULATED": "Pas encore calculé",
+    "CHART_SUBTITLE": "Consommation d’eau basée sur les opérations d’irrigation réellement enregistrées",
+    "THIS_WEEK": "7 derniers jours",
+    "THIS_MONTH": "30 derniers jours",
+    "CHART_ARIA": "Graphique de la consommation réelle d’eau",
+    "NO_RECORDS": "Aucune opération d’irrigation enregistrée pour cette période",
+    "NO_RECORDS_HINT": "Enregistrez une opération d’irrigation réelle pour afficher la consommation d’eau dans le graphique.",
+    "PENDING_COUNT": "Recommandations en attente",
+    "NO_RECOMMENDATION": "Aucune recommandation pour le moment.",
+    "NO_PLOTS": "Aucune parcelle n’a encore été ajoutée.",
+    "IRRIGATION_STATISTICS": "Statistiques d’irrigation",
+    "IRRIGATION_STATISTICS_SUBTITLE": "Résumé de la consommation d’eau par source d’irrigation",
+    "TOTAL_OPERATIONS": "Nombre d’opérations",
+    "TOTAL_CONSUMPTION": "Consommation totale",
+    "TOTAL_DURATION": "Durée totale",
+    "MANUAL_IRRIGATION": "Irrigation manuelle",
+    "RECOMMENDATION_IRRIGATION": "Irrigation par recommandation",
+    "LINKED_RECORDS_ONLY": "Seules les irrigations réellement liées à une recommandation sont comptabilisées",
+    "WATER_USAGE_BY_PLOT": "Consommation d’eau par parcelle",
+    "WATER_USAGE_BY_PLOT_SUBTITLE": "Détails de consommation pour chaque parcelle enregistrée",
+    "CHART_PERIOD": "Période du graphique"
+  },
+  "DASHBOARD_RECOMMENDATIONS": {
+    "TITLE": "Statistiques des recommandations",
+    "SUBTITLE": "Vue d’ensemble des recommandations enregistrées, de leurs statuts et de leurs niveaux de priorité",
+    "TOTAL": "Nombre total de recommandations",
+    "PRIORITY_DISTRIBUTION": "Répartition par priorité",
+    "BY_PRIORITY": "Répartition par priorité",
+    "STATUS_DISTRIBUTION": "Répartition par statut",
+    "BY_STATUS": "Répartition par statut",
+    "HIGH_PRIORITY": "Priorité élevée",
+    "MEDIUM_PRIORITY": "Priorité moyenne",
+    "LOW_PRIORITY": "Priorité faible",
+    "PENDING": "En attente",
+    "APPLIED": "Appliquées",
+    "DISMISSED": "Ignorées",
+    "APPLIED_RATE": "Taux de recommandations appliquées",
+    "PENDING_COUNT": "Recommandations en attente",
+    "LOAD_ERROR": "Impossible de charger les statistiques des recommandations. Veuillez réessayer.",
+    "EMPTY": "Aucune recommandation enregistrée pour le moment."
+  },
+  "PLOTS_PAGE": {
+    "EYEBROW": "Gestion agricole",
+    "TITLE": "Parcelles agricoles",
+    "SUBTITLE": "Suivez et gérez vos parcelles et cultures",
+    "ADD_PLOT": "Ajouter une parcelle",
+    "TOTAL_PLOTS": "Total des parcelles",
+    "TOTAL_AREA": "Surface totale",
+    "CROP_TYPES": "Types de cultures",
+    "IRRIGATION_SYSTEMS": "Systèmes d'irrigation",
+    "SEARCH": "Rechercher par nom, région ou culture...",
+    "ALL_CROPS": "Toutes les cultures",
+    "YOUR_PLOTS": "Vos parcelles",
+    "PLOTS_FOUND": "parcelles",
+    "AREA": "Surface",
+    "TEMPERATURE": "Température",
+    "SOIL": "Type de sol",
+    "IRRIGATION": "Irrigation",
+    "ACTIVE": "Active",
+    "DELETE": "Supprimer",
+    "NO_PLOTS": "Aucune parcelle",
+    "NO_PLOTS_DESC": "Aucune parcelle ne correspond à votre recherche",
+    "ADD_TITLE": "Ajouter une parcelle",
+    "ADD_DESC": "Saisissez les informations de la nouvelle parcelle",
+    "NAME": "Nom de la parcelle",
+    "NAME_PLACEHOLDER": "Exemple : Ferme Al Amal",
+    "REGION": "Région",
+    "REGION_PLACEHOLDER": "Exemple : Guelmim",
+    "CROP": "Culture",
+    "CROP_PLACEHOLDER": "Exemple : Blé",
+    "CANCEL": "Annuler",
+    "SAVE": "Enregistrer",
+    "BACK_TO_DASHBOARD": "Retour au tableau de bord",
+    "DELETE_CONFIRM_TITLE": "Confirmer la suppression",
+    "DELETE_CONFIRM_MESSAGE": "Êtes-vous sûr de vouloir supprimer la parcelle « {{name}} » ? Cette action est irréversible.",
+    "CONFIRM_DELETE": "Confirmer la suppression",
+    "STATUS": {
+      "REGISTERED": "Enregistrée"
+    },
+    "CROPS": {
+      "WHEAT": "Blé",
+      "DATES": "Palmier dattier",
+      "TOMATO": "Tomate"
+    },
+    "SOILS": {
+      "SANDY": "Sableux",
+      "CLAY": "Argileux",
+      "LOAMY": "Limoneux",
+      "SANDY_LOAM": "Sablo-limoneux"
+    },
+    "IRRIGATION_TYPES": {
+      "DRIP": "Goutte-à-goutte",
+      "SPRINKLER": "Aspersion",
+      "SURFACE": "Irrigation de surface"
+    },
+    "OPTIONS": {
+      "UNKNOWN": "Non spécifié"
+    },
+    "GROWTH_STAGE": "Stade de croissance",
+    "GROWTH_STAGE_SAVING": "Enregistrement du stade...",
+    "GROWTH_STAGES": {
+      "UNSPECIFIED": "Stade non spécifié",
+      "WHEAT": {
+        "GERMINATION": "Germination",
+        "TILLERING": "Tallage",
+        "STEM_ELONGATION": "Montaison",
+        "HEADING_FLOWERING": "Épiaison et floraison",
+        "GRAIN_FILLING": "Remplissage des grains",
+        "MATURITY": "Maturation"
+      },
+      "TOMATO": {
+        "SEEDLING": "Stade plantule",
+        "VEGETATIVE_GROWTH": "Croissance végétative",
+        "FLOWERING": "Floraison",
+        "FRUIT_SET": "Nouaison",
+        "FRUIT_RIPENING": "Maturation des fruits"
+      },
+      "DATES": {
+        "ESTABLISHMENT": "Installation",
+        "VEGETATIVE_GROWTH": "Croissance végétative",
+        "FLOWERING_POLLINATION": "Floraison et pollinisation",
+        "FRUIT_DEVELOPMENT": "Développement des fruits",
+        "FRUIT_RIPENING": "Maturation des dattes"
+      }
+    }
+  },
+  "IRRIGATION_PAGE": {
+    "EYEBROW": "GESTION DES RESSOURCES EN EAU",
+    "TITLE": "Gestion de l'irrigation",
+    "SUBTITLE": "Estimez les besoins en eau de vos parcelles agricoles.",
+    "SOURCE": {
+      "TITLE": "Source des données de la parcelle",
+      "DESCRIPTION": "Sélectionnez une parcelle enregistrée ou saisissez les données manuellement.",
+      "SAVED_PLOT": "Parcelle enregistrée",
+      "MANUAL": "Saisie manuelle",
+      "SELECT_PLOT": "Choisir une parcelle",
+      "SELECT_PLACEHOLDER": "Sélectionnez une parcelle...",
+      "AUTO_FILLED": "Les données de la parcelle ont été préremplies. Vous pouvez les modifier.",
+      "NO_PLOTS": "Aucune parcelle enregistrée. Vous pouvez utiliser la saisie manuelle.",
+      "MANUAL_NOTICE": "Saisissez manuellement les données de la parcelle et de la culture."
+    },
+    "FORM": {
+      "TITLE": "Paramètres d'irrigation",
+      "DESCRIPTION": "Renseignez les informations relatives à la parcelle et aux conditions météorologiques pour estimer ses besoins en irrigation.",
+      "CROP": "Culture",
+      "AREA": "Superficie",
+      "SOIL": "Type de sol",
+      "IRRIGATION": "Système d'irrigation",
+      "TEMPERATURE": "Température",
+      "HUMIDITY": "Humidité relative",
+      "RESET": "Réinitialiser",
+      "CALCULATE": "Calculer les besoins en eau"
+    },
+    "RESULT": {
+      "TITLE": "Résultat de l'estimation",
+      "SUBTITLE": "Les résultats suivants présentent une estimation des besoins en irrigation de la parcelle à partir des informations saisies.",
+      "WATER_VOLUME": "Volume d'eau estimé",
+      "LITERS_DAY": "litres / jour",
+      "WATER_DEPTH": "Besoin en eau estimé",
+      "DAY": "jour",
+      "EFFICIENCY": "Efficacité du système",
+      "SYSTEM_EFFICIENCY": "Valeur d'efficacité utilisée dans l'estimation",
+      "RECOMMENDATION": "Conseil d'irrigation",
+      "LOW": "Le besoin en eau estimé est relativement faible.",
+      "NORMAL": "Le besoin en eau estimé est modéré.",
+      "HIGH": "Le besoin en eau estimé est relativement élevé.",
+      "DISCLAIMER": "Important : cette estimation repose sur les informations saisies et les paramètres de calcul utilisés par l'application. Les besoins réels en irrigation peuvent varier selon les conditions du terrain. Vérifiez l'humidité du sol, l'état de la culture et les conditions locales avant toute décision d'irrigation.",
+      "DEMO_DISCLAIMER": "Avertissement : ces valeurs sont indicatives à titre de simulation et d'aide à la décision, et ne remplacent pas une mesure directe sur le terrain."
+    },
+    "HISTORY": {
+      "TITLE": "Historique des calculs",
+      "DESCRIPTION": "Les dernières estimations de la session actuelle.",
+      "EMPTY": "Aucun calcul pour le moment."
+    },
+    "RECORD": {
+      "ACTUAL_BADGE": "Enregistrement réel d’irrigation",
+      "TITLE": "Enregistrer une opération d’irrigation",
+      "DESCRIPTION": "Enregistrez la quantité d’eau utilisée et la durée d’irrigation pour une parcelle enregistrée.",
+      "SELECTED_PLOT": "Parcelle sélectionnée",
+      "DATE": "Date d’irrigation",
+      "TIME": "Heure d’irrigation",
+      "DURATION": "Durée d’irrigation",
+      "WATER_AMOUNT": "Quantité d’eau",
+      "METHOD": "Méthode d’irrigation",
+      "NOTES": "Remarques",
+      "SAVE": "Enregistrer l’opération d’irrigation",
+      "SAVE_SUCCESS": "L’opération d’irrigation a été enregistrée avec succès.",
+      "SAVE_ERROR": "Impossible d’enregistrer l’opération d’irrigation.",
+      "ERROR_SELECT_PLOT": "Veuillez d’abord sélectionner une parcelle enregistrée.",
+      "ERROR_DATE": "Veuillez saisir une date et une heure valides.",
+      "ERROR_DURATION": "Veuillez saisir une durée d’irrigation valide en minutes.",
+      "ERROR_WATER_AMOUNT": "Veuillez saisir une quantité d’eau supérieure à zéro.",
+      "ERROR_METHOD": "Veuillez sélectionner une méthode d’irrigation.",
+      "HISTORY_TITLE": "Historique des opérations d’irrigation",
+      "HISTORY_DESCRIPTION": "Opérations enregistrées pour cette parcelle.",
+      "HISTORY_EMPTY": "Aucune opération d’irrigation n’a encore été enregistrée.",
+      "MINUTES": "minutes",
+      "SOURCE_MANUAL": "Saisie manuelle",
+      "SOURCE_RECOMMENDATION": "Recommandation",
+      "DELETE": "Supprimer",
+      "CONFIRM_DELETE": "Voulez-vous vraiment supprimer cet enregistrement d'irrigation ?"
+    }
+  },
+  "WEATHER_PAGE": {
+    "EYEBROW": "Surveillance météorologique agricole",
+    "TITLE": "Conditions météorologiques",
+    "SUBTITLE": "Suivez les conditions météorologiques et leur impact sur les parcelles et les cultures agricoles",
+    "LOADING": "Chargement des données météorologiques...",
+    "ERROR": "Impossible de charger les données météo. Vérifiez votre connexion et réessayez.",
+    "RETRY": "Réessayer",
+    "CITIES": {
+      "SMARA": "Es-Semara",
+      "LAAYOUNE": "Laâyoune",
+      "GUELMIM": "Guelmim",
+      "TANTAN": "Tan-Tan",
+      "DAKHLA": "Dakhla",
+      "BOUJDOUR": "Boujdour",
+      "TARFAYA": "Tarfaya"
+    },
+    "LOCATION": {
+      "TITLE": "Localisation géographique",
+      "DESCRIPTION": "Choisissez une ville ou associez la météo à l'une des parcelles enregistrées",
+      "CITY": "Ville",
+      "PLOT": "Parcelle enregistrée",
+      "PLOT_PLACEHOLDER": "Choisir une parcelle (facultatif)",
+      "NO_PLOTS": "Aucune parcelle enregistrée",
+      "ALL_PLOTS_FALLBACK": "Aucune parcelle correspondante trouvée pour cette ville. Toutes les parcelles enregistrées sont affichées."
+    },
+    "CURRENT": {
+      "TITLE": "Conditions météorologiques actuelles"
+    },
+    "METRICS": {
+      "HUMIDITY": "Humidité",
+      "HUMIDITY_NOTE": "Taux d'humidité de l'air",
+      "WIND": "Vitesse du vent",
+      "RAIN": "Probabilité de pluie",
+      "RAIN_NOTE": "Probabilité de précipitations",
+      "EVAPORATION": "Indice d'évapotranspiration",
+      "DAY": "jour"
+    },
+    "CONDITIONS": {
+      "SUNNY": "Ensoleillé",
+      "PARTLY_CLOUDY": "Partiellement nuageux",
+      "CLOUDY": "Nuageux",
+      "WINDY": "Venteux",
+      "RAINY": "Pluvieux"
+    },
+    "FORECAST": {
+      "TITLE": "Prévisions des prochains jours",
+      "DESCRIPTION": "Prévisions météorologiques pour les cinq prochains jours"
+    },
+    "DAYS": {
+      "DAY_1": "Premier jour",
+      "DAY_2": "Deuxième jour",
+      "DAY_3": "Troisième jour",
+      "DAY_4": "Quatrième jour",
+      "DAY_5": "Cinquième jour"
+    },
+    "ALERTS": {
+      "TITLE": "Alertes agricoles",
+      "DESCRIPTION": "Conseils agricoles basés sur les conditions météorologiques actuelles",
+      "HEAT_TITLE": "Alerte de forte chaleur",
+      "HEAT": "Les températures sont élevées. Les pertes d'eau par évaporation peuvent augmenter. Il est conseillé de surveiller l'humidité du sol et d'adapter les horaires d'irrigation, en évitant les heures les plus chaudes.",
+      "WIND_TITLE": "Alerte de vents forts",
+      "WIND": "La vitesse du vent est élevée. Elle peut réduire l'efficacité de l'irrigation par aspersion et augmenter les pertes d'eau. Vérifiez le système d'irrigation et évitez l'aspersion en cas de vents forts.",
+      "NORMAL_TITLE": "Conditions météorologiques stables",
+      "NORMAL": "Aucune alerte météorologique particulière n'est actuellement signalée. Continuez à surveiller les besoins des cultures et l'humidité du sol."
+    }
+  },
+  "RECOMMENDATIONS_PAGE": {
+    "TITLE": "Recommandations intelligentes",
+    "SUBTITLE": "Recommandations agricoles basées sur les parcelles enregistrées et les informations météorologiques disponibles",
+    "STATS": {
+      "PLOTS": "Parcelles enregistrées",
+      "PENDING": "Recommandations en attente",
+      "HIGH_PRIORITY": "Priorité élevée",
+      "APPLIED": "Recommandations appliquées"
+    },
+    "FILTERS": {
+      "TITLE": "Filtrer les recommandations",
+      "DESCRIPTION": "Utilisez les filtres pour trouver les recommandations pertinentes",
+      "CITY": "Ville",
+      "PLOT": "Parcelle",
+      "TYPE": "Type de recommandation",
+      "PRIORITY": "Priorité",
+      "ALL_CITIES": "Toutes les villes",
+      "ALL_PLOTS": "Toutes les parcelles",
+      "ALL_TYPES": "Tous les types",
+      "ALL_PRIORITIES": "Toutes les priorités",
+      "RESET": "Réinitialiser"
+    },
+    "LIST": {
+      "TITLE": "Recommandations disponibles",
+      "RESULTS": "Nombre de résultats :"
+    },
+    "TYPES": {
+      "HEAT": "Alerte chaleur",
+      "WIND": "Alerte vent",
+      "RAIN": "Probabilité de pluie",
+      "CROP": "Besoins de la culture"
+    },
+    "PRIORITIES": {
+      "HIGH": "Élevée",
+      "MEDIUM": "Moyenne",
+      "LOW": "Faible"
+    },
+    "STATUSES": {
+      "PENDING": "En attente",
+      "APPLIED": "Appliquée",
+      "DISMISSED": "Ignorée"
+    },
+    "CARDS": {
+      "HEAT": {
+        "TITLE": "Température élevée",
+        "DESCRIPTION": "Des températures élevées peuvent augmenter les pertes d'eau par évaporation et accroître les besoins hydriques des cultures.",
+        "ACTION": "Vérifiez les horaires d'irrigation, évitez si possible les périodes de forte chaleur et contrôlez l'humidité du sol avant d'augmenter l'apport en eau."
+      },
+      "WIND": {
+        "TITLE": "Vitesse du vent élevée",
+        "DESCRIPTION": "Une vitesse du vent élevée peut perturber la distribution de l'eau par aspersion.",
+        "ACTION": "Surveillez la vitesse du vent avant de démarrer l'irrigation et évitez l'aspersion pendant les vents forts."
+      },
+      "RAIN": {
+        "TITLE": "Probabilité de précipitations",
+        "DESCRIPTION": "Les prévisions météorologiques disponibles indiquent une probabilité de précipitations.",
+        "ACTION": "Vérifiez les prévisions de pluie et l'humidité du sol avant de lancer un nouveau cycle d'irrigation afin d'éviter un excès d'eau."
+      },
+      "CROP": {
+        "TITLE": "Vérifier les besoins de la culture",
+        "DESCRIPTION": "Les besoins en eau varient selon la culture, son stade de développement et le type de sol.",
+        "ACTION": "Vérifiez les besoins de la culture, le type de sol et la superficie de la parcelle, puis utilisez le calculateur d'irrigation pour estimer la quantité d'eau."
+      }
+    },
+    "CROP_ADVICE": {
+      "WHEAT": {
+        "HEAT": {
+          "TITLE": "Risque de stress thermique pour le blé",
+          "DESCRIPTION": "Les températures élevées peuvent affecter la croissance du blé et augmenter les pertes d'eau, notamment pendant les stades sensibles de développement.",
+          "ACTION": "Surveillez l'humidité du sol et le stade de développement du blé. Vérifiez la régularité de l'irrigation sans augmenter les apports sans confirmer les besoins de la parcelle."
+        },
+        "WIND": {
+          "TITLE": "Vents forts dans la parcelle de blé",
+          "DESCRIPTION": "Les vents forts peuvent perturber la distribution de l'eau d'irrigation et accélérer le dessèchement de la surface du sol.",
+          "ACTION": "Vérifiez la répartition de l'eau et surveillez l'état du sol et des cultures. Évitez l'aspersion pendant les vents forts."
+        },
+        "RAIN": {
+          "TITLE": "Pluies possibles dans la parcelle de blé",
+          "DESCRIPTION": "Les prévisions indiquent un risque de pluie qui pourrait couvrir une partie des besoins en eau du blé.",
+          "ACTION": "Consultez les prévisions de pluie et vérifiez l'humidité du sol avant d'irriguer. Évitez tout apport supplémentaire si le sol est suffisamment humide."
+        },
+        "CROP": {
+          "TITLE": "Suivi des besoins en eau du blé",
+          "DESCRIPTION": "Les besoins en eau du blé varient selon son stade de développement, le type de sol et les conditions climatiques.",
+          "ACTION": "Surveillez le stade de développement du blé et l'humidité du sol avant de déterminer le moment et la quantité d'irrigation."
+        }
+      },
+      "TOMATO": {
+        "HEAT": {
+          "TITLE": "Alerte chaleur pour la culture de tomate",
+          "DESCRIPTION": "Les températures élevées peuvent provoquer un stress thermique chez la tomate, affecter la floraison et la nouaison, et augmenter les pertes d'eau.",
+          "ACTION": "Surveillez régulièrement l'humidité du sol et maintenez une irrigation régulière selon les besoins des plants. Évitez d'irriguer pendant les heures les plus chaudes."
+        },
+        "WIND": {
+          "TITLE": "Vents forts dans la parcelle de tomate",
+          "DESCRIPTION": "Les vents forts peuvent augmenter les pertes d'eau et affecter la stabilité des plants ainsi que la distribution de l'irrigation.",
+          "ACTION": "Vérifiez les tuteurs et surveillez le système d'irrigation. Évitez l'aspersion pendant les vents forts."
+        },
+        "RAIN": {
+          "TITLE": "Pluies possibles dans la parcelle de tomate",
+          "DESCRIPTION": "Les pluies prévues peuvent augmenter l'humidité du sol. Il convient donc d'éviter les excès d'irrigation.",
+          "ACTION": "Vérifiez l'humidité du sol et le drainage. Reportez l'irrigation si le sol dispose déjà d'une humidité suffisante."
+        },
+        "CROP": {
+          "TITLE": "Suivi des besoins en eau de la tomate",
+          "DESCRIPTION": "La tomate nécessite un suivi régulier de l'humidité du sol. Ses besoins en eau varient selon son stade de développement et les conditions météorologiques.",
+          "ACTION": "Surveillez l'humidité au niveau des racines et maintenez une irrigation régulière en tenant compte du type de sol et du stade de développement."
+        }
+      },
+      "DATE_PALM": {
+        "HEAT": {
+          "TITLE": "Températures élevées dans la palmeraie",
+          "DESCRIPTION": "Le palmier dattier tolère des températures relativement élevées, mais une chaleur extrême peut augmenter l'évaporation et les besoins en eau.",
+          "ACTION": "Surveillez l'humidité du sol autour de la zone racinaire et vérifiez la disponibilité de l'eau. N'augmentez pas l'irrigation uniquement en raison des températures élevées."
+        },
+        "WIND": {
+          "TITLE": "Vents forts dans la palmeraie",
+          "DESCRIPTION": "Les vents forts peuvent augmenter l'évaporation et affecter certaines opérations agricoles dans la palmeraie.",
+          "ACTION": "Surveillez l'humidité du sol et l'efficacité du réseau d'irrigation. Vérifiez l'état des arbres et des fruits après les vents forts."
+        },
+        "RAIN": {
+          "TITLE": "Pluies possibles dans la palmeraie",
+          "DESCRIPTION": "Les pluies prévues peuvent contribuer à couvrir une partie des besoins en eau des palmiers, selon la quantité de pluie et le type de sol.",
+          "ACTION": "Vérifiez l'humidité du sol et les précipitations réellement reçues avant de lancer le prochain cycle d'irrigation."
+        },
+        "CROP": {
+          "TITLE": "Suivi des besoins en eau du palmier dattier",
+          "DESCRIPTION": "Les besoins en eau du palmier dattier varient selon l'âge de l'arbre, le stade de développement des fruits, le type de sol et les conditions climatiques.",
+          "ACTION": "Surveillez l'humidité du sol autour de la zone racinaire et tenez compte de l'âge des palmiers et de leur stade de développement pour organiser l'irrigation."
+        }
+      },
+      "GROWTH_STAGES": {
+        "WHEAT": {
+          "WHEAT_GERMINATION": {
+            "TITLE": "Suivi de la germination du blé",
+            "DESCRIPTION": "Le stade de germination nécessite une humidité adaptée dans la zone des semences pour favoriser la levée et l'installation des plants.",
+            "ACTION": "Surveillez l'humidité du sol autour des semences en évitant le dessèchement comme l'excès d'eau. Vérifiez l'uniformité de l'irrigation."
+          },
+          "WHEAT_TILLERING": {
+            "TITLE": "Suivi du tallage du blé",
+            "DESCRIPTION": "Le tallage est essentiel pour développer un nombre suffisant de talles et dépend de la croissance de la plante ainsi que de la disponibilité en eau et en nutriments.",
+            "ACTION": "Surveillez l'humidité du sol et l'état des talles. Maintenez une irrigation régulière selon les besoins de la culture et le type de sol."
+          },
+          "WHEAT_STEM_ELONGATION": {
+            "TITLE": "Suivi de la montaison du blé",
+            "DESCRIPTION": "Pendant la montaison, la croissance de la plante s'accélère et tout stress hydrique peut nuire au développement de la culture.",
+            "ACTION": "Surveillez l'humidité du sol et les conditions météorologiques. Vérifiez l'absence de signes de stress hydrique avant de modifier les doses d'irrigation."
+          },
+          "WHEAT_HEADING_FLOWERING": {
+            "TITLE": "Suivi de l'épiaison et de la floraison du blé",
+            "DESCRIPTION": "L'épiaison et la floraison sont des stades critiques où un stress thermique ou hydrique peut affecter la formation des grains.",
+            "ACTION": "Surveillez la température et l'humidité du sol durant cette phase. Lorsque l'irrigation est maîtrisable, évitez d'exposer la culture au stress hydrique."
+          },
+          "WHEAT_GRAIN_FILLING": {
+            "TITLE": "Suivi du remplissage des grains du blé",
+            "DESCRIPTION": "Durant le remplissage des grains, les nutriments continuent de migrer vers les grains et un stress sévère peut limiter leur développement.",
+            "ACTION": "Surveillez l'humidité du sol et la température. Contrôlez l'état des plants et des grains en tenant compte de la proximité de la maturité."
+          },
+          "WHEAT_MATURITY": {
+            "TITLE": "Suivi de la maturation du blé",
+            "DESCRIPTION": "À maturité, les besoins de la culture évoluent à l'approche de la récolte. L'état des plants et du sol doit être pris en compte.",
+            "ACTION": "Surveillez les signes de maturité et l'état des grains. Évitez toute irrigation inutile à l'approche de la récolte."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Préciser le stade de croissance du blé",
+            "DESCRIPTION": "Le stade de croissance du blé n'a pas été renseigné pour cette parcelle, ce qui empêche d'adapter le conseil au stade actuel.",
+            "ACTION": "Mettez à jour le stade de croissance du blé sur la page des parcelles agricoles pour recevoir des recommandations plus ciblées."
+          }
+        },
+        "TOMATO": {
+          "TOMATO_SEEDLING": {
+            "TITLE": "Suivi du stade plantule de la tomate",
+            "DESCRIPTION": "Les jeunes plants de tomate nécessitent une humidité adéquate autour de la zone racinaire tout en évitant l'excès d'eau.",
+            "ACTION": "Surveillez l'humidité du sol autour des plantules. Assurez un bon drainage et évitez le dessèchement de la zone racinaire."
+          },
+          "TOMATO_VEGETATIVE_GROWTH": {
+            "TITLE": "Suivi de la croissance végétative de la tomate",
+            "DESCRIPTION": "Durant la croissance végétative, les feuilles, les tiges et les racines se développent et la plante dépend d'un apport en eau régulier.",
+            "ACTION": "Surveillez le développement des plants et l'humidité du sol. Maintenez une irrigation régulière selon le type de sol et la météo."
+          },
+          "TOMATO_FLOWERING": {
+            "TITLE": "Suivi de la floraison de la tomate",
+            "DESCRIPTION": "La floraison est déterminante pour la formation des fruits ; les températures élevées et le stress hydrique peuvent compromettre la nouaison.",
+            "ACTION": "Surveillez la température et l'humidité du sol. Évitez les fortes variations d'apport en eau pendant la floraison."
+          },
+          "TOMATO_FRUIT_SET": {
+            "TITLE": "Suivi de la nouaison de la tomate",
+            "DESCRIPTION": "Pendant la nouaison, les jeunes fruits commencent à se former et une disponibilité régulière en eau est essentielle au bon développement.",
+            "ACTION": "Surveillez l'humidité au niveau des racines et l'état des jeunes fruits. Évitez l'excès d'irrigation comme le dessèchement sévère du sol."
+          },
+          "TOMATO_FRUIT_RIPENING": {
+            "TITLE": "Suivi de la maturation des fruits de la tomate",
+            "DESCRIPTION": "Les besoins de la tomate changent durant la maturation et les fluctuations d'humidité du sol peuvent altérer la qualité des fruits.",
+            "ACTION": "Maintenez l'humidité du sol aussi stable que possible. Surveillez l'évolution de la maturation et l'état des fruits avant la récolte."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Préciser le stade de croissance de la tomate",
+            "DESCRIPTION": "Le stade de croissance de la tomate n'a pas été renseigné pour cette parcelle, ce qui empêche d'adapter le conseil au stade actuel.",
+            "ACTION": "Mettez à jour le stade de croissance de la tomate sur la page des parcelles agricoles pour recevoir des recommandations plus ciblées."
+          }
+        },
+        "DATE_PALM": {
+          "DATE_PALM_ESTABLISHMENT": {
+            "TITLE": "Suivi de l'installation du palmier dattier",
+            "DESCRIPTION": "En phase d'installation, le palmier dattier nécessite un suivi de l'enracinement et une humidité adaptée autour de la zone racinaire.",
+            "ACTION": "Surveillez l'humidité du sol autour du palmier et veillez à une répartition uniforme de l'eau sans stagnation excessive."
+          },
+          "DATE_PALM_VEGETATIVE_GROWTH": {
+            "TITLE": "Suivi de la croissance végétative du palmier dattier",
+            "DESCRIPTION": "Durant la croissance végétative, les palmes et la structure de l'arbre se développent en fonction de l'eau disponible et du climat.",
+            "ACTION": "Surveillez l'état des palmes et l'humidité du sol. Vérifiez l'efficacité du réseau d'irrigation autour de la zone racinaire."
+          },
+          "DATE_PALM_FLOWERING_POLLINATION": {
+            "TITLE": "Suivi de la floraison et de la pollinisation du palmier",
+            "DESCRIPTION": "La floraison et la pollinisation sont essentielles à la production de dattes et peuvent être influencées par les conditions climatiques.",
+            "ACTION": "Surveillez l'état des inflorescences et le déroulement de la pollinisation. Soyez attentif au vent et aux températures durant cette période."
+          },
+          "DATE_PALM_FRUIT_DEVELOPMENT": {
+            "TITLE": "Suivi du développement des fruits du palmier dattier",
+            "DESCRIPTION": "Pendant le développement des dattes, il devient primordial de suivre la croissance des fruits et les apports en eau selon l'état de l'arbre et du sol.",
+            "ACTION": "Surveillez le développement des fruits et l'humidité du sol. Vérifiez la régularité de l'irrigation sans vous baser uniquement sur la température."
+          },
+          "DATE_PALM_FRUIT_RIPENING": {
+            "TITLE": "Suivi de la maturation des dattes",
+            "DESCRIPTION": "L'état des fruits évolue durant la maturation ; il convient de suivre leur développement et les conditions ambiantes à l'approche de la récolte.",
+            "ACTION": "Surveillez la maturation et l'état des dattes. Ajustez les besoins en irrigation selon l'état du sol et des palmiers."
+          },
+          "UNSPECIFIED": {
+            "TITLE": "Préciser le stade de croissance du palmier dattier",
+            "DESCRIPTION": "Le stade de croissance du palmier dattier n'a pas été renseigné pour cette parcelle, ce qui empêche d'adapter le conseil au stade actuel.",
+            "ACTION": "Mettez à jour le stade de croissance du palmier dattier sur la page des parcelles agricoles pour recevoir des recommandations plus ciblées."
+          }
+        }
+      }
+    },
+    "WEATHER": {
+      "TEMPERATURE": "Température",
+      "HUMIDITY": "Humidité",
+      "WIND": "Vent",
+      "RAIN": "Probabilité de pluie"
+    },
+    "ACTION_LABEL": "Action suggérée",
+    "BUTTONS": {
+      "APPLY": "Appliquer",
+      "DISMISS": "Ignorer",
+      "RESTORE": "Restaurer",
+      "GO_TO_IRRIGATION": "Aller à l'irrigation"
+    },
+    "EMPTY": {
+      "TITLE": "Aucune recommandation correspondante",
+      "DESCRIPTION": "Aucune recommandation ne correspond aux filtres sélectionnés. Essayez de modifier les critères."
+    },
+    "IRRIGATION_HISTORY": {
+      "TITLE": "Historique d’irrigation lié à la recommandation",
+      "RECORD_COUNT": "Nombre d’opérations d’irrigation",
+      "TOTAL_WATER": "Quantité totale d’eau utilisée",
+      "LITERS": "litres",
+      "EMPTY": "Aucune opération d’irrigation n’est encore liée à cette recommandation.",
+      "DATE": "Date d’irrigation",
+      "DURATION": "Durée d’irrigation",
+      "MINUTES": "minutes",
+      "WATER": "Quantité d’eau",
+      "METHOD": "Méthode d’irrigation"
+    },
+    "DISCLAIMER": "Ces recommandations sont générées à partir des informations disponibles sur les parcelles et les conditions météorologiques, ainsi que de règles d'aide prédéfinies. Elles sont destinées à soutenir la prise de décision et ne remplacent pas une évaluation sur le terrain. Vérifiez l'humidité du sol et les conditions réelles avant toute décision d'irrigation."
+  },
+  "THEME": {
+    "DARK": "Mode sombre",
+    "LIGHT": "Mode clair"
+  }
+}

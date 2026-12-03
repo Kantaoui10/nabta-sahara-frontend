@@ -1,0 +1,63 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="auth-badge">Nabta Sahara</span>
+      <h1>{{ mode === 'login' ? (currentLang === 'fr' ? 'Connexion' : currentLang === 'en' ? 'Sign In' : 'تسجيل الدخول') : (currentLang === 'fr' ? 'Créer un compte' : currentLang === 'en' ? 'Create Account' : 'إنشاء حساب جديد') }}</h1>
+      <p>{{ currentLang === 'fr' ? 'Accédez à vos parcelles, à l’irrigation et aux recommandations agricoles.' : currentLang === 'en' ? 'Access your plots, irrigation management, and smart recommendations.' : 'تابع أراضيك الزراعية وإدارة الري والتوصيات الذكية في نبتة الصحراء.' }}</p>
+    </div>
+
+    @if (currentUser) {
+      <div class="active-session-box">
+        <div><strong>{{ currentUser.fullName }}</strong><span>{{ currentUser.email }}</span></div>
+        <div class="session-actions">
+          <a routerLink="/" class="btn-secondary">{{ currentLang === 'fr' ? 'Tableau de bord' : currentLang === 'en' ? 'Dashboard' : 'لوحة التحكم' }}</a>
+          <button type="button" class="btn-outline" (click)="signOut()">{{ currentLang === 'fr' ? 'Déconnexion' : currentLang === 'en' ? 'Sign Out' : 'تسجيل الخروج' }}</button>
+        </div>
+      </div>
+    }
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" role="tab" class="auth-tab" [class.active]="mode === 'login'" (click)="switchMode('login')">{{ currentLang === 'fr' ? 'Connexion' : currentLang === 'en' ? 'Login' : 'تسجيل الدخول' }}</button>
+      <button type="button" role="tab" class="auth-tab" [class.active]="mode === 'register'" (click)="switchMode('register')">{{ currentLang === 'fr' ? 'Inscription' : currentLang === 'en' ? 'Register' : 'إنشاء حساب' }}</button>
+    </div>
+
+    @if (errorMessage) {
+      <div class="auth-alert" role="alert">{{ errorMessage }}</div>
+    }
+
+    <form class="auth-form" (ngSubmit)="onSubmit()">
+      @if (mode === 'register') {
+        <div class="form-group">
+          <label for="fullName">{{ currentLang === 'fr' ? 'Nom complet' : currentLang === 'en' ? 'Full Name' : 'الاسم الكامل' }}</label>
+          <input id="fullName" type="text" name="fullName" [(ngModel)]="fullName" required />
+        </div>
+        <div class="form-group">
+          <label for="farmName">{{ currentLang === 'fr' ? 'Exploitation / Région' : currentLang === 'en' ? 'Farm / Region' : 'اسم المزرعة أو المنطقة' }}</label>
+          <input id="farmName" type="text" name="farmName" [(ngModel)]="farmName" />
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="email">{{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email Address' : 'البريد الإلكتروني' }}</label>
+        <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">{{ currentLang === 'fr' ? 'Mot de passe' : currentLang === 'en' ? 'Password' : 'كلمة المرور' }}</label>
+        <div class="password-row">
+          <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+          <button type="button" class="password-toggle" (click)="showPassword = !showPassword">{{ showPassword ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء') : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار') }}</button>
+        </div>
+      </div>
+
+      @if (mode === 'register') {
+        <div class="form-group">
+          <label for="confirmPassword">{{ currentLang === 'fr' ? 'Confirmer le mot de passe' : currentLang === 'en' ? 'Confirm Password' : 'تأكيد كلمة المرور' }}</label>
+          <input id="confirmPassword" [type]="showPassword ? 'text' : 'password'" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="••••••••" required />
+        </div>
+      }
+
+      <button type="submit" class="auth-submit" [disabled]="isSubmitting">{{ isSubmitting ? '...' : (mode === 'login' ? (currentLang === 'fr' ? 'Se connecter' : currentLang === 'en' ? 'Sign In' : 'دخول') : (currentLang === 'fr' ? 'Créer le compte' : currentLang === 'en' ? 'Create Account' : 'إنشاء الحساب')) }}</button>
+    </form>
+  </div>
+</div>
