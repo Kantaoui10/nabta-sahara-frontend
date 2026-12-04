@@ -1,589 +1,762 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+/* =====================================================
+   NABTA SAHARA — Global Design System v2.0
+   Premium SaaS · Agricultural · RTL-first
+   ===================================================== */
 
-* {
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================
+   CSS Custom Properties — Design Tokens
+   ===================================================== */
+:root {
+  /* Brand */
+  --brand-primary:   #2D6A4F;
+  --brand-accent:    #40916C;
+  --brand-light:     #74C69D;
+  --brand-pale:      #D8F3DC;
+  --brand-sand:      #E8DCC8;
+  --brand-sand-dark: #D4C4A8;
+
+  /* Surfaces (Light) */
+  --bg-page:    #F4F7F5;
+  --bg-card:    #FFFFFF;
+  --bg-subtle:  #F0F4F1;
+  --bg-inset:   #EAF0EC;
+
+  /* Sidebar */
+  --sidebar-bg:        #0F2318;
+  --sidebar-text:      rgba(255,255,255,0.75);
+  --sidebar-text-high: #FFFFFF;
+  --sidebar-muted:     rgba(255,255,255,0.4);
+  --sidebar-active-bg: rgba(116, 198, 157, 0.15);
+  --sidebar-hover-bg:  rgba(255,255,255,0.06);
+  --sidebar-width:     252px;
+  --sidebar-collapsed: 64px;
+
+  /* Text */
+  --text-primary:   #0F1F17;
+  --text-secondary: #4A6355;
+  --text-muted:     #7A9485;
+  --text-disabled:  #B0C4BA;
+
+  /* Borders */
+  --border-soft:   #E2EBE5;
+  --border-medium: #C8DAD0;
+  --border-strong: #A5BFAF;
+
+  /* Status */
+  --status-high:   #DC2626;
+  --status-high-bg:#FEF2F2;
+  --status-mid:    #D97706;
+  --status-mid-bg: #FFFBEB;
+  --status-low:    #16A34A;
+  --status-low-bg: #F0FDF4;
+  --status-info:   #0EA5E9;
+  --status-info-bg:#F0F9FF;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15,35,24,0.05);
+  --shadow-sm: 0 2px 8px rgba(15,35,24,0.07), 0 1px 2px rgba(15,35,24,0.04);
+  --shadow-md: 0 4px 16px rgba(15,35,24,0.09), 0 2px 4px rgba(15,35,24,0.05);
+  --shadow-lg: 0 8px 32px rgba(15,35,24,0.12), 0 4px 8px rgba(15,35,24,0.06);
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-pill: 999px;
+
+  /* Spacing (8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Cairo', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Inter', sans-serif;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 320ms ease;
+}
+
+/* =====================================================
+   Dark Mode Tokens
+   ===================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page:    #0A1510;
+  --bg-card:    #111E17;
+  --bg-subtle:  #162019;
+  --bg-inset:   #1C2B22;
+
+  --sidebar-bg:        #070F0B;
+  --sidebar-active-bg: rgba(116, 198, 157, 0.12);
+
+  --text-primary:   #E8F2EC;
+  --text-secondary: #94B8A4;
+  --text-muted:     #6A8C7A;
+  --text-disabled:  #3D5547;
+
+  --border-soft:   #1E2E26;
+  --border-medium: #263830;
+  --border-strong: #304A3C;
+
+  --status-high-bg: rgba(220,38,38,0.12);
+  --status-mid-bg:  rgba(217,119,6,0.12);
+  --status-low-bg:  rgba(22,163,74,0.12);
+  --status-info-bg: rgba(14,165,233,0.12);
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.2);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4), 0 4px 8px rgba(0,0,0,0.25);
+}
+
+/* =====================================================
+   Reset & Base
+   ===================================================== */
+*, *::before, *::after {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
-  min-height: 100%;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'DM Sans', 'Cairo', sans-serif;
-  background: #f5f7f4;
-  color: #20352b;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition-slow), color var(--transition-slow);
 }
 
-button,
-input,
-select,
-textarea {
+[dir='rtl'], [dir='rtl'] body {
+  font-family: var(--font-arabic);
+}
+
+button, input, select, textarea {
   font: inherit;
 }
 
-button,
-select {
-  outline-color: #80b68d;
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
 }
 
-[dir='rtl'] {
-  font-family: 'Cairo', sans-serif;
+a {
+  color: var(--brand-accent);
+  text-decoration: none;
 }
 
-/* =========================================
-   Dark Mode Theme
-   ========================================= */
-[data-theme='dark'] {
-  color-scheme: dark;
+a:hover {
+  text-decoration: underline;
 }
 
-[data-theme='dark'] body,
+img, svg {
+  display: block;
+}
+
+/* =====================================================
+   Typography Scale
+   ===================================================== */
+h1 { font-size: 28px; font-weight: 700; line-height: 1.25; letter-spacing: -0.5px; }
+h2 { font-size: 22px; font-weight: 700; line-height: 1.3;  letter-spacing: -0.3px; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.4;  }
+h4 { font-size: 15px; font-weight: 600; line-height: 1.5;  }
+
+/* =====================================================
+   Cards — Base Class
+   ===================================================== */
+.ns-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  transition: box-shadow var(--transition-base);
+}
+
+.ns-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   Buttons — Base Classes
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: #fff;
+  border: 1.5px solid var(--brand-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(45,106,79,0.3);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--brand-primary);
+  border: 1.5px solid var(--border-medium);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--brand-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--status-high);
+  border: 1.5px solid #FECACA;
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--status-high-bg);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 13px 24px;
+  font-size: 15px;
+  border-radius: var(--radius-lg);
+}
+
+/* Full-width button */
+.btn-block {
+  width: 100%;
+}
+
+/* =====================================================
+   Form Inputs — Base Classes
+   ===================================================== */
+.ns-input,
+.ns-select {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+
+.ns-input::placeholder { color: var(--text-disabled); }
+
+.ns-input:focus,
+.ns-select:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(64,145,108,0.12);
+}
+
+/* Password wrapper with inline toggle */
+.ns-password-wrap {
+  position: relative;
+}
+.ns-password-wrap .ns-input {
+  padding-inline-end: 56px;
+}
+.ns-password-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-inline-start: 1px solid var(--border-soft);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+[dir='rtl'] .ns-password-toggle {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.ns-password-toggle:hover {
+  color: var(--brand-accent);
+  background: var(--bg-subtle);
+}
+
+/* Form label */
+.ns-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.1px;
+}
+
+/* Form group */
+.ns-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* =====================================================
+   Badges & Chips
+   ===================================================== */
+.ns-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ns-badge-high   { background: var(--status-high-bg); color: var(--status-high); }
+.ns-badge-mid    { background: var(--status-mid-bg);  color: var(--status-mid);  }
+.ns-badge-low    { background: var(--status-low-bg);  color: var(--status-low);  }
+.ns-badge-info   { background: var(--status-info-bg); color: var(--status-info); }
+.ns-badge-green  { background: var(--brand-pale);     color: var(--brand-primary); }
+.ns-badge-sand   { background: var(--brand-sand);     color: #7A5C2E; }
+.ns-badge-neutral { background: var(--bg-inset); color: var(--text-secondary); }
+
+/* =====================================================
+   Page Layout Helpers
+   ===================================================== */
+.ns-page {
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  max-width: 1280px;
+}
+
+.ns-page-header {
+  margin-bottom: var(--space-8);
+}
+
+.ns-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: var(--space-2);
+}
+
+.ns-page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.ns-page-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Section header inside page */
+.ns-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.ns-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ns-section-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =====================================================
+   Stat Cards
+   ===================================================== */
+.ns-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 110px;
+}
+
+.ns-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--brand-pale);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ns-stat-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ns-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.ns-stat-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* =====================================================
+   Empty States
+   ===================================================== */
+.ns-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.ns-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-disabled);
+}
+
+.ns-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* =====================================================
+   Alert / Info Banners
+   ===================================================== */
+.ns-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ns-alert-success { background: var(--status-low-bg); color: #166534; border: 1px solid #BBF7D0; }
+.ns-alert-error   { background: var(--status-high-bg); color: #991B1B; border: 1px solid #FECACA; }
+.ns-alert-warning { background: var(--status-mid-bg); color: #92400E; border: 1px solid #FDE68A; }
+.ns-alert-info    { background: var(--status-info-bg); color: #075985; border: 1px solid #BAE6FD; }
+
+/* =====================================================
+   Page Transitions
+   ===================================================== */
+@keyframes ns-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ns-animate {
+  animation: ns-fade-in 150ms ease both;
+}
+
+/* =====================================================
+   Scrollbar (Webkit)
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* =====================================================
+   Responsive Utilities
+   ===================================================== */
+@media (max-width: 768px) {
+  .ns-page { padding: var(--space-5) var(--space-4) var(--space-10); }
+  .ns-page-title { font-size: 22px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+}
+
+/* =====================================================
+   Dark Mode — Card & Surface Overrides
+   ===================================================== */
+[data-theme='dark'] .ns-card,
+[data-theme='dark'] .ns-stat-card,
+[data-theme='dark'] .panel,
+[data-theme='dark'] .stat-card,
+[data-theme='dark'] .section-card,
+[data-theme='dark'] .metric-card,
+[data-theme='dark'] .forecast-day,
+[data-theme='dark'] .card,
+[data-theme='dark'] .summary-card,
+[data-theme='dark'] .plot-card,
+[data-theme='dark'] .form-card,
+[data-theme='dark'] .result-card,
+[data-theme='dark'] .history-card,
+[data-theme='dark'] .weather-card,
+[data-theme='dark'] .forecast-card,
+[data-theme='dark'] .modal-card,
+[data-theme='dark'] .dialog-card,
+[data-theme='dark'] .recommendation-card,
+[data-theme='dark'] .filter-section,
+[data-theme='dark'] .recommendations-section,
+[data-theme='dark'] .source-stat-card,
+[data-theme='dark'] .irrigation-summary-item,
+[data-theme='dark'] .recommendation-total-card,
+[data-theme='dark'] .recommendation-applied-card,
+[data-theme='dark'] .recommendation-breakdown-card,
+[data-theme='dark'] .empty-state,
+[data-theme='dark'] .plots-empty-state,
+[data-theme='dark'] .records-empty-state {
+  background: var(--bg-card) !important;
+  border-color: var(--border-soft) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+[data-theme='dark'] :is(input, select, textarea) {
+  background: var(--bg-inset) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] :is(input, select, textarea):focus {
+  border-color: var(--brand-accent) !important;
+}
+
+[data-theme='dark'] .ns-input,
+[data-theme='dark'] .ns-select {
+  background: var(--bg-inset);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3,
+[data-theme='dark'] h4,
+[data-theme='dark'] .ns-page-title,
+[data-theme='dark'] .ns-stat-value,
+[data-theme='dark'] .stat-value,
+[data-theme='dark'] .temperature,
+[data-theme='dark'] .metric-value,
+[data-theme='dark'] .plot-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] p,
+[data-theme='dark'] small,
+[data-theme='dark'] label,
+[data-theme='dark'] .ns-page-subtitle,
+[data-theme='dark'] .ns-stat-label,
+[data-theme='dark'] .stat-label,
+[data-theme='dark'] .text-muted,
+[data-theme='dark'] .eyebrow,
+[data-theme='dark'] .breadcrumb {
+  color: var(--text-secondary) !important;
+}
+
 [data-theme='dark'] .main-content,
 [data-theme='dark'] .dashboard-page,
 [data-theme='dark'] .weather-page,
-[data-theme='dark'] .recommendations-page {
-  background: #0f1714 !important;
-  color: #e4ece7 !important;
+[data-theme='dark'] .recommendations-page,
+[data-theme='dark'] .plots-page,
+[data-theme='dark'] .irrigation-page {
+  background: var(--bg-page) !important;
+  color: var(--text-primary) !important;
 }
 
 [data-theme='dark'] .sidebar {
-  background: #0b1411 !important;
-  border-inline-start: 1px solid #1e2f28;
+  background: var(--sidebar-bg) !important;
 }
 
-[data-theme='dark'] .topbar {
-  background: #14201b !important;
-  border-bottom-color: #23352e !important;
-  color: #e4ece7 !important;
-}
-
-/* Main cards & panels */
 [data-theme='dark'] :is(
-  .stat-card,
-  .panel,
-  .weather-panel,
-  .section-card,
-  .metric-card,
-  .forecast-day,
-  .card,
-  .source-stat-card,
-  .irrigation-summary-item,
-  .recommendation-total-card,
-  .recommendation-applied-card,
-  .recommendation-breakdown-card,
-  .filter-section,
-  .recommendations-section,
-  .recommendation-card,
-  .summary-card,
-  .plot-card,
-  .form-card,
-  .result-card,
-  .history-card,
-  .weather-card,
-  .forecast-card,
-  .modal-card,
-  .dialog-card,
-  .empty-state,
-  .chart-empty-state,
-  .plots-empty-state,
-  .records-empty-state
+  .btn-secondary, .btn-ghost,
+  .reset-button, .secondary-button,
+  .action-link, .dismiss-button, .irrigation-button,
+  .cancel-button, .close-button
 ) {
-  background: #16221d !important;
-  border-color: #24362f !important;
-  color: #e4ece7 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+  background: var(--bg-inset) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-primary) !important;
 }
 
-[data-theme='dark'] .dismissed-card {
-  background: #131e19 !important;
-}
-
-/* Nested surfaces, weather chips & suggested actions */
 [data-theme='dark'] :is(
   .weather-detail-item,
-  .weather-data > div,
   .suggested-action,
-  .recommendation-content,
-  .recommendation-box,
   .recommended-action,
   .plot-water-row,
   .record-row,
   .irrigation-record-item,
-  .irrigation-history,
-  .irrigation-history-toggle,
-  .irrigation-history-summary > div,
-  .irrigation-history-empty,
   .source-badge,
-  .info-banner,
-  .manual-note,
-  .demo-disclaimer
+  .info-banner
 ) {
-  background: #1c2b25 !important;
-  border-color: #2a3e36 !important;
-  color: #d7e3dc !important;
-}
-
-/* Headings & primary values */
-[data-theme='dark'] :is(
-  h1, h2, h3, h4,
-  .welcome-section h1,
-  .page-heading h1,
-  .section-heading h2,
-  .panel-header h2,
-  .recommendation-content h3,
-  .summary-card strong,
-  .stat-value,
-  .source-stat-value,
-  .temperature,
-  .metric-value,
-  .irrigation-summary-item strong,
-  .recommendation-breakdown-card > strong,
-  .plot-title,
-  .card-title
-) {
-  color: #eef5f0 !important;
-}
-
-/* Muted / secondary text */
-[data-theme='dark'] :is(
-  p, small, label,
-  .welcome-section p,
-  .page-heading p,
-  .section-heading p,
-  .panel-header p,
-  .form-field label,
-  .filter-field span,
-  .summary-card span,
-  .stat-label,
-  .stat-bottom,
-  .stat-value span,
-  .source-stat-value span,
-  .source-stat-details span,
-  .recommendation-stat-label,
-  .recommendation-content p,
-  .recommendation-description,
-  .suggested-action p,
-  .metric-label,
-  .metric-note,
-  .forecast-day-name,
-  .plot-water-metrics span,
-  .record-metrics span,
-  .eyebrow,
-  .page-eyebrow,
-  .subtitle
-) {
-  color: #a4b8ad !important;
-}
-
-/* Accents & highlighted strong values */
-[data-theme='dark'] :is(
-  .source-stat-details strong,
-  .weather-details strong,
-  .weather-data strong,
-  .plot-water-metrics strong,
-  .record-metrics strong,
-  .recommendation-footer strong,
-  .suggested-action > span
-) {
-  color: #8fd3a8 !important;
-}
-
-/* Inputs & selects */
-[data-theme='dark'] :is(input, select, textarea, .period-select, .form-field select, .filter-field select) {
-  background: #121c18 !important;
-  border-color: #2c4138 !important;
-  color: #eaf2ed !important;
-}
-
-[data-theme='dark'] :is(input, select, textarea):focus {
-  border-color: #54a877 !important;
-}
-
-/* Buttons */
-[data-theme='dark'] :is(.reset-button, .secondary-button, .btn-secondary, .action-link, .dismiss-button, .irrigation-button) {
-  background: #1d2d26 !important;
-  border-color: #2e443b !important;
-  color: #d8e6de !important;
-}
-
-[data-theme='dark'] :is(.reset-button, .secondary-button, .btn-secondary, .action-link, .dismiss-button, .irrigation-button):hover {
-  background: #253930 !important;
-}
-
-/* Dividers & borders */
-[data-theme='dark'] :is(
-  .weather-details,
-  .source-stat-details,
-  .recommendation-footer,
-  .plot-information,
-  .irrigation-history-content,
-  .irrigation-record-date,
-  hr
-) {
-  border-color: #263931 !important;
-}
-
-/* =========================================
-   Dark Mode Refinements (Irrigation, Weather Alerts & Badges)
-   ========================================= */
-[data-theme='dark'] :is(
-  .irrigation-page .card,
-  .irrigation-page .section-card,
-  .irrigation-page .form-card,
-  .irrigation-page .history-card,
-  .irrigation-page .panel,
-  .agricultural-alert,
-  .heat-alert,
-  .wind-alert,
-  .normal-alert
-) {
-  background: #16221d !important;
-  border-color: #263931 !important;
-  color: #e4ece7 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-soft) !important;
+  color: var(--text-secondary) !important;
 }
 
 [data-theme='dark'] :is(
-  .agricultural-alert h3,
-  .heat-alert h3,
-  .wind-alert h3,
-  .normal-alert h3,
-  .irrigation-page h2,
-  .irrigation-page h3
+  .crop-badge, .badge, .tag, .chip,
+  .plot-crop-badge, .source-tag
 ) {
-  color: #eef5f0 !important;
+  background: var(--bg-inset) !important;
+  border-color: var(--border-medium) !important;
+  color: var(--text-secondary) !important;
 }
 
 [data-theme='dark'] :is(
-  .agricultural-alert p,
-  .heat-alert p,
-  .wind-alert p,
-  .normal-alert p,
-  .irrigation-page p
+  .dashboard-error, .records-error, .error-message
 ) {
-  color: #a8bcb1 !important;
+  background: rgba(220,38,38,0.1) !important;
+  border-color: rgba(220,38,38,0.25) !important;
+  color: #FCA5A5 !important;
 }
 
-[data-theme='dark'] :is(
-  .crop-badge,
-  .badge,
-  .tag,
-  .chip,
-  .plot-crop-badge,
-  .source-tag
-) {
-  background: #21332b !important;
-  border-color: #324a3f !important;
-  color: #cfe3d7 !important;
+[data-theme='dark'] .ns-badge-high   { background: rgba(220,38,38,0.15); color: #FCA5A5; }
+[data-theme='dark'] .ns-badge-mid    { background: rgba(217,119,6,0.15); color: #FCD34D; }
+[data-theme='dark'] .ns-badge-low    { background: rgba(22,163,74,0.15); color: #86EFAC; }
+[data-theme='dark'] .ns-badge-info   { background: rgba(14,165,233,0.15); color: #7DD3FC; }
+[data-theme='dark'] .ns-badge-green  { background: rgba(116,198,157,0.15); color: #74C69D; }
+
+[data-theme='dark'] .ns-stat-icon {
+  background: rgba(116,198,157,0.12) !important;
+  color: var(--brand-light) !important;
 }
 
-[data-theme='dark'] :is(
-  .stat-icon,
-  .summary-icon,
-  .section-icon,
-  .metric-icon,
-  .plot-thumb,
-  .record-icon,
-  .recommendation-total-icon
-) {
-  filter: brightness(0.88) saturate(0.9);
-}
-
-/* =========================================
-   Dark Mode Final Polish (Irrigation Form & Plots List)
-   ========================================= */
-[data-theme='dark'] :is(
-  .irrigation-card,
-  .plot-modal,
-  .confirmation-modal,
-  .search-box
-) {
-  background: #16221d !important;
-  border-color: #263931 !important;
-  color: #e4ece7 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
-}
-
-[data-theme='dark'] :is(
-  .irrigation-page-header h1,
-  .irrigation-card-header h2,
-  .irrigation-record-plot strong,
-  .irrigation-record-item-heading strong,
-  .irrigation-record-metrics strong,
-  .irrigation-calculation-history-item span,
-  .modal-header h2,
-  .confirmation-modal h2
-) {
-  color: #eef5f0 !important;
-}
-
-[data-theme='dark'] :is(
-  .irrigation-page-header p,
-  .irrigation-card-header p,
-  .irrigation-card > div > label,
-  .irrigation-card form label,
-  .irrigation-field label,
-  .irrigation-record-plot span,
-  .irrigation-record-plot small,
-  .irrigation-record-date,
-  .irrigation-record-metrics,
-  .irrigation-record-notes,
-  .irrigation-calculation-history-item small,
-  .irrigation-result-item span,
-  .irrigation-result-item small,
-  .modal-header p,
-  .confirmation-modal p,
-  .form-group label
-) {
-  color: #a4b8ad !important;
-}
-
-[data-theme='dark'] :is(
-  .irrigation-info-message,
-  .irrigation-result-item,
-  .irrigation-recommendation,
-  .irrigation-record-plot,
-  .irrigation-record-item,
-  .irrigation-calculation-history-item,
-  .irrigation-record-source,
-  .crop-tag
-) {
-  background: #1c2b25 !important;
-  border-color: #2a3e36 !important;
-  color: #d7e3dc !important;
-}
-
-[data-theme='dark'] :is(
-  .irrigation-mode-switch button,
-  .irrigation-secondary-button,
-  .cancel-button,
-  .delete-button,
-  .close-button
-) {
-  background: #1d2d26 !important;
-  border-color: #2e443b !important;
-  color: #d8e6de !important;
-}
-
-[data-theme='dark'] :is(
-  .irrigation-mode-switch button:hover:not(:disabled),
-  .irrigation-secondary-button:hover:not(:disabled),
-  .cancel-button:hover
-) {
-  background: #253930 !important;
-}
-
-[data-theme='dark'] .irrigation-mode-switch button.active {
-  background: #224735 !important;
-  border-color: #46966b !important;
-  color: #9be0b5 !important;
-}
-
-[data-theme='dark'] .irrigation-record-delete {
-  background: #2a1918 !important;
-  border-color: #4c2926 !important;
-  color: #f0998e !important;
-}
-
-[data-theme='dark'] .irrigation-record-delete:hover {
-  background: #38201e !important;
-}
-
-[data-theme='dark'] :is(.database-badge, .user-avatar) {
-  filter: brightness(0.9) saturate(0.92);
-}
-
-/* =========================================
-   Dark Mode Icons & Text Contrast Fix
-   ========================================= */
-[data-theme='dark'] :is(
-  .stat-icon,
-  .summary-icon,
-  .section-icon,
-  .metric-icon,
-  .plot-thumb,
-  .record-icon,
-  .recommendation-total-icon,
-  .plot-avatar,
-  .type-icon,
-  .weather-symbol,
-  .recommendation-icon
-) {
-  filter: none !important;
-  background: #22352d !important;
-  color: #9be0b5 !important;
-}
-
-[data-theme='dark'] :is(
-  .stat-icon svg,
-  .summary-icon svg,
-  .section-icon svg,
-  .metric-icon svg,
-  .record-icon svg,
-  .type-icon svg,
-  .plot-name svg,
-  .empty-icon svg,
-  .demo-disclaimer svg,
-  .irrigation-history-toggle-content > svg,
-  .history-chevron
-) {
-  color: #9be0b5 !important;
-  stroke: currentColor;
-}
-
-[data-theme='dark'] :is(
-  .status-text,
-  .unavailable-text,
-  .plot-area,
-  .region,
-  .record-info small,
-  .growth-stage-section label,
-  .growth-stage-section small,
-  .detail-item span,
-  .weather-location,
-  .chart-unit,
-  .chart-y-axis,
-  .chart-x-axis,
-  .dashboard-footer
-) {
-  color: #b4c7bc !important;
-}
-
-[data-theme='dark'] :is(
-  .source-stat-icon,
-  .recommendation-icon
-) {
-  background: #22352d !important;
-  color: #9be0b5 !important;
+[data-theme='dark'] .database-badge,
+[data-theme='dark'] .user-avatar {
+  background: var(--bg-inset) !important;
+  color: var(--brand-light) !important;
   filter: none !important;
 }
 
-/* =========================================
-   Dark Mode Alerts, Plots Page & Links Polish
-   ========================================= */
-[data-theme='dark'] .plots-page {
-  background: #0f1714 !important;
-  color: #e4ece7 !important;
-}
+[data-theme='dark'] .breadcrumb strong { color: var(--text-primary) !important; }
 
-[data-theme='dark'] :is(
-  .dashboard-error,
-  .records-error,
-  .error-message
-) {
-  background: #2b1817 !important;
-  border-color: #542a27 !important;
-  color: #f3a499 !important;
-}
-
-[data-theme='dark'] :is(
-  .text-button,
-  .plot-info strong,
-  .irrigation-record-plot strong,
-  .irrigation-record-item-heading strong
-) {
-  color: #9be0b5 !important;
-}
-
-[data-theme='dark'] :is(
-  .plot-row,
-  .record-row,
-  .irrigation-record-item,
-  .plot-water-row
-) {
-  border-color: #24362f !important;
-}
-/* =========================================
-   Clean Dark Mode Rows & Recommendation Text
-   ========================================= */
 [data-theme='dark'] :is(.plot-water-row, .record-row) {
   background: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-radius: 0 !important;
+  border-bottom: 1px solid var(--border-soft) !important;
   box-shadow: none !important;
 }
 
-[data-theme='dark'] :is(.plot-water-row, .record-row):last-child {
-  border-bottom: 0 !important;
+[data-theme='dark'] :is(
+  .irrigation-card, .plot-modal,
+  .confirmation-modal, .search-box
+) {
+  background: var(--bg-card) !important;
+  border-color: var(--border-soft) !important;
+  color: var(--text-primary) !important;
 }
 
-[data-theme='dark'] .recommendations-page .recommendation-content {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-
-/* =========================================
-   Smooth Search Input in Dark Mode
-   ========================================= */
 [data-theme='dark'] .search-box input {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-/* =========================================
-   Soften Topbar Badges in Dark Mode
-   ========================================= */
-[data-theme='dark'] .database-badge {
-  background: #1b3326 !important;
-  color: #96d7ae !important;
-  filter: none !important;
+
+[data-theme='dark'] .irrigation-mode-switch button.active {
+  background: rgba(64,145,108,0.2) !important;
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-light) !important;
 }
 
-[data-theme='dark'] .user-avatar {
-  background: #1f3529 !important;
-  color: #b7e3c7 !important;
-  filter: none !important;
-}
-/* =========================================
-   Breadcrumb Contrast in Dark Mode
-   ========================================= */
-[data-theme='dark'] .breadcrumb {
-  color: #9ab0a4 !important;
+[data-theme='dark'] .irrigation-record-delete {
+  background: rgba(220,38,38,0.1) !important;
+  border-color: rgba(220,38,38,0.25) !important;
+  color: #FCA5A5 !important;
 }
 
-[data-theme='dark'] .breadcrumb strong {
-  color: #e6f0ea !important;
-}
-/* =========================================
-   Plots Card Details Contrast in Dark Mode
-   ========================================= */
-[data-theme='dark'] .detail-item strong {
-  color: #eaf3ed !important;
-}
+[data-theme='dark'] .detail-item strong { color: var(--text-primary) !important; }
 
-[data-theme='dark'] .plot-details {
-  border-top-color: #263931 !important;
-  border-bottom-color: #263931 !important;
-}
-/* =========================================
-   Dashboard Depth & Subtitle Polish in Dark Mode
-   ========================================= */
 [data-theme='dark'] .panel {
-  border-color: #243830 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
-}
-
-[data-theme='dark'] .panel-header p,
-[data-theme='dark'] .plot-water-metrics span,
-[data-theme='dark'] .record-metrics span {
-  color: #9cb0a5 !important;
-}
-/* =========================================
-   Soften Colored Accent Borders in Light Mode
-   ========================================= */
-:root:not([data-theme='dark']) :is(
-  .stat-card,
-  .source-card,
-  .priority-card,
-  .status-card
-) {
-  border-color: #e6ece8 !important;
-  box-shadow: none !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: var(--shadow-md) !important;
 }

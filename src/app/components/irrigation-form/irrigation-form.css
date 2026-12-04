@@ -1,148 +1,139 @@
-
 /* =====================================================
-   NABTA SAHARA - IRRIGATION MANAGEMENT
-   CSS matching irrigation-form.html
-===================================================== */
+   NABTA SAHARA — Irrigation Form v2.0
+   ===================================================== */
 
 :host {
   display: block;
-  width: 100%;
-  min-width: 0;
+  min-height: 100vh;
 }
 
 .irrigation-page {
-  width: 100%;
-  max-width: 1200px;
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  animation: ns-fade-in 150ms ease both;
+  padding: 28px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 30px;
-  color: #193d2e;
-  box-sizing: border-box;
-}
-
-.irrigation-page *,
-.irrigation-page *::before,
-.irrigation-page *::after {
-  box-sizing: border-box;
 }
 
 /* =====================================================
-   PAGE HEADER
-===================================================== */
-
+   Page Header
+   ===================================================== */
 .irrigation-page-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 28px;
 }
 
 .irrigation-eyebrow {
-  display: inline-block;
-  margin-bottom: 5px;
-  color: #6c9b78;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .irrigation-page-header h1 {
-  margin: 8px 0;
-  color: #193d2e;
-  font-size: 29px;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 26px;
   font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .irrigation-page-header p {
   margin: 0;
-  color: #89968e;
+  color: var(--text-muted);
   font-size: 13px;
-  line-height: 1.7;
-}
-
-.irrigation-demo-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 15px;
-  border-radius: 30px;
-  background: #fff5df;
-  color: #a87926;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.6;
 }
 
 /* =====================================================
-   MAIN CARDS
-===================================================== */
-
+   Cards
+   ===================================================== */
 .irrigation-card {
-  width: 100%;
-  margin-bottom: 22px;
-  padding: 26px;
-  border: 1px solid #e9eee9;
-  border-radius: 15px;
-  background: #ffffff;
-  box-shadow: 0 5px 20px rgba(32, 75, 49, 0.035);
+  min-width: 0;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.irrigation-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 23px;
+.irrigation-record-card {
+  border-inline-start: 3px solid var(--brand-accent);
 }
 
 .irrigation-card-header h2 {
-  margin: 0 0 6px;
-  color: #204b35;
-  font-size: 17px;
-  font-weight: 800;
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .irrigation-card-header p {
   margin: 0;
-  color: #89968e;
-  font-size: 13px;
-  line-height: 1.7;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.irrigation-record-eyebrow {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--brand-pale);
+  color: var(--brand-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* =====================================================
-   SOURCE MODE SWITCH
-===================================================== */
-
+   Mode Switch
+   ===================================================== */
 .irrigation-mode-switch {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 20px;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-inset);
+  border-radius: 11px;
+  width: fit-content;
 }
 
 .irrigation-mode-switch button {
-  min-height: 40px;
-  padding: 10px 17px;
-  border: 1px solid #e4ebe5;
+  padding: 8px 18px;
+  border: none;
   border-radius: 8px;
-  background: #ffffff;
-  color: #718078;
+  background: transparent;
+  color: var(--text-secondary);
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
 
 .irrigation-mode-switch button:hover:not(:disabled) {
-  border-color: #8bb99a;
-  color: #287348;
+  color: var(--text-primary);
 }
 
 .irrigation-mode-switch button.active {
-  border-color: #367d52;
-  background: #eaf5ed;
-  color: #287348;
+  background: var(--bg-card);
+  color: var(--brand-primary);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(15,35,24,0.1);
 }
 
 .irrigation-mode-switch button:disabled {
@@ -151,776 +142,567 @@
 }
 
 /* =====================================================
-   SELECTED PLOT
-===================================================== */
-
-.irrigation-card > div > label,
-.irrigation-card form label {
+   Source Section selects & labels
+   ===================================================== */
+.irrigation-card label {
   display: block;
-  margin-bottom: 9px;
-  color: #53665a;
-  font-size: 12px;
+  margin-bottom: 7px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
   font-weight: 700;
 }
 
-.irrigation-card select,
-.irrigation-card input,
-.irrigation-card textarea {
-  font-family: inherit;
-}
-
-.irrigation-card > div > select {
-  display: block;
+.irrigation-card select {
+  appearance: none;
   width: 100%;
-  max-width: 550px;
-  min-height: 45px;
-  padding: 0 13px;
-  border: 1px solid #e2e9e3;
-  border-radius: 8px;
-  outline: none;
-  background: #ffffff;
-  color: #284735;
+  height: 42px;
+  padding: 0 36px 0 14px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
   font-size: 13px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%237A9485' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) center;
 }
 
-.irrigation-card select:focus,
-.irrigation-card input:focus,
-.irrigation-card textarea:focus {
-  border-color: #65a77a;
-  box-shadow: 0 0 0 3px rgba(83, 157, 106, 0.1);
+[dir='rtl'] .irrigation-card select {
+  background-position: calc(0% + 12px) center;
+}
+
+.irrigation-card select:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
 }
 
 .irrigation-info-message {
-  margin: 12px 0 0;
-  padding: 12px 14px;
+  margin: 0;
+  padding: 10px 14px;
   border-radius: 9px;
-  background: #f2f7f2;
-  color: #54735d;
-  font-size: 12px;
-  line-height: 1.7;
+  background: rgba(45,106,79,0.07);
+  border: 1px solid rgba(45,106,79,0.15);
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  line-height: 1.6;
 }
 
 /* =====================================================
-   FORMS GRID
-===================================================== */
-
+   Form Grid
+   ===================================================== */
 .irrigation-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .irrigation-field {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 6px;
 }
 
 .irrigation-field label {
   display: block;
-  margin-bottom: 9px;
-  color: #53665a;
-  font-size: 12px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 0.1px;
 }
 
 .irrigation-field input,
 .irrigation-field select {
-  display: block;
-  width: 100%;
-  min-height: 45px;
-  padding: 0 13px;
-  border: 1px solid #e2e9e3;
-  border-radius: 8px;
-  outline: none;
-  background: #ffffff;
-  color: #284735;
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
   font-size: 13px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.irrigation-field input::placeholder,
-.irrigation-field textarea::placeholder {
-  color: #a2ada4;
+.irrigation-field input:focus,
+.irrigation-field select:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
+}
+
+.irrigation-field select {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%237A9485' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) center;
+}
+
+[dir='rtl'] .irrigation-field select {
+  background-position: calc(0% + 12px) center;
 }
 
 .irrigation-field textarea {
-  display: block;
-  width: 100%;
-  min-height: 90px;
-  padding: 12px 14px;
-  border: 1px solid #dce5dc;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-soft);
   border-radius: 10px;
-  outline: none;
-  background: #ffffff;
-  color: #20352b;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
   font-size: 13px;
-  line-height: 1.6;
   resize: vertical;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 80px;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.irrigation-field textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
 }
 
 .irrigation-field-full {
   grid-column: 1 / -1;
 }
 
-/* =====================================================
-   FORM ACTIONS
-===================================================== */
-
 .irrigation-form-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #edf0ed;
-}
-
-.irrigation-form-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 43px;
-  padding: 0 21px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.irrigation-secondary-button {
-  border-color: #e1e8e2 !important;
-  background: #ffffff;
-  color: #718078;
-}
-
-.irrigation-secondary-button:hover:not(:disabled) {
-  border-color: #b8c9bb !important;
-  background: #f7faf7;
 }
 
 .irrigation-primary-button {
-  border-color: #287849 !important;
-  background: #287849;
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(45,106,79,0.25);
 }
 
 .irrigation-primary-button:hover:not(:disabled) {
-  border-color: #1e603a !important;
-  background: #1e603a;
-  transform: translateY(-1px);
+  background: #245A42;
+  box-shadow: 0 4px 14px rgba(45,106,79,0.3);
 }
 
-.irrigation-form-actions button:disabled {
-  opacity: 0.5;
+.irrigation-primary-button:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
-  transform: none;
+  box-shadow: none;
+}
+
+.irrigation-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.irrigation-secondary-button:hover:not(:disabled) {
+  background: var(--bg-inset);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.irrigation-secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.irrigation-danger-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #DC2626;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.irrigation-danger-button:hover:not(:disabled) {
+  background: #B91C1C;
+}
+
+.irrigation-danger-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* =====================================================
-   ESTIMATION RESULTS
-===================================================== */
-
+   Result Grid
+   ===================================================== */
 .irrigation-result-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 14px;
 }
 
 .irrigation-result-item {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: 13px;
+  background: var(--bg-subtle);
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  min-width: 0;
-  padding: 20px;
-  border: 1px solid #edf0ed;
-  border-radius: 11px;
-  background: #fafcfb;
+  gap: 6px;
+  text-align: center;
 }
 
 .irrigation-result-item span {
-  color: #75857a;
-  font-size: 12px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .irrigation-result-item strong {
-  color: #287849;
-  font-size: 27px;
+  color: var(--text-primary);
+  font-size: 28px;
   font-weight: 800;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
 
 .irrigation-result-item small {
-  color: #9aa59d;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
-/* Recommendation */
-
 .irrigation-recommendation {
-  margin-top: 20px;
-  padding: 17px;
-  border-radius: 10px;
-  background: #f2f7f2;
+  padding: 16px;
+  border-radius: 11px;
+  background: rgba(45,106,79,0.07);
+  border: 1px solid rgba(45,106,79,0.15);
 }
 
 .irrigation-recommendation h3 {
   margin: 0 0 8px;
-  color: #31563c;
-  font-size: 13px;
-  font-weight: 800;
+  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .irrigation-recommendation p {
   margin: 0;
-  color: #748278;
-  font-size: 12px;
-  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .irrigation-disclaimer {
-  margin: 17px 0 0;
-  padding: 13px;
-  border: 1px solid #f2e6c8;
-  border-radius: 8px;
-  background: #fffaf0;
-  color: #987638;
-  font-size: 11px;
-  line-height: 1.8;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+  font-style: italic;
 }
 
 /* =====================================================
-   ACTUAL IRRIGATION RECORD FORM
-===================================================== */
-
-.irrigation-record-card {
-  border-color: rgba(46, 125, 83, 0.2);
-}
-
-.irrigation-record-eyebrow {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #43835d;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
+   Record Plot Info
+   ===================================================== */
 .irrigation-record-plot {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-bottom: 22px;
-  padding: 16px 18px;
-  border: 1px solid #e0e9e1;
-  border-radius: 12px;
-  background: #f5f8f4;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-soft);
 }
 
 .irrigation-record-plot span {
-  color: #758477;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .irrigation-record-plot strong {
-  color: #294b36;
-  font-size: 16px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .irrigation-record-plot small {
-  color: #718071;
-  font-size: 12px;
-}
-
-/* Record messages */
-
-.irrigation-record-message {
-  margin-top: 18px;
-  padding: 12px 15px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.irrigation-record-message.success {
-  border: 1px solid #c8e4ce;
-  background: #f0f8f1;
-  color: #2f7043;
-}
-
-.irrigation-record-message.error {
-  border: 1px solid #f0d0cb;
-  background: #fff5f3;
-  color: #a34436;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-inline-start: auto;
 }
 
 /* =====================================================
-   ACTUAL IRRIGATION HISTORY
-===================================================== */
+   Record Message
+   ===================================================== */
+.irrigation-record-message {
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
 
-.irrigation-record-history {
-  border-color: #e4ebe5;
+.irrigation-record-message.success {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+}
+
+.irrigation-record-message.error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+/* =====================================================
+   Record List
+   ===================================================== */
+.irrigation-empty-state {
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
 }
 
 .irrigation-record-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .irrigation-record-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
-  padding: 18px;
-  border: 1px solid #e7ece7;
-  border-radius: 13px;
-  background: #ffffff;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.irrigation-record-item:hover {
-  border-color: #d4e3d6;
-  box-shadow: 0 4px 14px rgba(32, 75, 49, 0.04);
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 11px;
+  background: var(--bg-subtle);
 }
 
 .irrigation-record-item-main {
-  min-width: 0;
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .irrigation-record-item-heading {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .irrigation-record-item-heading strong {
-  color: #294b36;
-  font-size: 14px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .irrigation-record-source {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: #eef5ee;
-  color: #4a7a55;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
 }
 
 .irrigation-record-date {
-  margin: 8px 0 12px;
-  color: #7a887c;
-  font-size: 12px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 .irrigation-record-metrics {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 20px;
-  color: #6f7e71;
+  gap: 8px 20px;
+  color: var(--text-secondary);
   font-size: 12px;
-  line-height: 1.7;
 }
 
 .irrigation-record-metrics strong {
-  color: #294b36;
+  color: var(--text-primary);
   font-weight: 700;
 }
 
 .irrigation-record-notes {
-  margin: 12px 0 0;
-  color: #68786b;
-  font-size: 13px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
   line-height: 1.6;
-  overflow-wrap: anywhere;
+  font-style: italic;
 }
 
-/* Delete button */
-
 .irrigation-record-delete {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  padding: 8px 12px;
-  border: 1px solid #f0d8d4;
-  border-radius: 9px;
-  background: #fff8f7;
-  color: #ad5144;
+  padding: 6px 12px;
+  border: 1px solid #FECACA;
+  border-radius: 7px;
+  background: transparent;
+  color: #991B1B;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.15s;
 }
 
 .irrigation-record-delete:hover {
-  border-color: #e5bcb5;
-  background: #fff0ed;
-}
-
-.irrigation-record-delete:focus-visible {
-  outline: 2px solid #ad5144;
-  outline-offset: 2px;
-}
-
-/* Empty state */
-
-.irrigation-empty-state {
-  padding: 28px 18px;
-  border: 1px dashed #dce5dc;
-  border-radius: 12px;
-  color: #7a887c;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.7;
+  background: #FEF2F2;
 }
 
 /* =====================================================
-   CALCULATION HISTORY
-===================================================== */
-
+   Calculation History
+   ===================================================== */
 .irrigation-calculation-history {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .irrigation-calculation-history-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 13px 15px;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-soft);
   border-radius: 10px;
-  background: #f6f8f5;
+  background: var(--bg-subtle);
+  flex-wrap: wrap;
 }
 
 .irrigation-calculation-history-item span {
-  color: #294b36;
+  color: var(--text-primary);
   font-size: 13px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .irrigation-calculation-history-item small {
-  color: #718071;
-  font-size: 11px;
-  text-align: end;
+  color: var(--text-muted);
+  font-size: 11.5px;
 }
 
 /* =====================================================
-   RTL / LTR
-===================================================== */
-
-[dir="rtl"] .irrigation-page {
-  text-align: right;
-}
-
-[dir="ltr"] .irrigation-page {
-  text-align: left;
-}
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media (max-width: 900px) {
-  .irrigation-page {
-    padding: 24px;
-  }
-
-  .irrigation-card {
-    padding: 22px;
-  }
-
-  .irrigation-result-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 700px) {
-  .irrigation-page {
-    padding: 18px;
-  }
-
-  .irrigation-page-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .irrigation-page-header h1 {
-    font-size: 24px;
-  }
-
-  .irrigation-card {
-    padding: 19px;
-  }
-
-  .irrigation-form-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-
-  .irrigation-field-full {
-    grid-column: auto;
-  }
-
-  .irrigation-result-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .irrigation-form-actions {
-    flex-direction: column-reverse;
-  }
-
-  .irrigation-form-actions button {
-    width: 100%;
-  }
-
-  .irrigation-record-item {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .irrigation-record-delete {
-    align-self: flex-start;
-  }
-
-  .irrigation-record-metrics {
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .irrigation-calculation-history-item {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .irrigation-calculation-history-item small {
-    text-align: start;
-  }
-}
-
-@media (max-width: 420px) {
-  .irrigation-page {
-    padding: 14px;
-  }
-
-  .irrigation-card {
-    padding: 16px;
-  }
-
-  .irrigation-card-header h2 {
-    font-size: 16px;
-  }
-
-  .irrigation-demo-badge {
-    white-space: normal;
-  }
-}
-
-/* 2C Dark Mode & Bottom Chat Clearance Polish */
-.irrigation-page {
-  padding-bottom: 96px;
-}
-
-:host-context([data-theme="dark"]) .irrigation-page {
-  color: #eef5f0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-page-header h1,
-:host-context([data-theme="dark"]) .irrigation-card-header h2,
-:host-context([data-theme="dark"]) .irrigation-record-plot strong,
-:host-context([data-theme="dark"]) .irrigation-record-item-heading strong,
-:host-context([data-theme="dark"]) .irrigation-record-metrics strong,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item span {
-  color: #eef5f0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-page-header p,
-:host-context([data-theme="dark"]) .irrigation-card-header p,
-:host-context([data-theme="dark"]) .irrigation-record-plot span,
-:host-context([data-theme="dark"]) .irrigation-record-plot small,
-:host-context([data-theme="dark"]) .irrigation-record-date,
-:host-context([data-theme="dark"]) .irrigation-record-metrics,
-:host-context([data-theme="dark"]) .irrigation-record-notes,
-:host-context([data-theme="dark"]) .irrigation-empty-state,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item small {
-  color: #b7c9be;
-}
-
-:host-context([data-theme="dark"]) .irrigation-card,
-:host-context([data-theme="dark"]) .irrigation-record-item {
-  background: #15201b;
-  border-color: #2d4238;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
-}
-
-:host-context([data-theme="dark"]) .irrigation-card > div > label,
-:host-context([data-theme="dark"]) .irrigation-card form label,
-:host-context([data-theme="dark"]) .irrigation-field label {
-  color: #c8d8cf;
-}
-
-:host-context([data-theme="dark"]) .irrigation-card > div > select,
-:host-context([data-theme="dark"]) .irrigation-field input,
-:host-context([data-theme="dark"]) .irrigation-field select,
-:host-context([data-theme="dark"]) .irrigation-field textarea,
-:host-context([data-theme="dark"]) .irrigation-secondary-button {
-  background: #101915;
-  color: #eef5f0;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-mode-switch button {
-  background: #101915;
-  color: #b7c9be;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-mode-switch button.active {
-  background: rgba(53, 159, 102, 0.2);
-  border-color: #359f66;
-  color: #8ce0b0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-info-message,
-:host-context([data-theme="dark"]) .irrigation-recommendation,
-:host-context([data-theme="dark"]) .irrigation-record-plot,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item {
-  background: #1c2b24;
-  border-color: #2d4238;
-  color: #cfe0d6;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item {
-  background: #111a16;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item span,
-:host-context([data-theme="dark"]) .irrigation-result-item small {
-  color: #a9bdb2;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item strong {
-  color: #54c485;
-}
-
-:host-context([data-theme="dark"]) .irrigation-record-source {
-  background: rgba(53, 159, 102, 0.2);
-  color: #8ce0b0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-empty-state {
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-disclaimer {
-  background: rgba(168, 121, 38, 0.14);
-  border-color: rgba(230, 184, 92, 0.32);
-  color: #f0cf8a;
-}
-/* 2C Interactive Record Card, Delete Modal & Dark Mode */
-.irrigation-page {
-  padding-bottom: 96px;
-}
-
-.irrigation-record-item {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.irrigation-record-item:hover {
-  transform: translateY(-2px);
-  border-color: #65a77a;
-  box-shadow: 0 8px 20px rgba(32, 75, 49, 0.08);
-}
-
-.irrigation-record-item:hover .irrigation-record-delete {
-  border-color: #e29b90;
-  background: #ffece9;
-}
-
+   Delete Modal
+   ===================================================== */
 .irrigation-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1200;
+  z-index: 1000;
+  background: rgba(10,25,16,0.6);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(8, 15, 11, 0.68);
-  backdrop-filter: blur(3px);
+  animation: ns-fade-in 180ms ease both;
 }
 
 .irrigation-modal-card {
   width: 100%;
-  max-width: 440px;
-  padding: 24px;
-  border: 1px solid #e2e9e3;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(10,25,16,0.3);
 }
 
 .irrigation-modal-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 12px;
+  padding: 22px 22px 0;
 }
 
 .irrigation-modal-header h3 {
   margin: 0 0 4px;
-  color: #193d2e;
-  font-size: 18px;
+  color: var(--text-primary);
+  font-size: 16px;
   font-weight: 800;
 }
 
 .irrigation-modal-header p {
   margin: 0;
-  color: #7a887c;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .irrigation-modal-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  border: 1px solid #e2e9e3;
-  border-radius: 10px;
-  background: #f6f8f5;
-  color: #284735;
+  border: none;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
   font-size: 20px;
-  line-height: 1;
   cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
 }
 
-.irrigation-modal-close:hover:not(:disabled) {
-  background: #e8efe9;
+.irrigation-modal-close:hover {
+  background: var(--border-soft);
+  color: var(--text-primary);
+}
+
+.irrigation-modal-body {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .irrigation-modal-question {
-  margin: 0 0 20px;
-  color: #20352b;
-  font-size: 14px;
-  line-height: 1.65;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.irrigation-modal-question strong {
+  color: var(--text-primary);
 }
 
 .irrigation-modal-actions {
@@ -929,140 +711,71 @@
   gap: 10px;
 }
 
-.irrigation-modal-actions button {
-  min-height: 40px;
-  padding: 0 18px;
-  border-radius: 9px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+/* =====================================================
+   Dark Mode
+   ===================================================== */
+:host-context([data-theme='dark']) .irrigation-field input,
+:host-context([data-theme='dark']) .irrigation-field select,
+:host-context([data-theme='dark']) .irrigation-field textarea,
+:host-context([data-theme='dark']) .irrigation-card select {
+  background: var(--bg-inset);
+  border-color: var(--border-soft);
+  color: var(--text-primary);
 }
 
-.irrigation-danger-button {
-  border: 1px solid #c94a38;
-  background: #c94a38;
-  color: #ffffff;
+:host-context([data-theme='dark']) .irrigation-record-message.success {
+  background: rgba(45,106,79,0.15);
+  border-color: rgba(116,198,157,0.25);
+  color: #86EFAC;
 }
 
-.irrigation-danger-button:hover:not(:disabled) {
-  background: #b03d2d;
+:host-context([data-theme='dark']) .irrigation-record-message.error {
+  background: rgba(185,28,28,0.12);
+  border-color: rgba(248,113,113,0.25);
+  color: #FCA5A5;
 }
 
-.irrigation-modal-actions button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+:host-context([data-theme='dark']) .irrigation-record-delete {
+  border-color: rgba(248,113,113,0.3);
+  color: #FCA5A5;
 }
 
-:host-context([data-theme="dark"]) .irrigation-page {
-  color: #eef5f0;
+:host-context([data-theme='dark']) .irrigation-record-delete:hover {
+  background: rgba(185,28,28,0.12);
 }
 
-:host-context([data-theme="dark"]) .irrigation-page-header h1,
-:host-context([data-theme="dark"]) .irrigation-card-header h2,
-:host-context([data-theme="dark"]) .irrigation-record-plot strong,
-:host-context([data-theme="dark"]) .irrigation-record-item-heading strong,
-:host-context([data-theme="dark"]) .irrigation-record-metrics strong,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item span,
-:host-context([data-theme="dark"]) .irrigation-modal-header h3,
-:host-context([data-theme="dark"]) .irrigation-modal-question {
-  color: #eef5f0;
+/* =====================================================
+   Responsive
+   ===================================================== */
+@media (max-width: 950px) {
+  .irrigation-result-grid { grid-template-columns: 1fr 1fr; }
 }
 
-:host-context([data-theme="dark"]) .irrigation-page-header p,
-:host-context([data-theme="dark"]) .irrigation-card-header p,
-:host-context([data-theme="dark"]) .irrigation-record-plot span,
-:host-context([data-theme="dark"]) .irrigation-record-plot small,
-:host-context([data-theme="dark"]) .irrigation-record-date,
-:host-context([data-theme="dark"]) .irrigation-record-metrics,
-:host-context([data-theme="dark"]) .irrigation-record-notes,
-:host-context([data-theme="dark"]) .irrigation-empty-state,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item small,
-:host-context([data-theme="dark"]) .irrigation-modal-header p {
-  color: #b7c9be;
+@media (max-width: 680px) {
+  .irrigation-page { padding: 20px 16px 60px; }
+  .irrigation-form-grid { grid-template-columns: 1fr; }
+  .irrigation-result-grid { grid-template-columns: 1fr; }
+  .irrigation-form-actions { flex-direction: column; }
+  .irrigation-primary-button,
+  .irrigation-secondary-button { width: 100%; justify-content: center; }
+  .irrigation-mode-switch { width: 100%; }
+  .irrigation-mode-switch button { flex: 1; text-align: center; }
+  .irrigation-record-item { flex-direction: column; }
+  .irrigation-record-delete { align-self: flex-start; }
 }
 
-:host-context([data-theme="dark"]) .irrigation-card,
-:host-context([data-theme="dark"]) .irrigation-record-item,
-:host-context([data-theme="dark"]) .irrigation-modal-card {
-  background: #15201b;
-  border-color: #2d4238;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
-}
-
-:host-context([data-theme="dark"]) .irrigation-record-item:hover {
-  border-color: #359f66;
-}
-
-:host-context([data-theme="dark"]) .irrigation-card > div > label,
-:host-context([data-theme="dark"]) .irrigation-card form label,
-:host-context([data-theme="dark"]) .irrigation-field label {
-  color: #c8d8cf;
-}
-
-:host-context([data-theme="dark"]) .irrigation-card > div > select,
-:host-context([data-theme="dark"]) .irrigation-field input,
-:host-context([data-theme="dark"]) .irrigation-field select,
-:host-context([data-theme="dark"]) .irrigation-field textarea,
-:host-context([data-theme="dark"]) .irrigation-secondary-button,
-:host-context([data-theme="dark"]) .irrigation-modal-close {
-  background: #101915;
-  color: #eef5f0;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-mode-switch button {
-  background: #101915;
-  color: #b7c9be;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-mode-switch button.active {
-  background: rgba(53, 159, 102, 0.22);
-  border-color: #359f66;
-  color: #8ce0b0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-info-message,
-:host-context([data-theme="dark"]) .irrigation-recommendation,
-:host-context([data-theme="dark"]) .irrigation-record-plot,
-:host-context([data-theme="dark"]) .irrigation-calculation-history-item {
-  background: #1c2b24;
-  border-color: #2d4238;
-  color: #cfe0d6;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item {
-  background: #111a16;
-  border-color: #2d4238;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item span,
-:host-context([data-theme="dark"]) .irrigation-result-item small {
-  color: #a9bdb2;
-}
-
-:host-context([data-theme="dark"]) .irrigation-result-item strong {
-  color: #54c485;
-}
-
-:host-context([data-theme="dark"]) .irrigation-record-source {
-  background: rgba(53, 159, 102, 0.22);
-  color: #8ce0b0;
-}
-
-:host-context([data-theme="dark"]) .irrigation-disclaimer {
-  background: rgba(168, 121, 38, 0.16);
-  border-color: rgba(230, 184, 92, 0.34);
-  color: #f0cf8a;
+/* =====================================================
+   Accessibility
+   ===================================================== */
+.irrigation-primary-button:focus-visible,
+.irrigation-secondary-button:focus-visible,
+.irrigation-danger-button:focus-visible,
+.irrigation-modal-close:focus-visible {
+  outline: 2px solid var(--brand-light);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .irrigation-record-item {
-    transition: none;
-  }
-
-  .irrigation-record-item:hover {
-    transform: none;
-  }
+  .irrigation-page { animation: none; }
+  .irrigation-modal-backdrop { animation: none; }
 }

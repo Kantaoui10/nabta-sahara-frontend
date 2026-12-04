@@ -1,27 +1,27 @@
 <div class="auth-shell">
+
+  <!-- ══ Brand Side ══════════════════════════════════════════ -->
   <aside class="auth-brand-side" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+
     <div class="brand-logo">
-      <span class="brand-mark">🌱</span>
+      <div class="brand-mark">🌱</div>
       <span>Nabta Sahara</span>
     </div>
+
     <div class="brand-copy">
       <h2>
-        {{
-          currentLang === 'fr'
-            ? 'Gestion intelligente de l’irrigation et des cultures'
+        {{ currentLang === 'fr'
+            ? 'Gestion intelligente de l\'irrigation et des cultures'
             : currentLang === 'en'
               ? 'Smart Irrigation & Crop Management Platform'
-              : 'منصة نبتة الصحراء للري الذكي وإدارة المزارع'
-        }}
+              : 'منصة نبتة الصحراء للري الذكي وإدارة المزارع' }}
       </h2>
       <p>
-        {{
-          currentLang === 'fr'
-            ? 'Suivez vos parcelles en temps réel, optimisez la consommation d’eau et recevez des recommandations adaptées.'
+        {{ currentLang === 'fr'
+            ? 'Suivez vos parcelles en temps réel, optimisez la consommation d\'eau et recevez des recommandations adaptées.'
             : currentLang === 'en'
               ? 'Monitor your plots in real time, optimize water usage, and get tailored agricultural recommendations.'
-              : 'راقب أراضيك الزراعية لحظة بلحظة، ورشّد استهلاك المياه، واحصل على توصيات ذكية مخصصة لمحاصيلك.'
-        }}
+              : 'راقب أراضيك الزراعية لحظة بلحظة، ورشّد استهلاك المياه، واحصل على توصيات ذكية مخصصة لمحاصيلك.' }}
       </p>
       <ul class="brand-points">
         <li>{{ currentLang === 'fr' ? 'Suivi des parcelles et des sols' : currentLang === 'en' ? 'Real-time plot & soil tracking' : 'متابعة الأراضي الزراعية ونوع التربة ومراحل النمو' }}</li>
@@ -29,13 +29,19 @@
         <li>{{ currentLang === 'fr' ? 'Assistant agricole intelligent' : currentLang === 'en' ? 'AI agricultural assistant' : 'مساعد زراعي ذكي مرتبط ببيانات مزرعتك' }}</li>
       </ul>
     </div>
+
     <div class="brand-foot">Nabta Sahara • Smart Agriculture</div>
   </aside>
 
+  <!-- ══ Form Side ════════════════════════════════════════════ -->
   <main class="auth-form-side" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+
+    <!-- Top controls -->
     <div class="auth-topbar">
       <button type="button" class="theme-pill" (click)="toggleTheme()">
-        {{ isDark ? (currentLang === 'fr' ? '☀️ Clair' : currentLang === 'en' ? '☀️ Light' : '☀️ نهاري') : (currentLang === 'fr' ? '🌙 Sombre' : currentLang === 'en' ? '🌙 Dark' : '🌙 داكن') }}
+        {{ isDark
+            ? (currentLang === 'fr' ? '☀️ Clair' : currentLang === 'en' ? '☀️ Light' : '☀️ نهاري')
+            : (currentLang === 'fr' ? '🌙 Sombre' : currentLang === 'en' ? '🌙 Dark' : '🌙 داكن') }}
       </button>
       <div class="lang-group">
         <button type="button" class="lang-pill" [class.active]="currentLang === 'ar'" (click)="setLang('ar')">العربية</button>
@@ -44,27 +50,25 @@
       </div>
     </div>
 
+    <!-- Auth card -->
     <div class="auth-box">
+
       <h1>{{ currentLang === 'fr' ? 'Connexion' : currentLang === 'en' ? 'Welcome Back' : 'تسجيل الدخول' }}</h1>
       <p class="auth-sub">
-        {{
-          currentLang === 'fr'
+        {{ currentLang === 'fr'
             ? 'Entrez vos identifiants pour accéder à votre espace.'
             : currentLang === 'en'
               ? 'Enter your credentials to access your dashboard.'
-              : 'أدخل بريدك الإلكتروني وكلمة المرور للدخول إلى لوحة التحكم.'
-        }}
+              : 'أدخل بريدك الإلكتروني وكلمة المرور للدخول إلى لوحة التحكم.' }}
       </p>
 
       @if (registeredSuccess) {
         <div class="auth-success" role="status">
-          {{
-            currentLang === 'fr'
+          {{ currentLang === 'fr'
               ? 'Compte créé avec succès. Connectez-vous maintenant.'
               : currentLang === 'en'
                 ? 'Account created successfully. Please sign in now.'
-                : 'تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.'
-          }}
+                : 'تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.' }}
         </div>
       }
 
@@ -73,91 +77,112 @@
       }
 
       <form class="auth-form" (ngSubmit)="onSubmit()">
-      @if (passwordResetSuccess) {
-        <div class="auth-success auth-reset-banner" role="status">
-          {{
-            currentLang === 'fr'
-              ? 'Mot de passe mis à jour avec succès. Connectez-vous avec votre nouveau mot de passe.'
-              : currentLang === 'en'
-                ? 'Password updated successfully. Sign in with your new password.'
-                : 'تم تحديث كلمة المرور بنجاح. سجل الدخول بكلمة المرور الجديدة.'
-          }}
-        </div>
-      }
+
+        @if (passwordResetSuccess) {
+          <div class="auth-success auth-reset-banner" role="status">
+            {{ currentLang === 'fr'
+                ? 'Mot de passe mis à jour avec succès. Connectez-vous avec votre nouveau mot de passe.'
+                : currentLang === 'en'
+                  ? 'Password updated successfully. Sign in with your new password.'
+                  : 'تم تحديث كلمة المرور بنجاح. سجل الدخول بكلمة المرور الجديدة.' }}
+          </div>
+        }
+
+        <!-- Email -->
         <div class="form-group">
-          <label for="loginEmail">{{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email Address' : 'البريد الإلكتروني' }}</label>
-          <input id="loginEmail" type="email" name="email" [(ngModel)]="email" placeholder="name@example.com" required />
+          <label for="loginEmail">
+            {{ currentLang === 'fr' ? 'Adresse e-mail' : currentLang === 'en' ? 'Email Address' : 'البريد الإلكتروني' }}
+          </label>
+          <input
+            id="loginEmail"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="name@example.com"
+            required
+            autocomplete="email"
+          />
         </div>
 
+        <!-- Password with inline toggle (RTL-safe) -->
         <div class="form-group">
-          <label for="loginPass">{{ currentLang === 'fr' ? 'Mot de passe' : currentLang === 'en' ? 'Password' : 'كلمة المرور' }}</label>
+          <label for="loginPass">
+            {{ currentLang === 'fr' ? 'Mot de passe' : currentLang === 'en' ? 'Password' : 'كلمة المرور' }}
+          </label>
           <div class="password-row">
-            <input id="loginPass" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+            <input
+              id="loginPass"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
             <button type="button" class="password-toggle" (click)="showPassword = !showPassword">
-              {{ showPassword ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء') : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار') }}
+              {{ showPassword
+                  ? (currentLang === 'fr' ? 'Masquer' : currentLang === 'en' ? 'Hide' : 'إخفاء')
+                  : (currentLang === 'fr' ? 'Afficher' : currentLang === 'en' ? 'Show' : 'إظهار') }}
             </button>
           </div>
         </div>
 
+        <!-- Submit -->
         <button type="submit" class="auth-submit" [disabled]="isSubmitting">
-          {{ isSubmitting ? '...' : (currentLang === 'fr' ? 'Se connecter' : currentLang === 'en' ? 'Sign In' : 'دخول إلى الحساب') }}
+          {{ isSubmitting
+              ? '...'
+              : (currentLang === 'fr' ? 'Se connecter' : currentLang === 'en' ? 'Sign In' : 'دخول إلى الحساب') }}
         </button>
-      <div class="forgot-row" style="margin-top: 12px; display: flex; justify-content: flex-end;">
-        <button
-          type="button"
-          (click)="openForgotModal()"
-          style="background: none; border: none; color: #246b43; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0;"
-        >
-          {{
-            currentLang === 'fr'
-              ? 'Mot de passe oublié ?'
-              : currentLang === 'en'
-                ? 'Forgot password?'
-                : 'نسيت كلمة السر؟'
-          }}
-        </button>
-      </div>
 
-      @if (forgotOpen) {
-        <div class="forgot-panel">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <strong style="font-size: 13px;">
-              {{
-                currentLang === 'fr'
-                  ? 'Réinitialiser le mot de passe'
-                  : currentLang === 'en'
-                    ? 'Forgot Password'
-                    : 'استعادة كلمة السر'
-              }}
-            </strong>
-            <button type="button" (click)="closeForgotModal()" style="background: none; border: none; font-size: 18px; line-height: 1; cursor: pointer;">×</button>
-          </div>
-          <input type="email" class="forgot-input" [(ngModel)]="resetEmail" [ngModelOptions]="{ standalone: true }" [placeholder]="currentLang === 'fr' ? 'Votre adresse e-mail' : currentLang === 'en' ? 'Your email address' : 'أدخل بريدك الإلكتروني'" />
-          <button
-            type="button"
-            (click)="submitForgotPassword()"
-            [disabled]="resetLoading || !resetEmail.trim()"
-            style="width: 100%; background: #246b43; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer;"
-          >
-            {{
-              resetLoading
-                ? (currentLang === 'fr' ? 'Envoi...' : currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...')
-                : (currentLang === 'fr' ? 'Envoyer' : currentLang === 'en' ? 'Send' : 'إرسال')
-            }}
+        <!-- Forgot password -->
+        <div class="forgot-row">
+          <button type="button" class="forgot-btn" (click)="openForgotModal()">
+            {{ currentLang === 'fr' ? 'Mot de passe oublié ?' : currentLang === 'en' ? 'Forgot password?' : 'نسيت كلمة السر؟' }}
           </button>
-          @if (resetFeedback) {
-            <div style="display: grid; gap: 6px; font-size: 12.5px;">
-              <p style="margin: 0; color: #1b5e20; font-weight: 600;">{{ resetFeedback }}</p>
-</div>
-          }
         </div>
-      }
-    </form>
+
+        @if (forgotOpen) {
+          <div class="forgot-panel">
+            <div class="forgot-panel-header">
+              <span class="forgot-panel-title">
+                {{ currentLang === 'fr' ? 'Réinitialiser le mot de passe' : currentLang === 'en' ? 'Forgot Password' : 'استعادة كلمة السر' }}
+              </span>
+              <button type="button" class="forgot-panel-close" (click)="closeForgotModal()">×</button>
+            </div>
+
+            <input
+              type="email"
+              class="forgot-input"
+              [(ngModel)]="resetEmail"
+              [ngModelOptions]="{ standalone: true }"
+              [placeholder]="currentLang === 'fr' ? 'Votre adresse e-mail' : currentLang === 'en' ? 'Your email address' : 'أدخل بريدك الإلكتروني'"
+            />
+
+            <button
+              type="button"
+              class="forgot-submit"
+              (click)="submitForgotPassword()"
+              [disabled]="resetLoading || !resetEmail.trim()"
+            >
+              {{ resetLoading
+                  ? (currentLang === 'fr' ? 'Envoi...' : currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...')
+                  : (currentLang === 'fr' ? 'Envoyer' : currentLang === 'en' ? 'Send' : 'إرسال') }}
+            </button>
+
+            @if (resetFeedback) {
+              <p class="forgot-feedback">{{ resetFeedback }}</p>
+            }
+          </div>
+        }
+
+      </form>
 
       <p class="auth-switch">
         {{ currentLang === 'fr' ? 'Pas encore de compte ?' : currentLang === 'en' ? "Don't have an account?" : 'ليس لديك حساب؟' }}
         <a routerLink="/register">{{ currentLang === 'fr' ? 'Créer un compte' : currentLang === 'en' ? 'Create an account' : 'إنشاء حساب جديد' }}</a>
       </p>
+
     </div>
   </main>
+
 </div>
