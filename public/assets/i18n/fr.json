@@ -624,7 +624,10 @@
       "WATER": "Quantité d’eau",
       "METHOD": "Méthode d’irrigation"
     },
-    "DISCLAIMER": "Ces recommandations sont générées à partir des informations disponibles sur les parcelles et les conditions météorologiques, ainsi que de règles d'aide prédéfinies. Elles sont destinées à soutenir la prise de décision et ne remplacent pas une évaluation sur le terrain. Vérifiez l'humidité du sol et les conditions réelles avant toute décision d'irrigation."
+    "DISCLAIMER": "Ces recommandations sont générées à partir des informations disponibles sur les parcelles et les conditions météorologiques, ainsi que de règles d'aide prédéfinies. Elles sont destinées à soutenir la prise de décision et ne remplacent pas une évaluation sur le terrain. Vérifiez l'humidité du sol et les conditions réelles avant toute décision d'irrigation.",
+    "DETAIL": {
+      "SELECT_HINT": "Sélectionnez une recommandation pour afficher les détails"
+    }
   },
   "THEME": {
     "DARK": "Mode sombre",

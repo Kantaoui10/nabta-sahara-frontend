@@ -624,7 +624,10 @@
       "WATER": "Water amount",
       "METHOD": "Irrigation method"
     },
-    "DISCLAIMER": "These recommendations are generated using available plot and weather information and predefined guidance rules. They are intended to support decision-making and do not replace on-site assessment. Check soil moisture and actual field conditions before making irrigation decisions."
+    "DISCLAIMER": "These recommendations are generated using available plot and weather information and predefined guidance rules. They are intended to support decision-making and do not replace on-site assessment. Check soil moisture and actual field conditions before making irrigation decisions.",
+    "DETAIL": {
+      "SELECT_HINT": "Select a recommendation to view details"
+    }
   },
   "THEME": {
     "DARK": "Dark Mode",
