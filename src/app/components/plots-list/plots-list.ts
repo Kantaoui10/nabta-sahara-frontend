@@ -5,6 +5,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { PlotStore } from "../../services/plot-store";
 import { WeatherService } from "../../services/weather";
 import { Plot } from "../../models/plot.model";
+import { resolveCropCategory } from "../../utils/crop";
 
 @Component({
   selector: "app-plots-list",
@@ -262,10 +263,8 @@ export class PlotsList implements OnInit {
   };
 
   private resolveCropGroup(crop?: string): "WHEAT" | "DATE_PALM" | "TOMATO" {
-    const v = (crop || "").trim().toLowerCase();
-    if (v.includes("date") || v.includes("palm")) return "DATE_PALM";
-    if (v.includes("tomato")) return "TOMATO";
-    return "WHEAT";
+    const category = resolveCropCategory(crop);
+    return category === "UNKNOWN" ? "WHEAT" : category;
   }
 
   get availableGrowthStages(): string[] {
@@ -363,13 +362,9 @@ export class PlotsList implements OnInit {
 
   private normalizeCropKey(crop?: string): string {
     if (!crop) return "";
-    const raw = crop.trim().toLowerCase().replace(/\s+/g, "_");
-    if (raw === "dates" || raw === "date_palm" || raw === "date-palm") return "date_palm";
-    if (raw === "wheat") return "wheat";
-    if (raw === "alfalfa") return "alfalfa";
-    if (raw === "olive") return "olive";
-    if (raw === "tomato" || raw === "tomatoes") return "tomato";
-    return raw;
+    const category = resolveCropCategory(crop);
+    if (category !== "UNKNOWN") return category.toLowerCase();
+    return crop.trim().toLowerCase().replace(/\s+/g, "_");
   }
 
   get availableCrops(): string[] {

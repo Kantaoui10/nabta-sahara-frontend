@@ -21,6 +21,7 @@ import {
 import { PlotStore } from "../../services/plot-store";
 import { IrrigationRecordService } from "../../services/irrigation-record";
 import { RecommendationsService } from "../../services/recommendations";
+import { toCanonicalCropValue } from "../../utils/crop";
 
 import {
   IrrigationRequest,
@@ -221,7 +222,7 @@ export class IrrigationForm implements OnInit, OnDestroy {
     }
 
     this.form = {
-      crop: plot.crop,
+      crop: toCanonicalCropValue(plot.crop),
       areaM2: plot.areaM2,
       temperatureC: plot.temperatureC,
       humidityPercent: 50,

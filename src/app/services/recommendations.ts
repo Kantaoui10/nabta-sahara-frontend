@@ -21,8 +21,12 @@ import { WeatherData } from "../models/weather.model";
 import { PlotStore } from "./plot-store";
 import { WeatherService } from "./weather";
 import { AuthService } from "./auth";
+import {
+  CropCategory,
+  resolveCropCategory as resolveSharedCropCategory,
+} from "../utils/crop";
 
-type CropCategory = "WHEAT" | "DATE_PALM" | "TOMATO" | "UNKNOWN";
+
 
 type ClimateRecommendationType = "HEAT" | "WIND" | "RAIN" | "CROP";
 
@@ -429,38 +433,10 @@ export class RecommendationsService {
   }
 
   /**
-   * تحديد نوع المحصول من اسمه.
+   * تحديد نوع المحصول من اسمه (المصدر الموحّد في utils/crop.ts).
    */
   private resolveCropCategory(crop: string): CropCategory {
-    const normalized = this.normalizeText(crop);
-
-    if (
-      normalized.includes("قمح") ||
-      normalized.includes("wheat") ||
-      normalized.includes("triticum")
-    ) {
-      return "WHEAT";
-    }
-
-    if (
-      normalized.includes("نخيل") ||
-      normalized.includes("تمر") ||
-      normalized.includes("datepalm") ||
-      normalized.includes("phoenixdactylifera")
-    ) {
-      return "DATE_PALM";
-    }
-
-    if (
-      normalized.includes("طماطم") ||
-      normalized.includes("طماطة") ||
-      normalized.includes("tomato") ||
-      normalized.includes("solanumlycopersicum")
-    ) {
-      return "TOMATO";
-    }
-
-    return "UNKNOWN";
+    return resolveSharedCropCategory(crop);
   }
 
   private getHeatThreshold(crop: string): number {

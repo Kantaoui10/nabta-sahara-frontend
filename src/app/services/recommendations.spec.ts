@@ -526,6 +526,42 @@ describe("RecommendationsService", () => {
     });
   });
 
+  describe("Stored crop values", () => {
+    it("should classify the stored value 'Dates' as date palm", () => {
+      const recommendations = getRecommendations(
+        "Dates",
+        "DATE_PALM_VEGETATIVE_GROWTH"
+      );
+
+      const cropRecommendation = getByType(recommendations, "CROP");
+
+      expect(cropRecommendation?.titleKey).toBe(
+        "RECOMMENDATIONS_PAGE.CROP_ADVICE.GROWTH_STAGES.DATE_PALM.DATE_PALM_VEGETATIVE_GROWTH.TITLE"
+      );
+    });
+
+    it("should apply the date palm heat threshold to 'Dates'", () => {
+      weather.forecast[0].maxTemperatureC = 33;
+
+      const recommendations = getRecommendations("Dates");
+
+      expect(hasType(recommendations, "HEAT")).toBe(false);
+    });
+
+    it("should classify the stored value 'Tomato' as tomato", () => {
+      const recommendations = getRecommendations(
+        "Tomato",
+        "TOMATO_FLOWERING"
+      );
+
+      const cropRecommendation = getByType(recommendations, "CROP");
+
+      expect(cropRecommendation?.titleKey).toBe(
+        "RECOMMENDATIONS_PAGE.CROP_ADVICE.GROWTH_STAGES.TOMATO.TOMATO_FLOWERING.TITLE"
+      );
+    });
+  });
+
   describe("Normal weather", () => {
     it("should not generate climate recommendations under normal conditions", () => {
       weather.temperatureC = 20;

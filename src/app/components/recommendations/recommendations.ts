@@ -35,6 +35,7 @@ import { RecommendationsService } from "../../services/recommendations";
 import { WeatherService } from "../../services/weather";
 import { PlotStore } from "../../services/plot-store";
 import { IrrigationRecordService } from "../../services/irrigation-record";
+import { getCropTranslationKey as cropTranslationKey } from "../../utils/crop";
 
 @Component({
   selector: "app-recommendations",
@@ -507,12 +508,6 @@ export class Recommendations implements OnInit, OnDestroy {
   }
 
   getCropTranslationKey(crop: string): string {
-    const cropKeys: Record<string, string> = {
-      Wheat: "PLOTS_PAGE.CROPS.WHEAT",
-      Dates: "PLOTS_PAGE.CROPS.DATES",
-      Tomato: "PLOTS_PAGE.CROPS.TOMATO",
-    };
-
-    return cropKeys[crop] ?? "PLOTS_PAGE.OPTIONS.UNKNOWN";
+    return cropTranslationKey(crop);
   }
 }

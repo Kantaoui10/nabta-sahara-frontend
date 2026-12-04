@@ -27,6 +27,7 @@ import {
 import { PlotStore } from "../../services/plot-store";
 import { WeatherService } from "../../services/weather";
 import { RecommendationsService } from "../../services/recommendations";
+import { getCropTranslationKey as cropTranslationKey } from "../../utils/crop";
 
 interface WaterChartPoint {
   date: Date;
@@ -567,13 +568,7 @@ export class Dashboard implements OnInit, OnDestroy {
   }
 
   getCropTranslationKey(crop: string): string {
-    const cropKeys: Record<string, string> = {
-      Wheat: "PLOTS_PAGE.CROPS.WHEAT",
-      Dates: "PLOTS_PAGE.CROPS.DATES",
-      Tomato: "PLOTS_PAGE.CROPS.TOMATO",
-    };
-
-    return cropKeys[crop] ?? "PLOTS_PAGE.OPTIONS.UNKNOWN";
+    return cropTranslationKey(crop);
   }
 
   getWeatherSymbol(): string {
