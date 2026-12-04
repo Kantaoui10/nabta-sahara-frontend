@@ -97,6 +97,15 @@
     <div class="plots-grid">
       @for (plot of filteredPlots; track plot.id ?? plot.name) {
         <article class="plot-card">
+
+          <!-- Image header with crop illustration -->
+          <div class="plot-card-image">
+            <div class="plot-card-image-placeholder" aria-hidden="true">🌾</div>
+            <div class="plot-card-image-overlay">
+              <span class="crop-badge-icon" aria-hidden="true">🌱</span>
+            </div>
+          </div>
+
           <div class="plot-card-top">
             <button
               type="button"
@@ -107,13 +116,17 @@
             >
               ×
             </button>
-
-            <div class="crop-badge-icon" aria-hidden="true">🌱</div>
           </div>
 
           <div class="plot-card-body">
             <h3 class="plot-name">{{ plot.name }}</h3>
-            <p class="plot-region">⌖ {{ getRegionLabel(plot.region || t('defaultRegion')) }}</p>
+            <p class="plot-region">
+              <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;opacity:.6">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"
+                      fill="currentColor"/>
+              </svg>
+              {{ getRegionLabel(plot.region || t('defaultRegion')) }}
+            </p>
 
             <div class="plot-tags">
               <span class="crop-pill">{{ translateCrop(plot.crop) }}</span>
@@ -121,17 +134,37 @@
                 <span class="meta-pill">{{ translateIrrigation(getIrrigation(plot)) }}</span>
               }
             </div>
+
+            <!-- Water level progress bar -->
+            <div class="plot-progress-wrap">
+              <div class="plot-progress-label">
+                <span>{{ t('area') }}</span>
+                <span dir="ltr">{{ formatArea(getArea(plot)) }} m²</span>
+              </div>
+              <div class="plot-progress-bar">
+                <div
+                  class="plot-progress-fill"
+                  [style.width.%]="(getArea(plot) / 10000) * 100 | number:'1.0-0'"
+                  [attr.aria-valuenow]="getArea(plot)"
+                  role="progressbar"
+                ></div>
+              </div>
+            </div>
           </div>
 
           <div class="plot-card-footer">
             <div class="metric-item">
-              <span class="metric-label">{{ t('area') }}</span>
-              <strong class="metric-val" dir="ltr">{{ formatArea(getArea(plot)) }} m²</strong>
-            </div>
-            <div class="metric-item metric-end">
               <span class="metric-label">{{ t('temperature') }}</span>
               <strong class="metric-val" dir="ltr">{{ getTemp(plot) }} °C</strong>
             </div>
+
+            <button
+              type="button"
+              class="btn-irrigate"
+              (click)="navigateToIrrigation(plot)"
+            >
+              💧 {{ t('irrigate') || 'Irrigate' }}
+            </button>
           </div>
         </article>
       }

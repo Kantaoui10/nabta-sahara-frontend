@@ -213,16 +213,22 @@
       <p>تعذر تحميل الأراضي. يرجى تحديث الصفحة.</p>
     </div>
 
-    <!-- Recommendations list -->
+    <!-- Recommendations master-detail layout -->
     <div
-      class="recommendations-grid"
+      class="recommendations-master-detail"
       *ngIf="!loading && !error && filteredRecommendations.length > 0; else emptyState"
     >
+
+      <!-- Left: scrollable list panel -->
+      <div class="recommendations-list-panel">
+        <div class="recommendations-grid">
 
       <article
         class="recommendation-card"
         *ngFor="let recommendation of filteredRecommendations"
         [class.dismissed-card]="recommendation.status === 'DISMISSED' || recommendation.status === 'EXPIRED'"
+        [class.active-card]="activeRecommendation === recommendation"
+        (click)="activeRecommendation = recommendation"
       >
 
         <div class="card-top">
@@ -502,7 +508,124 @@
 
       </article>
 
-    </div>
+        </div><!-- end recommendations-grid -->
+      </div><!-- end recommendations-list-panel -->
+
+      <!-- Right: sticky detail panel -->
+      <aside class="recommendations-detail-panel">
+        <div *ngIf="!activeRecommendation" class="detail-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="40" height="40">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p>{{ 'RECOMMENDATIONS_PAGE.DETAIL.SELECT_HINT' | translate }}</p>
+        </div>
+
+        <div *ngIf="activeRecommendation" class="detail-content">
+          <div class="detail-header">
+            <span class="type-icon" [ngClass]="'icon-' + getTypeIcon(activeRecommendation.type)">
+              <svg *ngIf="activeRecommendation.type === 'HEAT'" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg *ngIf="activeRecommendation.type === 'WIND'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8h13a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h8a3 3 0 1 1-3 3"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg *ngIf="activeRecommendation.type === 'RAIN'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 15a4 4 0 0 1-.3-8A6 6 0 0 1 18 9a3 3 0 0 1 0 6H7Z"
+                      fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m9 18-1 3m6-3-1 3m6-3-1 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg *ngIf="activeRecommendation.type === 'CROP'" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21V11m0 4c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"
+                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <h3>{{ activeRecommendation.titleKey | translate }}</h3>
+              <span class="priority-badge" [ngClass]="getPriorityClass(activeRecommendation.priority)">
+                {{ getPriorityTranslation(activeRecommendation.priority) | translate }}
+              </span>
+            </div>
+          </div>
+
+          <p class="detail-description">{{ activeRecommendation.descriptionKey | translate }}</p>
+
+          <div class="detail-plot-info">
+            <div class="plot-name">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5 12 4l9 6.5V21H3V10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <strong>{{ activeRecommendation.plotName }}</strong>
+            </div>
+            <span>{{ activeRecommendation.cityNameKey | translate }}</span>
+            <span>{{ getCropTranslationKey(activeRecommendation.crop) | translate }}</span>
+          </div>
+
+          <div class="detail-weather-grid">
+            <div class="detail-weather-item">
+              <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.TEMPERATURE' | translate }}</span>
+              <strong dir="ltr">{{ activeRecommendation.temperatureC }}°C</strong>
+            </div>
+            <div class="detail-weather-item">
+              <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.HUMIDITY' | translate }}</span>
+              <strong dir="ltr">{{ activeRecommendation.humidityPercent }}%</strong>
+            </div>
+            <div class="detail-weather-item">
+              <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.WIND' | translate }}</span>
+              <strong dir="ltr">{{ activeRecommendation.windSpeedKmh }} km/h</strong>
+            </div>
+            <div class="detail-weather-item">
+              <span>{{ 'RECOMMENDATIONS_PAGE.WEATHER.RAIN' | translate }}</span>
+              <strong dir="ltr">{{ activeRecommendation.rainProbability }}%</strong>
+            </div>
+          </div>
+
+          <div class="detail-action-box">
+            <span>{{ 'RECOMMENDATIONS_PAGE.ACTION_LABEL' | translate }}</span>
+            <p>{{ activeRecommendation.actionKey | translate }}</p>
+          </div>
+
+          <div class="detail-footer">
+            <span class="status-badge" [ngClass]="getStatusClass(activeRecommendation.status)">
+              {{ getStatusTranslation(activeRecommendation.status) | translate }}
+            </span>
+
+            <div class="card-actions">
+              <button *ngIf="activeRecommendation.status === 'PENDING'" class="apply-button" type="button"
+                (click)="applyRecommendation(activeRecommendation)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ 'RECOMMENDATIONS_PAGE.BUTTONS.APPLY' | translate }}
+              </button>
+
+              <button *ngIf="activeRecommendation.status === 'PENDING'" class="dismiss-button" type="button"
+                (click)="dismissRecommendation(activeRecommendation)">
+                {{ 'RECOMMENDATIONS_PAGE.BUTTONS.DISMISS' | translate }}
+              </button>
+
+              <button *ngIf="activeRecommendation.status === 'APPLIED' || activeRecommendation.status === 'DISMISSED'"
+                class="restore-button" type="button" (click)="restoreRecommendation(activeRecommendation)">
+                {{ 'RECOMMENDATIONS_PAGE.BUTTONS.RESTORE' | translate }}
+              </button>
+
+              <button *ngIf="activeRecommendation.status !== 'EXPIRED'" class="irrigation-button" type="button"
+                (click)="goToIrrigation(activeRecommendation)">
+                {{ 'RECOMMENDATIONS_PAGE.BUTTONS.GO_TO_IRRIGATION' | translate }}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div><!-- end recommendations-master-detail -->
 
     <!-- Empty state -->
     <ng-template #emptyState>

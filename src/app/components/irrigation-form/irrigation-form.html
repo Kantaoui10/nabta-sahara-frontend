@@ -233,6 +233,34 @@
       </div>
     </div>
 
+    <!-- Donut gauge — water volume visual -->
+    <div class="irrigation-gauge-wrap">
+      <div class="irrigation-gauge" role="img" [attr.aria-label]="'IRRIGATION_PAGE.RESULT.WATER_VOLUME' | translate">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <circle
+            class="irrigation-gauge-track"
+            cx="90" cy="90" r="70"
+            fill="none"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
+          <circle
+            class="irrigation-gauge-fill"
+            cx="90" cy="90" r="70"
+            fill="none"
+            stroke-width="14"
+            stroke-linecap="round"
+            [attr.stroke-dasharray]="(result.estimatedLitersPerDay / 2000 * 440 | number:'1.0-0') + ' 440'"
+            transform="rotate(-90 90 90)"
+          />
+        </svg>
+        <div class="irrigation-gauge-center">
+          <span class="irrigation-gauge-value" dir="ltr">{{ result.estimatedLitersPerDay | number: "1.0-0" }}</span>
+          <span class="irrigation-gauge-unit">{{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</span>
+        </div>
+      </div>
+    </div>
+
     <div class="irrigation-result-grid">
       <article class="irrigation-result-item">
         <span>{{ "IRRIGATION_PAGE.RESULT.WATER_VOLUME" | translate }}</span>

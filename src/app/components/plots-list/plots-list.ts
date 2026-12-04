@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, NgZone, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { PlotStore } from "../../services/plot-store";
 import { WeatherService } from "../../services/weather";
@@ -20,6 +21,7 @@ export class PlotsList implements OnInit {
   private translate = inject(TranslateService);
   private ngZone = inject(NgZone);
   private cdr = inject(ChangeDetectorRef);
+  private router = inject(Router);
 
   private readonly areaField = "areaM2";
   private readonly irrField = "irrigation";
@@ -628,5 +630,9 @@ export class PlotsList implements OnInit {
       region: "السمارة",
       crop: "Wheat",
     } as Plot;
+  }
+
+  navigateToIrrigation(plot: Plot): void {
+    this.router.navigate(['/irrigation'], { queryParams: { plotId: plot.id } });
   }
 }

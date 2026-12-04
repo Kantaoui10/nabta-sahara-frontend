@@ -80,6 +80,7 @@ export class Recommendations implements OnInit, OnDestroy {
 
   filteredRecommendations: Recommendation[] = [];
   uniquePlots: { id: number; name: string }[] = [];
+  activeRecommendation: Recommendation | null = null;
 
   /**
    * تخزين معرفات التوصيات التي تم فتح سجل الري الخاص بها.
