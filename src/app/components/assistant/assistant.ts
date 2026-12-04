@@ -14,7 +14,7 @@ import { FormsModule } from "@angular/forms";
 import { TranslateService } from "@ngx-translate/core";
 import { Subscription, finalize } from "rxjs";
 
-import { ChatbotService, ChatContext } from "../../services/chatbot";
+import { ChatbotService, ChatContext, ChatPlot } from "../../services/chatbot";
 import { ChatMessage } from "../../models/chatbot.model";
 import { AuthService } from "../../services/auth";
 import { PlotStore } from "../../services/plot-store";
@@ -233,6 +233,14 @@ export class Assistant implements OnInit, OnDestroy, AfterViewChecked {
 
   private buildContext(): ChatContext {
     const plots = this.plotStore.getPlots();
+
+    const chatPlots: ChatPlot[] = plots.map(p => ({
+      name: p.name,
+      crop: p.crop,
+      region: p.region,
+      areaSqMeters: p.areaM2,
+    }));
+
     let weather: ChatContext["weather"] = null;
     if (plots.length > 0) {
       const firstCityId = this.recommendationsService.getWeatherCacheEntry(plots[0].region);
@@ -248,7 +256,7 @@ export class Assistant implements OnInit, OnDestroy, AfterViewChecked {
         };
       }
     }
-    return { language: this.currentLang, weather };
+    return { language: this.currentLang, plots: chatPlots, weather };
   }
 
   private seedWelcomeMessage(): void {

@@ -2,8 +2,16 @@ import { Injectable, inject } from "@angular/core";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, catchError, map, timeout, TimeoutError } from "rxjs";
 
+export interface ChatPlot {
+  name: string;
+  crop: string;
+  region: string;
+  areaSqMeters?: number;
+}
+
 export interface ChatContext {
   language: string;
+  plots?: ChatPlot[];
   weather?: {
     cityId: string;
     temperatureC: number;
@@ -34,6 +42,8 @@ export class ChatbotService {
           context: {
             lang,
             weather: context.weather ?? null,
+            plots: context.plots ?? [],
+            plotsCount: (context.plots ?? []).length,
           },
         },
       )
