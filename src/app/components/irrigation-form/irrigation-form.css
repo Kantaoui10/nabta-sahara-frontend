@@ -891,3 +891,273 @@
   font-weight: 600;
   color: var(--text-primary);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Figma v3.0 — Two-column layout + FAO-56 + Timeline + History table
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page header with inline plot selector ── */
+.irrigation-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.irrigation-header-left { flex: 1; min-width: 0; }
+.irrigation-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.irr-plot-select-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.irr-plot-select-wrap {
+  position: relative;
+}
+.irr-plot-select {
+  appearance: none;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  padding: 6px 28px 6px 10px;
+  cursor: pointer;
+  min-width: 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%23888'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.irr-plot-select:focus { outline: none; border-color: var(--brand-primary); }
+.irr-mode-inline { margin: 0; }
+
+/* ── Two-column result+planning layout ── */
+.irr-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+.irr-col-left,
+.irr-col-right { margin: 0; }
+
+/* ── FAO-56 breakdown ── */
+.irr-fao-breakdown {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-default);
+}
+.irr-fao-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0 0 var(--space-3);
+}
+.irr-fao-rows { display: flex; flex-direction: column; gap: 2px; }
+.irr-fao-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  transition: background 0.15s;
+}
+.irr-fao-row:hover { background: var(--bg-surface-2); }
+.irr-fao-icon { font-size: 1rem; line-height: 1; flex-shrink: 0; }
+.irr-fao-label {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.irr-fao-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Planning du jour timeline ── */
+.irr-next-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  background: var(--accent-sand-soft);
+  color: var(--accent-sand);
+  border: 1px solid var(--accent-sand);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.irr-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: var(--space-3);
+  position: relative;
+}
+.irr-timeline-item {
+  display: grid;
+  grid-template-columns: 20px 2px 1fr;
+  gap: 0 var(--space-2);
+  position: relative;
+}
+.irr-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  border: 2px solid var(--bg-surface);
+  outline: 2px solid var(--border-strong);
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 4px;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+}
+.irr-timeline-dot.first {
+  background: var(--brand-primary);
+  outline-color: var(--brand-primary);
+}
+.irr-timeline-line {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  width: 2px;
+  background: var(--border-default);
+  justify-self: center;
+  min-height: 32px;
+}
+.irr-timeline-content {
+  grid-column: 3;
+  grid-row: 1 / 4;
+  padding: 2px 0 20px;
+}
+.irr-timeline-time {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.irr-timeline-plot {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+.irr-timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.irr-sep { color: var(--border-strong); }
+
+/* ── History data table ── */
+.irr-history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 6px;
+}
+.irr-history-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+}
+.irr-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  min-width: 600px;
+}
+.irr-history-table thead tr {
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-default);
+}
+.irr-history-table th {
+  padding: 10px 12px;
+  text-align: start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.irr-history-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.12s;
+}
+.irr-history-table tbody tr:last-child { border-bottom: none; }
+.irr-history-table tbody tr:hover { background: var(--bg-surface-2); }
+.irr-history-table td {
+  padding: 10px 12px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+.irr-cell-date { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.irr-cell-num { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.irr-source-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+.irr-source-badge.rec {
+  background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  color: var(--brand-primary);
+  border-color: color-mix(in srgb, var(--brand-primary) 30%, transparent);
+}
+.irr-delete-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.irr-delete-btn:hover {
+  background: color-mix(in srgb, var(--status-danger) 10%, transparent);
+  color: var(--status-danger);
+  border-color: color-mix(in srgb, var(--status-danger) 30%, transparent);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .irr-two-col { grid-template-columns: 1fr; }
+  .irrigation-page-header { flex-direction: column; }
+  .irrigation-header-right { width: 100%; justify-content: flex-start; }
+}

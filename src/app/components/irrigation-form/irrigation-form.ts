@@ -201,6 +201,59 @@ export class IrrigationForm implements OnInit, OnDestroy {
     return this.records.filter((record) => Number(record.plotId) === plotId);
   }
 
+  // ─── Figma two-column layout helpers ───────────────────────────────────────
+
+  /** FAO-56 component breakdown for the left-column detail panel */
+  get faoBreakdown(): { label: string; value: string; icon: string }[] {
+    if (!this.result) return [];
+    const eto = this.result.baseMmPerDay;
+    // Simple FAO-56 approximations from baseMmPerDay
+    const kc = this.form.crop === 'Wheat' ? 1.05 : this.form.crop === 'Dates' ? 0.9 : 1.15;
+    const ks = this.form.humidityPercent > 60 ? 1.0 : this.form.humidityPercent > 40 ? 0.85 : 0.65;
+    return [
+      { label: 'ETo', value: eto.toFixed(2) + ' mm/j', icon: '☀️' },
+      { label: 'Kc', value: kc.toFixed(2), icon: '🌱' },
+      { label: 'Ks', value: ks.toFixed(2), icon: '💧' },
+      { label: 'ETc', value: (eto * kc * ks).toFixed(2) + ' mm/j', icon: '📊' },
+    ];
+  }
+
+  /** Gauge fill percentage capped at 100 */
+  get gaugeFillPercent(): number {
+    if (!this.result) return 0;
+    return Math.min(100, Math.round(this.result.estimatedLitersPerDay / 2000 * 100));
+  }
+
+  /** Planning du jour — today's records sorted by time */
+  get todaySchedule(): { time: string; plot: string; volume: string; duration: string; method: string }[] {
+    const today = this.getTodayDate();
+    return this.records
+      .filter(r => r.irrigationDate && r.irrigationDate.startsWith(today))
+      .sort((a, b) => a.irrigationDate.localeCompare(b.irrigationDate))
+      .map(r => ({
+        time: r.irrigationDate.length > 10 ? r.irrigationDate.substring(11, 16) : '—',
+        plot: r.plotName,
+        volume: r.waterAmountLiters.toLocaleString() + ' L',
+        duration: r.durationMinutes + ' min',
+        method: r.irrigationMethod,
+      }));
+  }
+
+  /** Next upcoming irrigation (first record after now on today's schedule) */
+  get nextIrrigation(): string {
+    const today = this.todaySchedule;
+    return today.length > 0 ? today[0].plot + ' à ' + today[0].time : '—';
+  }
+
+  /** Estimate the total water for today's plan */
+  get todayTotalVolume(): string {
+    const today = this.getTodayDate();
+    const total = this.records
+      .filter(r => r.irrigationDate && r.irrigationDate.startsWith(today))
+      .reduce((sum, r) => sum + r.waterAmountLiters, 0);
+    return total > 0 ? total.toLocaleString() + ' L' : '0 L';
+  }
+
   selectPlot(plotId: string): void {
     // إلغاء ربط التوصية إذا اختار المستخدم أرضاً مختلفة.
     if (

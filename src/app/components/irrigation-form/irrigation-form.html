@@ -1,89 +1,153 @@
-<div class="irrigation-page">
+<div class="irrigation-page" [attr.dir]="isRtlLayout ? 'rtl' : 'ltr'">
 
-  <!-- Page Header -->
+  <!-- ── Page Header with inline plot selector ── -->
   <header class="irrigation-page-header">
-    <div>
+    <div class="irrigation-header-left">
       <span class="irrigation-eyebrow">
         {{ "IRRIGATION_PAGE.EYEBROW" | translate }}
       </span>
-
       <h1>{{ "IRRIGATION_PAGE.TITLE" | translate }}</h1>
-
       <p>{{ "IRRIGATION_PAGE.SUBTITLE" | translate }}</p>
     </div>
-</header>
 
-  <!-- Plot Data Source -->
-  <section class="irrigation-card">
-    <div class="irrigation-card-header">
-      <div>
-        <h2>{{ "IRRIGATION_PAGE.SOURCE.TITLE" | translate }}</h2>
-        <p>{{ "IRRIGATION_PAGE.SOURCE.DESCRIPTION" | translate }}</p>
-      </div>
-    </div>
-
-    <div class="irrigation-mode-switch">
-      <button
-        type="button"
-        [class.active]="dataMode === 'saved'"
-        [disabled]="plots.length === 0"
-        (click)="switchToSaved()"
-      >
-        {{ "IRRIGATION_PAGE.SOURCE.SAVED_PLOT" | translate }}
-      </button>
-
-      <button
-        type="button"
-        [class.active]="dataMode === 'manual'"
-        (click)="switchToManual()"
-      >
-        {{ "IRRIGATION_PAGE.SOURCE.MANUAL" | translate }}
-      </button>
-    </div>
-
-    <div *ngIf="dataMode === 'saved' && plots.length > 0">
-      <label for="selectedPlot">
+    <!-- Plot selector pill row in header (Figma: plot selector in topbar of Irrigation) -->
+    <div class="irrigation-header-right" *ngIf="plots.length > 0">
+      <label class="irr-plot-select-label">
         {{ "IRRIGATION_PAGE.SOURCE.SELECT_PLOT" | translate }}
       </label>
-
-      <select
-        id="selectedPlot"
-        [ngModel]="selectedPlotId"
-        (ngModelChange)="selectPlot($event)"
-      >
-        <option value="">
-          {{ "IRRIGATION_PAGE.SOURCE.SELECT_PLACEHOLDER" | translate }}
-        </option>
-
-        <option
-          *ngFor="let plot of plots"
-          [value]="plot.id"
+      <div class="irr-plot-select-wrap">
+        <select
+          class="irr-plot-select"
+          [ngModel]="selectedPlotId"
+          (ngModelChange)="selectPlot($event)"
         >
-          {{ plot.name }} — {{ plot.region }}
-        </option>
-      </select>
-
-      <p class="irrigation-info-message" *ngIf="selectedPlot">
-        {{ "IRRIGATION_PAGE.SOURCE.AUTO_FILLED" | translate }}
-      </p>
+          <option value="">{{ "IRRIGATION_PAGE.SOURCE.SELECT_PLACEHOLDER" | translate }}</option>
+          <option *ngFor="let plot of plots" [value]="plot.id">
+            {{ plot.name }}
+          </option>
+        </select>
+      </div>
+      <div class="irrigation-mode-switch irr-mode-inline">
+        <button type="button" [class.active]="dataMode === 'saved'" [disabled]="plots.length === 0" (click)="switchToSaved()">
+          {{ "IRRIGATION_PAGE.SOURCE.SAVED_PLOT" | translate }}
+        </button>
+        <button type="button" [class.active]="dataMode === 'manual'" (click)="switchToManual()">
+          {{ "IRRIGATION_PAGE.SOURCE.MANUAL" | translate }}
+        </button>
+      </div>
     </div>
+  </header>
 
-    <p
-      class="irrigation-info-message"
-      *ngIf="dataMode === 'saved' && plots.length === 0"
-    >
-      {{ "IRRIGATION_PAGE.SOURCE.NO_PLOTS" | translate }}
-    </p>
+  <!-- ── Figma two-column layout: gauge+FAO | planning ── -->
+  <div class="irr-two-col" *ngIf="result || todaySchedule.length > 0">
 
-    <p
-      class="irrigation-info-message"
-      *ngIf="dataMode === 'manual'"
-    >
-      {{ "IRRIGATION_PAGE.SOURCE.MANUAL_NOTICE" | translate }}
-    </p>
-  </section>
+    <!-- LEFT: Donut gauge + FAO-56 breakdown -->
+    <section class="irrigation-card irr-col-left" *ngIf="result">
+      <div class="irrigation-card-header">
+        <div>
+          <h2>{{ "IRRIGATION_PAGE.RESULT.TITLE" | translate }}</h2>
+          <p>{{ "IRRIGATION_PAGE.RESULT.SUBTITLE" | translate }}</p>
+        </div>
+      </div>
 
-  <!-- Irrigation Estimate Form -->
+      <!-- Donut gauge -->
+      <div class="irrigation-gauge-wrap">
+        <div class="irrigation-gauge" role="img" [attr.aria-label]="'IRRIGATION_PAGE.RESULT.WATER_VOLUME' | translate">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <circle class="irrigation-gauge-track" cx="90" cy="90" r="70" fill="none" stroke-width="14" stroke-linecap="round"/>
+            <circle
+              class="irrigation-gauge-fill"
+              cx="90" cy="90" r="70"
+              fill="none"
+              stroke-width="14"
+              stroke-linecap="round"
+              [attr.stroke-dasharray]="(gaugeFillPercent / 100 * 440 | number:'1.0-0') + ' 440'"
+              transform="rotate(-90 90 90)"
+            />
+          </svg>
+          <div class="irrigation-gauge-center">
+            <span class="irrigation-gauge-value" dir="ltr">{{ result.estimatedLitersPerDay | number: "1.0-0" }}</span>
+            <span class="irrigation-gauge-unit">{{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-metric row -->
+      <div class="irrigation-result-grid">
+        <article class="irrigation-result-item">
+          <span>{{ "IRRIGATION_PAGE.RESULT.WATER_VOLUME" | translate }}</span>
+          <strong><bdi dir="ltr">{{ result.estimatedLitersPerDay | number: "1.0-0" }}</bdi></strong>
+          <small><bdi>{{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</bdi></small>
+        </article>
+        <article class="irrigation-result-item">
+          <span>{{ "IRRIGATION_PAGE.RESULT.WATER_DEPTH" | translate }}</span>
+          <strong><bdi dir="ltr">{{ result.baseMmPerDay | number: "1.1-2" }}</bdi></strong>
+          <small><bdi dir="ltr">mm / {{ "IRRIGATION_PAGE.RESULT.DAY" | translate }}</bdi></small>
+        </article>
+        <article class="irrigation-result-item">
+          <span>{{ "IRRIGATION_PAGE.RESULT.EFFICIENCY" | translate }}</span>
+          <strong>{{ result.efficiency | percent: "1.0-0" }}</strong>
+          <small>{{ "IRRIGATION_PAGE.RESULT.SYSTEM_EFFICIENCY" | translate }}</small>
+        </article>
+      </div>
+
+      <!-- FAO-56 breakdown table -->
+      <div class="irr-fao-breakdown">
+        <h3 class="irr-fao-title">FAO-56</h3>
+        <div class="irr-fao-rows">
+          <div class="irr-fao-row" *ngFor="let item of faoBreakdown">
+            <span class="irr-fao-icon">{{ item.icon }}</span>
+            <span class="irr-fao-label">{{ item.label }}</span>
+            <span class="irr-fao-value" dir="ltr">{{ item.value }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="irrigation-recommendation">
+        <h3>{{ "IRRIGATION_PAGE.RESULT.RECOMMENDATION" | translate }}</h3>
+        <p>{{ result.recommendation | translate }}</p>
+      </div>
+
+      <p class="irrigation-disclaimer">{{ result.disclaimer | translate }}</p>
+    </section>
+
+    <!-- RIGHT: Planning du jour timeline -->
+    <section class="irrigation-card irr-col-right" *ngIf="todaySchedule.length > 0 || records.length > 0">
+      <div class="irrigation-card-header">
+        <div>
+          <h2>Planning du jour</h2>
+          <p>{{ todayTotalVolume }} · {{ todaySchedule.length }} opération(s)</p>
+        </div>
+        <span class="irr-next-badge" *ngIf="nextIrrigation !== '—'">
+          Prochain : {{ nextIrrigation }}
+        </span>
+      </div>
+
+      <div class="irr-timeline" *ngIf="todaySchedule.length > 0">
+        <div class="irr-timeline-item" *ngFor="let ev of todaySchedule; let i = index">
+          <div class="irr-timeline-dot" [class.first]="i === 0"></div>
+          <div class="irr-timeline-line" *ngIf="i < todaySchedule.length - 1"></div>
+          <div class="irr-timeline-content">
+            <span class="irr-timeline-time" dir="ltr">{{ ev.time }}</span>
+            <strong class="irr-timeline-plot">{{ ev.plot }}</strong>
+            <div class="irr-timeline-meta">
+              <span>{{ ev.volume }}</span>
+              <span class="irr-sep">·</span>
+              <span>{{ ev.duration }}</span>
+              <span class="irr-sep">·</span>
+              <span>{{ ev.method }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="irrigation-empty-state" *ngIf="todaySchedule.length === 0">
+        Aucune irrigation programmée aujourd'hui
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Estimate Form ── -->
   <section class="irrigation-card">
     <div class="irrigation-card-header">
       <div>
@@ -96,214 +160,60 @@
       <div class="irrigation-form-grid">
 
         <div class="irrigation-field">
-          <label for="crop">
-            {{ "IRRIGATION_PAGE.FORM.CROP" | translate }}
-          </label>
-
-          <select
-            id="crop"
-            name="crop"
-            [(ngModel)]="form.crop"
-            required
-          >
-            <option
-              *ngFor="let crop of cropOptions"
-              [value]="crop.value"
-            >
-              {{ crop.key | translate }}
-            </option>
+          <label for="crop">{{ "IRRIGATION_PAGE.FORM.CROP" | translate }}</label>
+          <select id="crop" name="crop" [(ngModel)]="form.crop" required>
+            <option *ngFor="let crop of cropOptions" [value]="crop.value">{{ crop.key | translate }}</option>
           </select>
         </div>
 
         <div class="irrigation-field">
-          <label for="areaM2">
-            {{ "IRRIGATION_PAGE.FORM.AREA" | translate }} ({{ units.area }})
-          </label>
-
-          <input
-            id="areaM2"
-            name="areaM2"
-            type="number"
-            min="1"
-            [(ngModel)]="form.areaM2"
-            required
-          />
+          <label for="areaM2">{{ "IRRIGATION_PAGE.FORM.AREA" | translate }} ({{ units.area }})</label>
+          <input id="areaM2" name="areaM2" type="number" min="1" [(ngModel)]="form.areaM2" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="soil">
-            {{ "IRRIGATION_PAGE.FORM.SOIL" | translate }}
-          </label>
-
-          <select
-            id="soil"
-            name="soil"
-            [(ngModel)]="form.soil"
-            required
-          >
-            <option
-              *ngFor="let soil of soilOptions"
-              [value]="soil.value"
-            >
-              {{ soil.key | translate }}
-            </option>
+          <label for="soil">{{ "IRRIGATION_PAGE.FORM.SOIL" | translate }}</label>
+          <select id="soil" name="soil" [(ngModel)]="form.soil" required>
+            <option *ngFor="let soil of soilOptions" [value]="soil.value">{{ soil.key | translate }}</option>
           </select>
         </div>
 
         <div class="irrigation-field">
-          <label for="irrigation">
-            {{ "IRRIGATION_PAGE.FORM.IRRIGATION" | translate }}
-          </label>
-
-          <select
-            id="irrigation"
-            name="irrigation"
-            [(ngModel)]="form.irrigation"
-            required
-          >
-            <option
-              *ngFor="let method of irrigationOptions"
-              [value]="method.value"
-            >
-              {{ method.key | translate }}
-            </option>
+          <label for="irrigation">{{ "IRRIGATION_PAGE.FORM.IRRIGATION" | translate }}</label>
+          <select id="irrigation" name="irrigation" [(ngModel)]="form.irrigation" required>
+            <option *ngFor="let method of irrigationOptions" [value]="method.value">{{ method.key | translate }}</option>
           </select>
         </div>
 
         <div class="irrigation-field">
-          <label for="temperature">
-            {{ "IRRIGATION_PAGE.FORM.TEMPERATURE" | translate }}
-          </label>
-
-          <input
-            id="temperature"
-            name="temperature"
-            type="number"
-            min="-10"
-            max="60"
-            [(ngModel)]="form.temperatureC"
-            required
-          />
+          <label for="temperature">{{ "IRRIGATION_PAGE.FORM.TEMPERATURE" | translate }}</label>
+          <input id="temperature" name="temperature" type="number" min="-10" max="60" [(ngModel)]="form.temperatureC" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="humidity">
-            {{ "IRRIGATION_PAGE.FORM.HUMIDITY" | translate }}
-          </label>
-
-          <input
-            id="humidity"
-            name="humidity"
-            type="number"
-            min="0"
-            max="100"
-            [(ngModel)]="form.humidityPercent"
-            required
-          />
+          <label for="humidity">{{ "IRRIGATION_PAGE.FORM.HUMIDITY" | translate }}</label>
+          <input id="humidity" name="humidity" type="number" min="0" max="100" [(ngModel)]="form.humidityPercent" required />
         </div>
 
       </div>
 
       <div class="irrigation-form-actions">
-        <button
-          type="button"
-          class="irrigation-secondary-button"
-          (click)="resetForm()"
-        >
+        <button type="button" class="irrigation-secondary-button" (click)="resetForm()">
           {{ "IRRIGATION_PAGE.FORM.RESET" | translate }}
         </button>
-
-        <button
-          type="submit"
-          class="irrigation-primary-button"
-          [disabled]="!isFormValid()"
-        >
+        <button type="submit" class="irrigation-primary-button" [disabled]="!isFormValid()">
           {{ "IRRIGATION_PAGE.FORM.CALCULATE" | translate }}
         </button>
       </div>
     </form>
   </section>
 
-  <!-- Estimate Results -->
-  <section class="irrigation-card" *ngIf="result">
+  <!-- ── Actual Irrigation Record Form ── -->
+  <section class="irrigation-card irrigation-record-card" *ngIf="dataMode === 'saved' && selectedPlot">
     <div class="irrigation-card-header">
       <div>
-        <h2>{{ "IRRIGATION_PAGE.RESULT.TITLE" | translate }}</h2>
-        <p>{{ "IRRIGATION_PAGE.RESULT.SUBTITLE" | translate }}</p>
-      </div>
-    </div>
-
-    <!-- Donut gauge — water volume visual -->
-    <div class="irrigation-gauge-wrap">
-      <div class="irrigation-gauge" role="img" [attr.aria-label]="'IRRIGATION_PAGE.RESULT.WATER_VOLUME' | translate">
-        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-          <circle
-            class="irrigation-gauge-track"
-            cx="90" cy="90" r="70"
-            fill="none"
-            stroke-width="14"
-            stroke-linecap="round"
-          />
-          <circle
-            class="irrigation-gauge-fill"
-            cx="90" cy="90" r="70"
-            fill="none"
-            stroke-width="14"
-            stroke-linecap="round"
-            [attr.stroke-dasharray]="(result.estimatedLitersPerDay / 2000 * 440 | number:'1.0-0') + ' 440'"
-            transform="rotate(-90 90 90)"
-          />
-        </svg>
-        <div class="irrigation-gauge-center">
-          <span class="irrigation-gauge-value" dir="ltr">{{ result.estimatedLitersPerDay | number: "1.0-0" }}</span>
-          <span class="irrigation-gauge-unit">{{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="irrigation-result-grid">
-      <article class="irrigation-result-item">
-        <span>{{ "IRRIGATION_PAGE.RESULT.WATER_VOLUME" | translate }}</span>
-        <strong><bdi dir="ltr">{{ result.estimatedLitersPerDay | number: "1.0-0" }}</bdi></strong>
-        <small><bdi>{{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</bdi></small>
-      </article>
-
-      <article class="irrigation-result-item">
-        <span>{{ "IRRIGATION_PAGE.RESULT.WATER_DEPTH" | translate }}</span>
-        <strong><bdi dir="ltr">{{ result.baseMmPerDay | number: "1.1-2" }}</bdi></strong>
-        <small><bdi dir="ltr">mm / {{ "IRRIGATION_PAGE.RESULT.DAY" | translate }}</bdi></small>
-      </article>
-
-      <article class="irrigation-result-item">
-        <span>{{ "IRRIGATION_PAGE.RESULT.EFFICIENCY" | translate }}</span>
-        <strong>{{ result.efficiency | percent: "1.0-0" }}</strong>
-        <small>{{ "IRRIGATION_PAGE.RESULT.SYSTEM_EFFICIENCY" | translate }}</small>
-      </article>
-    </div>
-
-    <div class="irrigation-recommendation">
-      <h3>{{ "IRRIGATION_PAGE.RESULT.RECOMMENDATION" | translate }}</h3>
-      <p>{{ result.recommendation | translate }}</p>
-    </div>
-
-    <p class="irrigation-disclaimer">
-      {{ result.disclaimer | translate }}
-    </p>
-  </section>
-
-  <!-- Actual Irrigation Record Form -->
-  <section
-    class="irrigation-card irrigation-record-card"
-    *ngIf="dataMode === 'saved' && selectedPlot"
-  >
-    <div class="irrigation-card-header">
-      <div>
-        <span class="irrigation-record-eyebrow">
-          {{ "IRRIGATION_PAGE.RECORD.ACTUAL_BADGE" | translate }}
-        </span>
-
+        <span class="irrigation-record-eyebrow">{{ "IRRIGATION_PAGE.RECORD.ACTUAL_BADGE" | translate }}</span>
         <h2>{{ "IRRIGATION_PAGE.RECORD.TITLE" | translate }}</h2>
-
         <p>{{ "IRRIGATION_PAGE.RECORD.DESCRIPTION" | translate }}</p>
       </div>
     </div>
@@ -314,206 +224,120 @@
       <small>{{ selectedPlot.region }}</small>
     </div>
 
-    <form
-      #recordForm="ngForm"
-      (ngSubmit)="saveIrrigationRecord()"
-    >
+    <form #recordForm="ngForm" (ngSubmit)="saveIrrigationRecord()">
       <div class="irrigation-form-grid">
 
         <div class="irrigation-field">
-          <label for="recordDate">
-            {{ "IRRIGATION_PAGE.RECORD.DATE" | translate }}
-          </label>
-
-          <input
-            id="recordDate"
-            name="recordDate"
-            type="date"
-            [(ngModel)]="recordDate"
-            required
-          />
+          <label for="recordDate">{{ "IRRIGATION_PAGE.RECORD.DATE" | translate }}</label>
+          <input id="recordDate" name="recordDate" type="date" [(ngModel)]="recordDate" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="recordTime">
-            {{ "IRRIGATION_PAGE.RECORD.TIME" | translate }}
-          </label>
-
-          <input
-            id="recordTime"
-            name="recordTime"
-            type="time"
-            [(ngModel)]="recordTime"
-            required
-          />
+          <label for="recordTime">{{ "IRRIGATION_PAGE.RECORD.TIME" | translate }}</label>
+          <input id="recordTime" name="recordTime" type="time" [(ngModel)]="recordTime" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="recordDuration">
-            {{ "IRRIGATION_PAGE.RECORD.DURATION" | translate }} ({{ units.duration | translate }})
-          </label>
-
-          <input
-            id="recordDuration"
-            name="recordDuration"
-            type="number"
-            min="1"
-            step="1"
-            [(ngModel)]="recordDurationMinutes"
-            required
-          />
+          <label for="recordDuration">{{ "IRRIGATION_PAGE.RECORD.DURATION" | translate }} ({{ units.duration | translate }})</label>
+          <input id="recordDuration" name="recordDuration" type="number" min="1" step="1" [(ngModel)]="recordDurationMinutes" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="recordWater">
-            {{ "IRRIGATION_PAGE.RECORD.WATER_AMOUNT" | translate }} ({{ units.water }})
-          </label>
-
-          <input
-            id="recordWater"
-            name="recordWater"
-            type="number"
-            min="0.1"
-            step="0.1"
-            [(ngModel)]="recordWaterAmountLiters"
-            required
-          />
+          <label for="recordWater">{{ "IRRIGATION_PAGE.RECORD.WATER_AMOUNT" | translate }} ({{ units.water }})</label>
+          <input id="recordWater" name="recordWater" type="number" min="0.1" step="0.1" [(ngModel)]="recordWaterAmountLiters" required />
         </div>
 
         <div class="irrigation-field">
-          <label for="recordMethod">
-            {{ "IRRIGATION_PAGE.RECORD.METHOD" | translate }}
-          </label>
-
-          <select
-            id="recordMethod"
-            name="recordMethod"
-            [(ngModel)]="recordIrrigationMethod"
-            required
-          >
-            <option
-              *ngFor="let method of irrigationOptions"
-              [value]="method.value"
-            >
-              {{ method.key | translate }}
-            </option>
+          <label for="recordMethod">{{ "IRRIGATION_PAGE.RECORD.METHOD" | translate }}</label>
+          <select id="recordMethod" name="recordMethod" [(ngModel)]="recordIrrigationMethod" required>
+            <option *ngFor="let method of irrigationOptions" [value]="method.value">{{ method.key | translate }}</option>
           </select>
         </div>
 
         <div class="irrigation-field irrigation-field-full">
-          <label for="recordNotes">
-            {{ "IRRIGATION_PAGE.RECORD.NOTES" | translate }}
-          </label>
-
-          <textarea
-            id="recordNotes"
-            name="recordNotes"
-            rows="3"
-            [(ngModel)]="recordNotes"
-          ></textarea>
+          <label for="recordNotes">{{ "IRRIGATION_PAGE.RECORD.NOTES" | translate }}</label>
+          <textarea id="recordNotes" name="recordNotes" rows="3" [(ngModel)]="recordNotes"></textarea>
         </div>
 
       </div>
 
-      <div
-        *ngIf="recordMessage"
-        class="irrigation-record-message"
-        [class.success]="recordMessageType === 'success'"
-        [class.error]="recordMessageType === 'error'"
-        role="status"
-      >
+      <div *ngIf="recordMessage" class="irrigation-record-message"
+           [class.success]="recordMessageType === 'success'"
+           [class.error]="recordMessageType === 'error'"
+           role="status">
         {{ recordMessage | translate }}
       </div>
 
       <div class="irrigation-form-actions">
-        <button
-          type="submit"
-          class="irrigation-primary-button"
-          [disabled]="
-            !recordDate ||
-            !recordTime ||
-            !recordDurationMinutes ||
-            recordDurationMinutes <= 0 ||
-            !recordWaterAmountLiters ||
-            recordWaterAmountLiters <= 0 ||
-            !recordIrrigationMethod
-          "
-        >
+        <button type="submit" class="irrigation-primary-button"
+          [disabled]="!recordDate || !recordTime || !recordDurationMinutes || recordDurationMinutes <= 0 || !recordWaterAmountLiters || recordWaterAmountLiters <= 0 || !recordIrrigationMethod">
           {{ "IRRIGATION_PAGE.RECORD.SAVE" | translate }}
         </button>
       </div>
     </form>
   </section>
 
-  <!-- Actual Irrigation Records -->
+  <!-- ── History — proper data table ── -->
   <section class="irrigation-card irrigation-record-history">
     <div class="irrigation-card-header">
       <div>
         <h2>{{ "IRRIGATION_PAGE.RECORD.HISTORY_TITLE" | translate }}</h2>
         <p>{{ "IRRIGATION_PAGE.RECORD.HISTORY_DESCRIPTION" | translate }}</p>
       </div>
+      <span class="irr-history-count">{{ recordsForSelectedPlot.length }}</span>
     </div>
 
-    <div
-      class="irrigation-empty-state"
-      *ngIf="recordsForSelectedPlot.length === 0"
-    >
+    <div class="irrigation-empty-state" *ngIf="recordsForSelectedPlot.length === 0">
       {{ "IRRIGATION_PAGE.RECORD.HISTORY_EMPTY" | translate }}
     </div>
 
-    <div
-      class="irrigation-record-list"
-      *ngIf="recordsForSelectedPlot.length > 0"
-    >
-      <article
-        class="irrigation-record-item"
-        *ngFor="let record of recordsForSelectedPlot"
-      >
-        <div class="irrigation-record-item-main">
-          <div class="irrigation-record-item-heading">
-            <strong>{{ getPlotName(record) }}</strong>
-
-            <span class="irrigation-record-source">
-              {{ getRecordSourceKey(record) | translate }}
-            </span>
-          </div>
-
-          <p class="irrigation-record-date">
-            {{ record.irrigationDate | date: "medium" }}
-          </p>
-
-          <div class="irrigation-record-metrics">
-            <span>
-              {{ "IRRIGATION_PAGE.RECORD.DURATION" | translate }}:
-              <bdi dir="ltr"><strong>{{ record.durationMinutes }}</strong> {{ units.duration | translate }}</bdi>
-            </span>
-
-            <span>
-              {{ "IRRIGATION_PAGE.RECORD.WATER_AMOUNT" | translate }}:
-              <bdi dir="ltr"><strong>{{ record.waterAmountLiters | number: "1.0-2" }}</strong> {{ units.water }}</bdi>
-            </span>
-
-            <span>
-              {{ "IRRIGATION_PAGE.RECORD.METHOD" | translate }}:
-              <strong>{{ getRecordMethodKey(record.irrigationMethod) | translate }}</strong>
-            </span>
-          </div>
-
-          <p class="irrigation-record-notes" *ngIf="record.notes">
-            {{ record.notes }}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          class="irrigation-record-delete"
-          (click)="requestDeleteIrrigationRecord(record, $event)"
-          [attr.aria-label]="'IRRIGATION_PAGE.RECORD.DELETE' | translate"
-          [title]="'IRRIGATION_PAGE.RECORD.DELETE' | translate"
-        >
-          {{ "IRRIGATION_PAGE.RECORD.DELETE" | translate }}
-        </button>
-      </article>
+    <!-- Data table (Figma: columns Date | Parcelle | Mode | Durée | Volume | Statut) -->
+    <div class="irr-history-table-wrap" *ngIf="recordsForSelectedPlot.length > 0">
+      <table class="irr-history-table">
+        <thead>
+          <tr>
+            <th>{{ "IRRIGATION_PAGE.RECORD.DATE" | translate }}</th>
+            <th>Parcelle</th>
+            <th>{{ "IRRIGATION_PAGE.RECORD.METHOD" | translate }}</th>
+            <th>{{ "IRRIGATION_PAGE.RECORD.DURATION" | translate }}</th>
+            <th>{{ "IRRIGATION_PAGE.RECORD.WATER_AMOUNT" | translate }}</th>
+            <th>Source</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of recordsForSelectedPlot">
+            <td class="irr-cell-date" dir="ltr">
+              {{ record.irrigationDate | date: "dd/MM/yy HH:mm" }}
+            </td>
+            <td class="irr-cell-plot">
+              <strong>{{ getPlotName(record) }}</strong>
+            </td>
+            <td class="irr-cell-method">
+              {{ getRecordMethodKey(record.irrigationMethod) | translate }}
+            </td>
+            <td class="irr-cell-num" dir="ltr">
+              {{ record.durationMinutes }} min
+            </td>
+            <td class="irr-cell-num" dir="ltr">
+              {{ record.waterAmountLiters | number: "1.0-0" }} L
+            </td>
+            <td>
+              <span class="irr-source-badge" [class.rec]="record.source === 'RECOMMENDATION'">
+                {{ getRecordSourceKey(record) | translate }}
+              </span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="irr-delete-btn"
+                (click)="requestDeleteIrrigationRecord(record, $event)"
+                [attr.aria-label]="'IRRIGATION_PAGE.RECORD.DELETE' | translate"
+              >×</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -525,17 +349,9 @@
         <p>{{ "IRRIGATION_PAGE.HISTORY.DESCRIPTION" | translate }}</p>
       </div>
     </div>
-
     <div class="irrigation-calculation-history">
-      <article
-        class="irrigation-calculation-history-item"
-        *ngFor="let item of calculationHistory"
-      >
-        <span>
-          {{ item.estimatedLitersPerDay | number: "1.0-0" }}
-          {{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}
-        </span>
-
+      <article class="irrigation-calculation-history-item" *ngFor="let item of calculationHistory">
+        <span>{{ item.estimatedLitersPerDay | number: "1.0-0" }} {{ "IRRIGATION_PAGE.RESULT.LITERS_DAY" | translate }}</span>
         <small>{{ item.recommendation | translate }}</small>
       </article>
     </div>
@@ -543,63 +359,26 @@
 
 </div>
 
-
-
-  <div
-    class="irrigation-modal-backdrop"
-    *ngIf="recordToDelete"
-    (click)="cancelDeleteIrrigationRecord($event)"
-  >
-    <div
-      class="irrigation-modal-card"
-      (click)="$event.stopPropagation()"
-      role="dialog"
-      aria-modal="true"
-    >
-      <div class="irrigation-modal-header">
-        <div>
-          <h3>{{ deleteModalText('title') }}</h3>
-          <p>{{ deleteModalText('warning') }}</p>
-        </div>
-
-        <button
-          type="button"
-          class="irrigation-modal-close"
-          (click)="cancelDeleteIrrigationRecord($event)"
-          [disabled]="deletingRecord"
-          aria-label="Close"
-        >
-          ×
-        </button>
+<!-- ── Delete confirmation modal ── -->
+<div class="irrigation-modal-backdrop" *ngIf="recordToDelete" (click)="cancelDeleteIrrigationRecord($event)">
+  <div class="irrigation-modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+    <div class="irrigation-modal-header">
+      <div>
+        <h3>{{ deleteModalText('title') }}</h3>
+        <p>{{ deleteModalText('warning') }}</p>
       </div>
-
-      <div class="irrigation-modal-body">
-        <p class="irrigation-modal-question">
-          <bdi>
-            {{ deleteModalText('question') }}
-            <strong>« {{ getPlotName(recordToDelete) }} »</strong>{{ isRtlLayout ? '؟' : ' ?' }}
-          </bdi>
-        </p>
-
-        <div class="irrigation-modal-actions">
-          <button
-            type="button"
-            class="irrigation-secondary-button"
-            (click)="cancelDeleteIrrigationRecord($event)"
-            [disabled]="deletingRecord"
-          >
-            {{ deleteModalText('cancel') }}
-          </button>
-
-          <button
-            type="button"
-            class="irrigation-danger-button"
-            (click)="confirmDeleteIrrigationRecord($event)"
-            [disabled]="deletingRecord"
-          >
-            {{ deletingRecord ? deleteModalText('deleting') : deleteModalText('confirm') }}
-          </button>
-        </div>
+      <button type="button" class="irrigation-modal-close" (click)="cancelDeleteIrrigationRecord($event)" [disabled]="deletingRecord" aria-label="Close">×</button>
+    </div>
+    <div class="irrigation-modal-body">
+      <p class="irrigation-modal-question">
+        <bdi>{{ deleteModalText('question') }} <strong>« {{ getPlotName(recordToDelete) }} »</strong>{{ isRtlLayout ? '؟' : ' ?' }}</bdi>
+      </p>
+      <div class="irrigation-modal-actions">
+        <button type="button" class="irrigation-secondary-button" (click)="cancelDeleteIrrigationRecord($event)" [disabled]="deletingRecord">{{ deleteModalText('cancel') }}</button>
+        <button type="button" class="irrigation-danger-button" (click)="confirmDeleteIrrigationRecord($event)" [disabled]="deletingRecord">
+          {{ deletingRecord ? deleteModalText('deleting') : deleteModalText('confirm') }}
+        </button>
       </div>
     </div>
   </div>
+</div>
