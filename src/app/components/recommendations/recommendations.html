@@ -615,7 +615,7 @@
                 *ngFor="let r of getPourquoiReasons(activeRecommendation)"
                 [attr.data-color]="r.color"
               >
-                <span class="pourquoi-icon">{{ r.icon }}</span>
+                <span class="pourquoi-icon" [innerHTML]="getIconSvg(r.icon)"></span>
                 <span class="pourquoi-text">{{ r.text }}</span>
               </div>
             </div>

@@ -9,6 +9,7 @@ import {
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { Subscription } from "rxjs";
 
@@ -22,6 +23,7 @@ import { PlotStore } from "../../services/plot-store";
 import { IrrigationRecordService } from "../../services/irrigation-record";
 import { RecommendationsService } from "../../services/recommendations";
 import { toCanonicalCropValue } from "../../utils/crop";
+import { SVG_ICONS } from "../../shared/svg-icons";
 
 import {
   IrrigationRequest,
@@ -44,6 +46,7 @@ export class IrrigationForm implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly translate = inject(TranslateService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly sanitizer = inject(DomSanitizer);
 
   private readonly subscriptions = new Subscription();
 
@@ -211,10 +214,10 @@ export class IrrigationForm implements OnInit, OnDestroy {
     const kc = this.form.crop === 'Wheat' ? 1.05 : this.form.crop === 'Dates' ? 0.9 : 1.15;
     const ks = this.form.humidityPercent > 60 ? 1.0 : this.form.humidityPercent > 40 ? 0.85 : 0.65;
     return [
-      { label: 'ETo', value: eto.toFixed(2) + ' mm/j', icon: '☀️' },
-      { label: 'Kc', value: kc.toFixed(2), icon: '🌱' },
-      { label: 'Ks', value: ks.toFixed(2), icon: '💧' },
-      { label: 'ETc', value: (eto * kc * ks).toFixed(2) + ' mm/j', icon: '📊' },
+      { label: 'ETo', value: eto.toFixed(2) + ' mm/j', icon: 'sun' },
+      { label: 'Kc', value: kc.toFixed(2), icon: 'plant' },
+      { label: 'Ks', value: ks.toFixed(2), icon: 'drop' },
+      { label: 'ETc', value: (eto * kc * ks).toFixed(2) + ' mm/j', icon: 'chart' },
     ];
   }
 
@@ -503,6 +506,10 @@ export class IrrigationForm implements OnInit, OnDestroy {
 
   get isRtlLayout(): boolean {
     return this.currentLang === "ar";
+  }
+
+  getIconSvg(key: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(SVG_ICONS[key] ?? "");
   }
 
   deleteModalText(key: "title" | "warning" | "question" | "confirm" | "cancel" | "deleting"): string {

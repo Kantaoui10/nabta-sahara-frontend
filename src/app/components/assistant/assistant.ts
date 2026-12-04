@@ -11,10 +11,12 @@ import {
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { TranslateService } from "@ngx-translate/core";
 import { Subscription, finalize } from "rxjs";
 
 import { ChatbotService, ChatContext, ChatPlot } from "../../services/chatbot";
+import { SVG_ICONS } from "../../shared/svg-icons";
 import { ChatMessage } from "../../models/chatbot.model";
 import { AuthService } from "../../services/auth";
 import { PlotStore } from "../../services/plot-store";
@@ -45,6 +47,7 @@ export class Assistant implements OnInit, OnDestroy, AfterViewChecked {
   private irrigationRecordService = inject(IrrigationRecordService);
   private cdr = inject(ChangeDetectorRef);
   private ngZone = inject(NgZone);
+  private sanitizer = inject(DomSanitizer);
 
   @ViewChild("messagesEnd") messagesEndRef?: ElementRef<HTMLDivElement>;
 
@@ -61,22 +64,22 @@ export class Assistant implements OnInit, OnDestroy, AfterViewChecked {
   // Quick suggestion chips by language
   readonly quickChips: Record<string, { icon: string; text: string }[]> = {
     ar: [
-      { icon: "💧", text: "متى أفضل وقت للري؟" },
-      { icon: "🌡️", text: "نصيحة للحرارة المرتفعة" },
-      { icon: "🌱", text: "كيف أتعامل مع التربة الرملية؟" },
-      { icon: "📊", text: "كيف أستفيد من التوصيات؟" },
+      { icon: "drop", text: "متى أفضل وقت للري؟" },
+      { icon: "thermometer", text: "نصيحة للحرارة المرتفعة" },
+      { icon: "plant", text: "كيف أتعامل مع التربة الرملية؟" },
+      { icon: "chart", text: "كيف أستفيد من التوصيات؟" },
     ],
     fr: [
-      { icon: "💧", text: "Quand arroser de préférence ?" },
-      { icon: "🌡️", text: "Conseils pour forte chaleur" },
-      { icon: "🌱", text: "Comment gérer un sol sableux ?" },
-      { icon: "📊", text: "Comment utiliser les recommandations ?" },
+      { icon: "drop", text: "Quand arroser de préférence ?" },
+      { icon: "thermometer", text: "Conseils pour forte chaleur" },
+      { icon: "plant", text: "Comment gérer un sol sableux ?" },
+      { icon: "chart", text: "Comment utiliser les recommandations ?" },
     ],
     en: [
-      { icon: "💧", text: "When is the best time to irrigate?" },
-      { icon: "🌡️", text: "Tips for high temperature stress" },
-      { icon: "🌱", text: "How to manage sandy soil?" },
-      { icon: "📊", text: "How to use the recommendations?" },
+      { icon: "drop", text: "When is the best time to irrigate?" },
+      { icon: "thermometer", text: "Tips for high temperature stress" },
+      { icon: "plant", text: "How to manage sandy soil?" },
+      { icon: "chart", text: "How to use the recommendations?" },
     ],
   };
 
@@ -277,6 +280,10 @@ export class Assistant implements OnInit, OnDestroy, AfterViewChecked {
 
   private cleanReply(text: string): string {
     return text.replace(/^(assistant|مساعد|AI):\s*/i, "").trim();
+  }
+
+  getIconSvg(key: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(SVG_ICONS[key] ?? "");
   }
 
   private formatTime(date: Date): string {

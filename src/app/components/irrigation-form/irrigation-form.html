@@ -157,7 +157,7 @@
         <h3 class="irr-fao-title">FAO-56</h3>
         <div class="irr-fao-rows">
           <div class="irr-fao-row" *ngFor="let item of faoBreakdown">
-            <span class="irr-fao-icon">{{ item.icon }}</span>
+            <span class="irr-fao-icon" [innerHTML]="getIconSvg(item.icon)"></span>
             <span class="irr-fao-label">{{ item.label }}</span>
             <span class="irr-fao-value" dir="ltr">{{ item.value }}</span>
           </div>

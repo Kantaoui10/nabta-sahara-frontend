@@ -9,6 +9,7 @@ import {
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Router } from "@angular/router";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { TranslatePipe } from "@ngx-translate/core";
 
 import {
@@ -36,6 +37,7 @@ import { WeatherService } from "../../services/weather";
 import { PlotStore } from "../../services/plot-store";
 import { IrrigationRecordService } from "../../services/irrigation-record";
 import { getCropTranslationKey as cropTranslationKey } from "../../utils/crop";
+import { SVG_ICONS } from "../../shared/svg-icons";
 
 @Component({
   selector: "app-recommendations",
@@ -62,6 +64,8 @@ export class Recommendations implements OnInit, OnDestroy {
 
   private readonly cdr =
     inject(ChangeDetectorRef);
+
+  private readonly sanitizer = inject(DomSanitizer);
 
   private readonly subscriptions = new Subscription();
 
@@ -501,25 +505,25 @@ export class Recommendations implements OnInit, OnDestroy {
     const reasons: { color: 'danger' | 'warn' | 'info'; icon: string; text: string }[] = [];
 
     if (rec.temperatureC > 36) {
-      reasons.push({ color: 'danger', icon: '🌡️', text: `Température critique : ${rec.temperatureC}°C — stress thermique probable` });
+      reasons.push({ color: 'danger', icon: 'thermometer', text: `Température critique : ${rec.temperatureC}°C — stress thermique probable` });
     } else if (rec.temperatureC > 30) {
-      reasons.push({ color: 'warn', icon: '☀️', text: `Température élevée : ${rec.temperatureC}°C — surveiller l'évaporation` });
+      reasons.push({ color: 'warn', icon: 'sun', text: `Température élevée : ${rec.temperatureC}°C — surveiller l'évaporation` });
     }
 
     if (rec.humidityPercent < 35) {
-      reasons.push({ color: 'danger', icon: '💧', text: `Humidité faible : ${rec.humidityPercent}% — risque de déficit hydrique` });
+      reasons.push({ color: 'danger', icon: 'drop', text: `Humidité faible : ${rec.humidityPercent}% — risque de déficit hydrique` });
     } else if (rec.humidityPercent < 55) {
-      reasons.push({ color: 'warn', icon: '💧', text: `Humidité modérée : ${rec.humidityPercent}% — maintenir l'irrigation` });
+      reasons.push({ color: 'warn', icon: 'drop', text: `Humidité modérée : ${rec.humidityPercent}% — maintenir l'irrigation` });
     } else {
-      reasons.push({ color: 'info', icon: '💧', text: `Humidité favorable : ${rec.humidityPercent}%` });
+      reasons.push({ color: 'info', icon: 'drop', text: `Humidité favorable : ${rec.humidityPercent}%` });
     }
 
     if (rec.windSpeedKmh > 30) {
-      reasons.push({ color: 'warn', icon: '🌬️', text: `Vent fort : ${rec.windSpeedKmh} km/h — éviter l'irrigation par aspersion` });
+      reasons.push({ color: 'warn', icon: 'wind', text: `Vent fort : ${rec.windSpeedKmh} km/h — éviter l'irrigation par aspersion` });
     } else if (rec.evaporationMm > 6) {
-      reasons.push({ color: 'warn', icon: '📊', text: `Évaporation élevée : ${rec.evaporationMm} mm/j — besoins accrus` });
+      reasons.push({ color: 'warn', icon: 'chart', text: `Évaporation élevée : ${rec.evaporationMm} mm/j — besoins accrus` });
     } else {
-      reasons.push({ color: 'info', icon: '🌱', text: `Stade cultural : ${rec.growthStage || 'non précisé'} — recommandation adaptée` });
+      reasons.push({ color: 'info', icon: 'plant', text: `Stade cultural : ${rec.growthStage || 'non précisé'} — recommandation adaptée` });
     }
 
     return reasons.slice(0, 3);
@@ -569,6 +573,10 @@ export class Recommendations implements OnInit, OnDestroy {
 
   getStatusClass(status: RecommendationStatus): string {
     return status.toLowerCase();
+  }
+
+  getIconSvg(key: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(SVG_ICONS[key] ?? "");
   }
 
   getTypeIcon(type: RecommendationType): string {

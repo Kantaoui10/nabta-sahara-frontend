@@ -59,7 +59,7 @@
 
         <!-- Welcome screen (no user messages yet) -->
         <div class="asst-welcome" *ngIf="showWelcome">
-          <div class="asst-welcome-avatar">🌾</div>
+          <div class="asst-welcome-avatar" [innerHTML]="getIconSvg('grain')"></div>
           <h2 class="asst-welcome-title">
             {{ currentLang === 'ar' ? ('مرحباً' + (userName ? ' ' + userName : '')) : currentLang === 'fr' ? ('Bonjour' + (userName ? ' ' + userName : '')) : ('Hello' + (userName ? ' ' + userName : '')) }}
           </h2>
@@ -76,7 +76,7 @@
               (click)="sendMessage(chip.text)"
               [disabled]="isSending"
             >
-              <span class="asst-chip-icon">{{ chip.icon }}</span>
+              <span class="asst-chip-icon" [innerHTML]="getIconSvg(chip.icon)"></span>
               <span class="asst-chip-text">{{ chip.text }}</span>
             </button>
           </div>
@@ -89,7 +89,7 @@
           [class.user-row]="msg.sender === 'user'"
           [class.hidden-welcome]="msg.id === 'welcome' && !showWelcome"
         >
-          <div *ngIf="msg.sender === 'assistant'" class="asst-avatar-dot">🌾</div>
+          <div *ngIf="msg.sender === 'assistant'" class="asst-avatar-dot" [innerHTML]="getIconSvg('grain')"></div>
           <div class="asst-bubble" [class.user-bubble]="msg.sender === 'user'">
             <p style="white-space: pre-line; unicode-bidi: plaintext;">{{ msg.text }}</p>
             <span class="asst-bubble-time" dir="ltr">{{ msg.timestamp }}</span>
@@ -98,7 +98,7 @@
 
         <!-- Typing indicator -->
         <div class="asst-bubble-row" *ngIf="isSending">
-          <div class="asst-avatar-dot">🌾</div>
+          <div class="asst-avatar-dot" [innerHTML]="getIconSvg('grain')"></div>
           <div class="asst-bubble asst-typing">
             <span class="typing-dot"></span>
             <span class="typing-dot"></span>
@@ -119,7 +119,8 @@
           (click)="sendMessage(chip.text)"
           [disabled]="isSending"
         >
-          {{ chip.icon }} {{ chip.text }}
+          <span class="asst-chip-pill-icon" [innerHTML]="getIconSvg(chip.icon)"></span>
+          {{ chip.text }}
         </button>
       </div>
 
@@ -159,7 +160,7 @@
           </span>
           <div class="asst-ctx-plots" *ngIf="contextPlots.length > 0">
             <div class="asst-ctx-plot-item" *ngFor="let plot of contextPlots">
-              <span class="asst-ctx-plot-dot">🌱</span>
+              <span class="asst-ctx-plot-dot" [innerHTML]="getIconSvg('plant')"></span>
               <div>
                 <strong>{{ plot.name }}</strong>
                 <small>{{ plot.crop }} · {{ plot.region }}</small>
@@ -177,10 +178,10 @@
             {{ currentLang === 'ar' ? 'قدرات المساعد' : currentLang === 'fr' ? 'Capacités' : 'Capabilities' }}
           </span>
           <div class="asst-ctx-capabilities">
-            <div class="asst-ctx-cap">💧 {{ currentLang === 'ar' ? 'خبرة في الري FAO-56' : 'Expertise irrigation FAO-56' }}</div>
-            <div class="asst-ctx-cap">🌡️ {{ currentLang === 'ar' ? 'تحليل الطقس الزراعي' : 'Analyse météo agricole' }}</div>
-            <div class="asst-ctx-cap">🌱 {{ currentLang === 'ar' ? 'توصيات المحاصيل' : 'Recommandations cultures' }}</div>
-            <div class="asst-ctx-cap">📊 {{ currentLang === 'ar' ? 'تحليل بيانات أراضيك' : 'Analyse de vos données' }}</div>
+            <div class="asst-ctx-cap"><span [innerHTML]="getIconSvg('drop')"></span> {{ currentLang === 'ar' ? 'خبرة في الري FAO-56' : 'Expertise irrigation FAO-56' }}</div>
+            <div class="asst-ctx-cap"><span [innerHTML]="getIconSvg('thermometer')"></span> {{ currentLang === 'ar' ? 'تحليل الطقس الزراعي' : 'Analyse météo agricole' }}</div>
+            <div class="asst-ctx-cap"><span [innerHTML]="getIconSvg('plant')"></span> {{ currentLang === 'ar' ? 'توصيات المحاصيل' : 'Recommandations cultures' }}</div>
+            <div class="asst-ctx-cap"><span [innerHTML]="getIconSvg('chart')"></span> {{ currentLang === 'ar' ? 'تحليل بيانات أراضيك' : 'Analyse de vos données' }}</div>
           </div>
         </div>
 

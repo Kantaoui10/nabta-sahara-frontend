@@ -4,7 +4,9 @@
   <aside class="auth-brand-side" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
 
     <div class="brand-logo">
-      <div class="brand-mark">🌱</div>
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8Z"/><path d="M12 12c0-5 4-8 9-8c0 5-3 8-9 8Z"/></svg>
+      </div>
       <span>Nabta Sahara</span>
     </div>
 
@@ -39,9 +41,11 @@
     <!-- Top controls -->
     <div class="auth-topbar">
       <button type="button" class="theme-pill" (click)="toggleTheme()">
+        <svg *ngIf="isDark" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg *ngIf="!isDark" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
         {{ isDark
-            ? (currentLang === 'fr' ? '☀️ Clair' : currentLang === 'en' ? '☀️ Light' : '☀️ نهاري')
-            : (currentLang === 'fr' ? '🌙 Sombre' : currentLang === 'en' ? '🌙 Dark' : '🌙 داكن') }}
+            ? (currentLang === 'fr' ? 'Clair' : currentLang === 'en' ? 'Light' : 'نهاري')
+            : (currentLang === 'fr' ? 'Sombre' : currentLang === 'en' ? 'Dark' : 'داكن') }}
       </button>
       <div class="lang-group">
         <button type="button" class="lang-pill" [class.active]="currentLang === 'ar'" (click)="setLang('ar')">العربية</button>
