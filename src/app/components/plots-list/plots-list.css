@@ -11,6 +11,11 @@
   min-height: 100vh;
   background: var(--bg-canvas);
   color: var(--text-primary);
+}
+
+/* Fade-in on a wrapper so the section itself never becomes a containing
+   block for position:fixed (animation on a parent breaks fixed children) */
+.plots-page-inner {
   animation: ns-fade-in 150ms ease both;
 }
 

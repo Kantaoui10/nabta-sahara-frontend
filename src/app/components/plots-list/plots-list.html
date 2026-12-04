@@ -1,4 +1,5 @@
 <section class="plots-page" [attr.dir]="isRtl ? 'rtl' : 'ltr'">
+<div class="plots-page-inner">
   <header class="plots-header">
     <div class="plots-title-group">
       <span class="plots-eyebrow">{{ t('eyebrow') }}</span>
@@ -215,7 +216,9 @@
     </div>
   }
 
-  @if (showModal) {
+</div><!-- /.plots-page-inner -->
+
+@if (showModal) {
     <div class="modal-backdrop" (click)="closeModal()">
       <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
         <div class="modal-header">
