@@ -196,6 +196,30 @@ export class PlotsList implements OnInit {
     return found.label[lang] || found.label["ar"];
   }
 
+  /**
+   * Returns a stable Unsplash photo URL matching the city's landscape.
+   * Uses fixed photo IDs to avoid random changes on reload.
+   */
+  getCityImageUrl(region: string | undefined): string {
+    const map: Record<string, string> = {
+      // Es-Smara — desert/sahara dunes
+      "السمارة":  "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80&fit=crop",
+      // Laâyoune — Atlantic coast + desert city
+      "العيون":   "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80&fit=crop",
+      // Guelmim — gateway to the Sahara, palm oasis
+      "كلميم":    "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80&fit=crop",
+      // Tan-Tan — coastal cliff desert
+      "طانطان":   "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80&fit=crop",
+      // Dakhla — lagoon, turquoise water + sand
+      "الداخلة":  "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80&fit=crop",
+      // Boujdour — open Atlantic coast, rugged shore
+      "بوجدور":   "https://images.unsplash.com/photo-1504197832061-98fed98f39b6?w=600&q=80&fit=crop",
+      // Tarfaya — Atlantic dunes, lighthouse
+      "طرفاية":   "https://images.unsplash.com/photo-1562870950-b0ece66f4fc3?w=600&q=80&fit=crop",
+    };
+    return map[region ?? ""] ?? "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80&fit=crop";
+  }
+
 
     private readonly cropMap: Record<string, Record<string, string>> = {
     wheat: { ar: "قمح", fr: "Blé", en: "Wheat" },

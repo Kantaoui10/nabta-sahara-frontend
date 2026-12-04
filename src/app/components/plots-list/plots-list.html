@@ -108,34 +108,23 @@
       @for (plot of filteredPlots; track plot.id ?? plot.name) {
         <article class="plot-card" [attr.data-mode]="getIrrigationMode(plot)">
 
-          <!-- Image header with topographic SVG + status badge -->
-          <div class="plot-card-image">
-            <!-- Topographic lines SVG pattern -->
-            <svg class="plot-topo-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient [id]="'topoGrad' + plot.id" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.18"/>
-                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/>
-                </linearGradient>
-              </defs>
-              <rect width="200" height="100" [attr.fill]="'url(#topoGrad' + plot.id + ')'" />
-              <path d="M0 70 Q50 40 100 60 Q150 80 200 50" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-              <path d="M0 80 Q40 55 90 72 Q140 90 200 65" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5"/>
-              <path d="M0 55 Q60 30 110 50 Q160 70 200 40" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5"/>
-              <path d="M0 42 Q70 20 120 38 Q170 55 200 30" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="1.5"/>
-              <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.5"/>
-              <circle cx="100" cy="50" r="12" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="1.5"/>
-            </svg>
+          <!-- Image header: real city photo + dark gradient overlay -->
+          <div class="plot-card-image"
+               [style.background-image]="'url(' + getCityImageUrl(plot.region) + ')'">
+            <!-- Gradient overlay for readability -->
+            <div class="plot-city-overlay" aria-hidden="true"></div>
+            <!-- City name label bottom-left -->
+            <span class="plot-city-label" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>
+              </svg>
+              {{ getRegionLabel(plot.region || '') }}
+            </span>
             <!-- Status badge (Auto / Manuel / Alerte) -->
             <span class="plot-status-badge" [attr.data-status]="getIrrigationMode(plot)">
               <span class="plot-status-dot" aria-hidden="true">●</span>
               {{ getIrrigationModeLabel(plot) }}
             </span>
-            <div class="plot-card-image-overlay">
-              <span class="crop-badge-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8Z"/><path d="M12 12c0-5 4-8 9-8c0 5-3 8-9 8Z"/></svg>
-              </span>
-            </div>
           </div>
 
           <div class="plot-card-top">

@@ -879,18 +879,41 @@
    Figma v3.0 — Topographic SVG, Status Badge, Metrics
    ===================================================== */
 
-/* Topographic SVG inside card image */
-.plot-topo-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--brand-primary);
-}
-
+/* City photo card image */
 .plot-card-image {
   position: relative;
-  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-inset) 100%);
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bg-inset);
+}
+
+/* Dark gradient scrim — fades bottom so text is readable */
+.plot-city-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 20, 12, 0.72) 0%,
+    rgba(5, 20, 12, 0.18) 55%,
+    rgba(5, 20, 12, 0.08) 100%
+  );
+  border-radius: inherit;
+}
+
+/* City name label — bottom-left over the photo */
+.plot-city-label {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.90);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  z-index: 2;
 }
 
 /* Status badge (Auto / Manuel / Alerte) */
@@ -909,6 +932,7 @@
   backdrop-filter: blur(4px);
   border: 1px solid transparent;
   transition: opacity 0.15s;
+  z-index: 2;
 }
 
 .plot-status-dot {
@@ -1023,4 +1047,3 @@
 
 /* Dark mode overrides */
 :host-context([data-theme='dark']) .plot-metric { background: var(--bg-surface); }
-:host-context([data-theme='dark']) .plot-topo-svg { color: var(--brand-light, #52B788); }
