@@ -176,8 +176,8 @@
     <section class="irrigation-card irr-col-right" *ngIf="todaySchedule.length > 0 || records.length > 0">
       <div class="irrigation-card-header">
         <div>
-          <h2>Planning du jour</h2>
-          <p>{{ todayTotalVolume }} · {{ todaySchedule.length }} opération(s)</p>
+          <h2>{{ "IRRIGATION_PAGE.PLANNING.TITLE" | translate }}</h2>
+          <p>{{ todayTotalVolume }} · {{ todaySchedule.length }} {{ "IRRIGATION_PAGE.PLANNING.OPERATIONS" | translate }}</p>
         </div>
         <span class="irr-next-badge" *ngIf="nextIrrigation !== '—'">
           Prochain : {{ nextIrrigation }}
@@ -203,7 +203,7 @@
       </div>
 
       <div class="irrigation-empty-state" *ngIf="todaySchedule.length === 0">
-        Aucune irrigation programmée aujourd'hui
+        {{ "IRRIGATION_PAGE.PLANNING.EMPTY" | translate }}
       </div>
     </section>
   </div>

@@ -279,6 +279,11 @@
       "CONFIRM_DELETE": "Voulez-vous vraiment supprimer cet enregistrement d'irrigation ?",
       "PLOT": "Parcelle",
       "SOURCE": "Source"
+    },
+    "PLANNING": {
+      "TITLE": "Planning du jour",
+      "OPERATIONS": "opération(s)",
+      "EMPTY": "Aucune irrigation programmée aujourd'hui"
     }
   },
   "WEATHER_PAGE": {
