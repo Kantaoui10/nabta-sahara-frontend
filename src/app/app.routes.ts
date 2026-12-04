@@ -51,6 +51,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./components/profile/profile").then((m) => m.Profile),
   },
+  {
+    path: "assistant",
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import("./components/assistant/assistant").then((m) => m.Assistant),
+  },
 { path: "reset-password", component: ResetPassword },
   {
     path: "**",

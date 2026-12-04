@@ -1,0 +1,197 @@
+<div class="assistant-page" [attr.dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
+
+  <!-- ── 3-panel layout: history sidebar | chat | context panel ── -->
+  <div class="assistant-layout">
+
+    <!-- ── LEFT: History sidebar ── -->
+    <aside class="assistant-history-sidebar">
+      <div class="assistant-sidebar-head">
+        <span class="assistant-sidebar-title">
+          {{ currentLang === 'ar' ? 'المحادثات' : currentLang === 'fr' ? 'Historique' : 'History' }}
+        </span>
+        <button type="button" class="asst-new-btn" (click)="startNewSession()" title="Nouvelle conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="assistant-session-list">
+        <div class="asst-session-item asst-session-active">
+          <span class="asst-session-dot"></span>
+          <div class="asst-session-info">
+            <strong>{{ currentLang === 'ar' ? 'جديد' : 'Nouvelle' }}</strong>
+            <small>{{ currentLang === 'ar' ? 'الآن' : 'Maintenant' }}</small>
+          </div>
+        </div>
+
+        <div class="asst-session-item" *ngFor="let s of sessions" (click)="loadSession(s)">
+          <span class="asst-session-dot asst-dot-past"></span>
+          <div class="asst-session-info">
+            <strong>{{ s.title }}</strong>
+            <small>{{ s.timestamp }}</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── CENTER: Chat area ── -->
+    <main class="assistant-chat">
+      <!-- Chat header -->
+      <header class="assistant-chat-header">
+        <div class="asst-header-brand">
+          <div class="asst-brand-dot"></div>
+          <div>
+            <strong>{{ currentLang === 'ar' ? 'المساعد الزراعي' : currentLang === 'fr' ? 'Assistant Agricole' : 'Agricultural Assistant' }}</strong>
+            <span class="asst-brand-sub">Nabta Sahara AI</span>
+          </div>
+        </div>
+        <button type="button" class="asst-new-chat-btn" (click)="startNewSession()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+          </svg>
+          {{ currentLang === 'ar' ? 'جديد' : currentLang === 'fr' ? 'Nouveau' : 'New' }}
+        </button>
+      </header>
+
+      <!-- Messages -->
+      <div class="assistant-messages">
+
+        <!-- Welcome screen (no user messages yet) -->
+        <div class="asst-welcome" *ngIf="showWelcome">
+          <div class="asst-welcome-avatar">🌾</div>
+          <h2 class="asst-welcome-title">
+            {{ currentLang === 'ar' ? ('مرحباً' + (userName ? ' ' + userName : '')) : currentLang === 'fr' ? ('Bonjour' + (userName ? ' ' + userName : '')) : ('Hello' + (userName ? ' ' + userName : '')) }}
+          </h2>
+          <p class="asst-welcome-sub">
+            {{ currentLang === 'ar' ? 'كيف يمكنني مساعدتك اليوم؟' : currentLang === 'fr' ? 'Comment puis-je vous aider aujourd\'hui ?' : 'How can I help you today?' }}
+          </p>
+
+          <!-- Quick suggestion chips in welcome -->
+          <div class="asst-chips-grid">
+            <button
+              type="button"
+              class="asst-chip-card"
+              *ngFor="let chip of activeChips"
+              (click)="sendMessage(chip.text)"
+              [disabled]="isSending"
+            >
+              <span class="asst-chip-icon">{{ chip.icon }}</span>
+              <span class="asst-chip-text">{{ chip.text }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Message bubbles -->
+        <div
+          class="asst-bubble-row"
+          *ngFor="let msg of messages"
+          [class.user-row]="msg.sender === 'user'"
+          [class.hidden-welcome]="msg.id === 'welcome' && !showWelcome"
+        >
+          <div *ngIf="msg.sender === 'assistant'" class="asst-avatar-dot">🌾</div>
+          <div class="asst-bubble" [class.user-bubble]="msg.sender === 'user'">
+            <p style="white-space: pre-line; unicode-bidi: plaintext;">{{ msg.text }}</p>
+            <span class="asst-bubble-time" dir="ltr">{{ msg.timestamp }}</span>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="asst-bubble-row" *ngIf="isSending">
+          <div class="asst-avatar-dot">🌾</div>
+          <div class="asst-bubble asst-typing">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <!-- Scroll anchor -->
+        <div #messagesEnd></div>
+      </div>
+
+      <!-- Quick chips bar (after first message) -->
+      <div class="asst-chips-bar" *ngIf="!showWelcome">
+        <button
+          type="button"
+          class="asst-chip-pill"
+          *ngFor="let chip of activeChips"
+          (click)="sendMessage(chip.text)"
+          [disabled]="isSending"
+        >
+          {{ chip.icon }} {{ chip.text }}
+        </button>
+      </div>
+
+      <!-- Input bar -->
+      <div class="assistant-input-wrap">
+        <form class="asst-input-bar" (ngSubmit)="sendMessage()">
+          <input
+            type="text"
+            class="asst-input"
+            [(ngModel)]="draftMessage"
+            name="chatInput"
+            [placeholder]="currentLang === 'ar' ? 'اكتب سؤالك الزراعي...' : currentLang === 'fr' ? 'Posez votre question agricole...' : 'Ask your agricultural question...'"
+            [disabled]="isSending"
+            (keydown)="onKeyDown($event)"
+            autocomplete="off"
+          />
+          <button type="submit" class="asst-send-btn" [disabled]="isSending || !draftMessage.trim()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ── RIGHT: Context panel ── -->
+    <aside class="assistant-context-panel">
+      <div class="asst-ctx-section">
+        <h3 class="asst-ctx-title">
+          {{ currentLang === 'ar' ? 'سياقك' : currentLang === 'fr' ? 'Votre contexte' : 'Your context' }}
+        </h3>
+
+        <!-- Plots -->
+        <div class="asst-ctx-block">
+          <span class="asst-ctx-label">
+            {{ currentLang === 'ar' ? 'الأراضي' : currentLang === 'fr' ? 'Parcelles' : 'Plots' }}
+          </span>
+          <div class="asst-ctx-plots" *ngIf="contextPlots.length > 0">
+            <div class="asst-ctx-plot-item" *ngFor="let plot of contextPlots">
+              <span class="asst-ctx-plot-dot">🌱</span>
+              <div>
+                <strong>{{ plot.name }}</strong>
+                <small>{{ plot.crop }} · {{ plot.region }}</small>
+              </div>
+            </div>
+          </div>
+          <p class="asst-ctx-empty" *ngIf="contextPlots.length === 0">
+            {{ currentLang === 'ar' ? 'لا توجد أراضي' : 'Aucune parcelle' }}
+          </p>
+        </div>
+
+        <!-- AI capabilities -->
+        <div class="asst-ctx-block">
+          <span class="asst-ctx-label">
+            {{ currentLang === 'ar' ? 'قدرات المساعد' : currentLang === 'fr' ? 'Capacités' : 'Capabilities' }}
+          </span>
+          <div class="asst-ctx-capabilities">
+            <div class="asst-ctx-cap">💧 {{ currentLang === 'ar' ? 'خبرة في الري FAO-56' : 'Expertise irrigation FAO-56' }}</div>
+            <div class="asst-ctx-cap">🌡️ {{ currentLang === 'ar' ? 'تحليل الطقس الزراعي' : 'Analyse météo agricole' }}</div>
+            <div class="asst-ctx-cap">🌱 {{ currentLang === 'ar' ? 'توصيات المحاصيل' : 'Recommandations cultures' }}</div>
+            <div class="asst-ctx-cap">📊 {{ currentLang === 'ar' ? 'تحليل بيانات أراضيك' : 'Analyse de vos données' }}</div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="asst-ctx-disclaimer">
+          {{ currentLang === 'ar'
+            ? 'النصائح تعتمد على بيانات مخصصة لمنطقتك. للقرارات الحساسة استشر متخصصاً.'
+            : 'Les conseils sont adaptés à votre région. Pour les décisions critiques, consultez un expert.' }}
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</div>
