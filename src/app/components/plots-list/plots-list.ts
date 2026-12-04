@@ -489,14 +489,12 @@ export class PlotsList implements OnInit {
     this.formError = "";
     this.showModal = true;
     document.body.style.overflow = 'hidden';
-    document.querySelector('.main-content')?.classList.add('modal-open');
   }
 
   closeModal(): void {
     this.showModal = false;
     this.formError = "";
     document.body.style.overflow = '';
-    document.querySelector('.main-content')?.classList.remove('modal-open');
   }
 
   savePlot(): void {
@@ -535,7 +533,6 @@ export class PlotsList implements OnInit {
               this.saving = false;
               this.showModal = false;
               document.body.style.overflow = '';
-              document.querySelector('.main-content')?.classList.remove('modal-open');
               this.loadPlots();
             });
           },
@@ -551,7 +548,6 @@ export class PlotsList implements OnInit {
         this.saving = false;
         this.showModal = false;
         document.body.style.overflow = '';
-        document.querySelector('.main-content')?.classList.remove('modal-open');
         this.loadPlots();
       }
     } catch {

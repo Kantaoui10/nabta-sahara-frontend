@@ -16,6 +16,7 @@
   min-height: 100vh;
   width: 100%;
   background: var(--bg-canvas);
+  align-items: flex-start;
 }
 
 /* Main area: stacks topbar + page content vertically */
@@ -785,15 +786,10 @@
   flex: 1;
   min-width: 0;
   transition: width 0.26s cubic-bezier(.4,0,.2,1);
-  overflow-y: auto;
+  /* No overflow here — scroll is handled by html/body so that
+     position:fixed inside components always anchors to the viewport */
   /* Page fade-in */
   animation: ns-fade-in 150ms ease both;
-}
-
-/* When a modal is open, stop main-content from scrolling so
-   position:fixed children are anchored to the viewport, not this container */
-.main-content.modal-open {
-  overflow: hidden;
 }
 
 /* =====================================================

@@ -212,6 +212,10 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* html is the real scroll container so position:fixed always anchors
+     to the viewport — never to an overflow:auto child like .main-content */
+  overflow-y: auto;
+  height: 100%;
 }
 
 body {
