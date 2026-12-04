@@ -202,22 +202,22 @@ export class PlotsList implements OnInit {
    */
   getCityImageUrl(region: string | undefined): string {
     const map: Record<string, string> = {
-      // Es-Smara — desert/sahara dunes
-      "السمارة":  "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80&fit=crop",
-      // Laâyoune — Atlantic coast + desert city
-      "العيون":   "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80&fit=crop",
-      // Guelmim — gateway to the Sahara, palm oasis
-      "كلميم":    "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=600&q=80&fit=crop",
-      // Tan-Tan — coastal cliff desert
-      "طانطان":   "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80&fit=crop",
-      // Dakhla — lagoon, turquoise water + sand
-      "الداخلة":  "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80&fit=crop",
-      // Boujdour — open Atlantic coast, rugged shore
-      "بوجدور":   "https://images.unsplash.com/photo-1504197832061-98fed98f39b6?w=600&q=80&fit=crop",
-      // Tarfaya — Atlantic dunes, lighthouse
-      "طرفاية":   "https://images.unsplash.com/photo-1562870950-b0ece66f4fc3?w=600&q=80&fit=crop",
+      // Es-Smara — Saharan desert town with mountains (مدينة صحراوية)
+      "السمارة":  "https://images.unsplash.com/photo-1757356886675-c6a6f212fd0e?w=600&q=80&fit=crop",
+      // Laâyoune — sunset over town square with minaret (ساحة المشوار)
+      "العيون":   "https://images.unsplash.com/photo-1773500164244-d79b2d29e29c?w=600&q=80&fit=crop",
+      // Guelmim — palm trees and desert house, gateway to Sahara (بوابة الصحراء)
+      "كلميم":    "https://images.unsplash.com/photo-1740602552683-efc2b68af097?w=600&q=80&fit=crop",
+      // Tan-Tan — desert landscape with distant buildings (أرض الصحراء)
+      "طانطان":   "https://images.unsplash.com/photo-1761385993590-009cf9f1d164?w=600&q=80&fit=crop",
+      // Dakhla — actual Dakhla photo, sunset over the lagoon bay (لاغون الداخلة)
+      "الداخلة":  "https://images.unsplash.com/photo-1752413211051-2c06dbbbf2ea?w=600&q=80&fit=crop",
+      // Boujdour — lighthouse on a cliff by the Atlantic Ocean (منارة بوجدور)
+      "بوجدور":   "https://images.unsplash.com/photo-1731082417879-710ff0c868ae?w=600&q=80&fit=crop",
+      // Tarfaya — Atlantic coast with lighthouse and waves (نافورة النعامة / ساحل طرفاية)
+      "طرفاية":   "https://images.unsplash.com/photo-1764981229897-481c9fed7fda?w=600&q=80&fit=crop",
     };
-    return map[region ?? ""] ?? "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&q=80&fit=crop";
+    return map[region ?? ""] ?? "https://images.unsplash.com/photo-1757356886675-c6a6f212fd0e?w=600&q=80&fit=crop";
   }
 
 
@@ -488,11 +488,13 @@ export class PlotsList implements OnInit {
     this.tempInput = 25;
     this.formError = "";
     this.showModal = true;
+    document.body.style.overflow = 'hidden';
   }
 
   closeModal(): void {
     this.showModal = false;
     this.formError = "";
+    document.body.style.overflow = '';
   }
 
   savePlot(): void {
@@ -530,6 +532,7 @@ export class PlotsList implements OnInit {
             this.ngZone.run(() => {
               this.saving = false;
               this.showModal = false;
+              document.body.style.overflow = '';
               this.loadPlots();
             });
           },
@@ -544,6 +547,7 @@ export class PlotsList implements OnInit {
       } else {
         this.saving = false;
         this.showModal = false;
+        document.body.style.overflow = '';
         this.loadPlots();
       }
     } catch {
