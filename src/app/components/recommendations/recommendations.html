@@ -606,6 +606,33 @@
             </div>
           </div>
 
+          <!-- ── POURQUOI? section (Figma) ── -->
+          <div class="detail-pourquoi">
+            <h4 class="detail-pourquoi-title">POURQUOI ?</h4>
+            <div class="detail-pourquoi-reasons">
+              <div
+                class="detail-pourquoi-row"
+                *ngFor="let r of getPourquoiReasons(activeRecommendation)"
+                [attr.data-color]="r.color"
+              >
+                <span class="pourquoi-icon">{{ r.icon }}</span>
+                <span class="pourquoi-text">{{ r.text }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Volume ajouté + Rendement protégé metrics (Figma) ── -->
+          <div class="detail-metrics-row">
+            <div class="detail-metric">
+              <span class="detail-metric-label">Volume ajouté</span>
+              <strong class="detail-metric-val" dir="ltr">{{ getDetailMetrics(activeRecommendation).volumeL }}</strong>
+            </div>
+            <div class="detail-metric">
+              <span class="detail-metric-label">Rendement protégé</span>
+              <strong class="detail-metric-val">{{ getDetailMetrics(activeRecommendation).rendement }}</strong>
+            </div>
+          </div>
+
           <div class="detail-action-box">
             <span>{{ 'RECOMMENDATIONS_PAGE.ACTION_LABEL' | translate }}</span>
             <p>{{ activeRecommendation.actionKey | translate }}</p>

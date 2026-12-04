@@ -1208,3 +1208,76 @@
 .rec-tab-low.active::after { background: var(--status-success); }
 
 [data-theme='dark'] .rec-tab.active { background: rgba(82,183,136,0.12); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Figma v3.0 — POURQUOI? section + detail metrics
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── POURQUOI? section ── */
+.detail-pourquoi {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-default);
+}
+.detail-pourquoi-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 0 0 var(--space-3);
+}
+.detail-pourquoi-reasons { display: flex; flex-direction: column; gap: var(--space-2); }
+.detail-pourquoi-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 3px solid transparent;
+  background: var(--bg-surface-2);
+}
+.detail-pourquoi-row[data-color='danger'] {
+  background: color-mix(in srgb, var(--status-danger) 8%, var(--bg-surface));
+  border-inline-start-color: var(--status-danger);
+}
+.detail-pourquoi-row[data-color='warn'] {
+  background: color-mix(in srgb, var(--status-warning) 8%, var(--bg-surface));
+  border-inline-start-color: var(--status-warning);
+}
+.detail-pourquoi-row[data-color='info'] {
+  background: color-mix(in srgb, var(--water-primary) 8%, var(--bg-surface));
+  border-inline-start-color: var(--water-primary);
+}
+.pourquoi-icon { font-size: 1rem; flex-shrink: 0; line-height: 1.4; }
+.pourquoi-text { font-size: 0.8125rem; color: var(--text-primary); line-height: 1.4; }
+
+/* ── Volume + Rendement metrics ── */
+.detail-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.detail-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+}
+.detail-metric-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.detail-metric-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}

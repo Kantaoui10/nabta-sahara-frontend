@@ -491,6 +491,52 @@ export class Recommendations implements OnInit, OnDestroy {
     });
   }
 
+  // ─── Figma POURQUOI? detail panel ──────────────────────────────────────────
+
+  /**
+   * Returns 3 color-coded reason rows for the POURQUOI? section
+   * derived from the recommendation's weather data and type.
+   */
+  getPourquoiReasons(rec: Recommendation): { color: 'danger' | 'warn' | 'info'; icon: string; text: string }[] {
+    const reasons: { color: 'danger' | 'warn' | 'info'; icon: string; text: string }[] = [];
+
+    if (rec.temperatureC > 36) {
+      reasons.push({ color: 'danger', icon: '🌡️', text: `Température critique : ${rec.temperatureC}°C — stress thermique probable` });
+    } else if (rec.temperatureC > 30) {
+      reasons.push({ color: 'warn', icon: '☀️', text: `Température élevée : ${rec.temperatureC}°C — surveiller l'évaporation` });
+    }
+
+    if (rec.humidityPercent < 35) {
+      reasons.push({ color: 'danger', icon: '💧', text: `Humidité faible : ${rec.humidityPercent}% — risque de déficit hydrique` });
+    } else if (rec.humidityPercent < 55) {
+      reasons.push({ color: 'warn', icon: '💧', text: `Humidité modérée : ${rec.humidityPercent}% — maintenir l'irrigation` });
+    } else {
+      reasons.push({ color: 'info', icon: '💧', text: `Humidité favorable : ${rec.humidityPercent}%` });
+    }
+
+    if (rec.windSpeedKmh > 30) {
+      reasons.push({ color: 'warn', icon: '🌬️', text: `Vent fort : ${rec.windSpeedKmh} km/h — éviter l'irrigation par aspersion` });
+    } else if (rec.evaporationMm > 6) {
+      reasons.push({ color: 'warn', icon: '📊', text: `Évaporation élevée : ${rec.evaporationMm} mm/j — besoins accrus` });
+    } else {
+      reasons.push({ color: 'info', icon: '🌱', text: `Stade cultural : ${rec.growthStage || 'non précisé'} — recommandation adaptée` });
+    }
+
+    return reasons.slice(0, 3);
+  }
+
+  /**
+   * Estimates volume to add (L) and crop yield protected (%) for the detail metrics
+   */
+  getDetailMetrics(rec: Recommendation): { volumeL: string; rendement: string } {
+    // Rough estimate: plot area unknown here, use type-based heuristics
+    const baseVol = rec.priority === 'HIGH' ? 1200 : rec.priority === 'MEDIUM' ? 700 : 350;
+    const tempFactor = rec.temperatureC > 35 ? 1.4 : rec.temperatureC > 28 ? 1.15 : 1.0;
+    const volume = Math.round(baseVol * tempFactor / 10) * 10;
+    const rendement = rec.priority === 'HIGH' ? '85–95%' : rec.priority === 'MEDIUM' ? '70–80%' : '60–70%';
+    return { volumeL: volume.toLocaleString() + ' L', rendement };
+  }
+
   resetFilters(): void {
     this.selectedCity = "all";
     this.selectedPlot = "all";
