@@ -608,7 +608,7 @@
 
           <!-- ── POURQUOI? section (Figma) ── -->
           <div class="detail-pourquoi">
-            <h4 class="detail-pourquoi-title">POURQUOI ?</h4>
+            <h4 class="detail-pourquoi-title">{{ 'RECOMMENDATIONS_PAGE.POURQUOI_TITLE' | translate }}</h4>
             <div class="detail-pourquoi-reasons">
               <div
                 class="detail-pourquoi-row"
@@ -624,11 +624,11 @@
           <!-- ── Volume ajouté + Rendement protégé metrics (Figma) ── -->
           <div class="detail-metrics-row">
             <div class="detail-metric">
-              <span class="detail-metric-label">Volume ajouté</span>
+              <span class="detail-metric-label">{{ 'RECOMMENDATIONS_PAGE.VOLUME_ADDED' | translate }}</span>
               <strong class="detail-metric-val" dir="ltr">{{ getDetailMetrics(activeRecommendation).volumeL }}</strong>
             </div>
             <div class="detail-metric">
-              <span class="detail-metric-label">Rendement protégé</span>
+              <span class="detail-metric-label">{{ 'RECOMMENDATIONS_PAGE.YIELD_PROTECTED' | translate }}</span>
               <strong class="detail-metric-val">{{ getDetailMetrics(activeRecommendation).rendement }}</strong>
             </div>
           </div>

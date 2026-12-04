@@ -627,7 +627,10 @@
     "DISCLAIMER": "These recommendations are generated using available plot and weather information and predefined guidance rules. They are intended to support decision-making and do not replace on-site assessment. Check soil moisture and actual field conditions before making irrigation decisions.",
     "DETAIL": {
       "SELECT_HINT": "Select a recommendation to view details"
-    }
+    },
+    "POURQUOI_TITLE": "WHY?",
+    "VOLUME_ADDED": "Volume added",
+    "YIELD_PROTECTED": "Protected yield"
   },
   "THEME": {
     "DARK": "Dark Mode",
