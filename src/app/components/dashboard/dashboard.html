@@ -47,7 +47,7 @@
 
       <article class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon water-icon">💧</div>
+          <div class="stat-icon water-icon" [innerHTML]="getIconSvg('drop')"></div>
           <span class="stat-label">{{ 'WATER_USAGE' | translate }}</span>
         </div>
         <div class="stat-value">
@@ -62,7 +62,7 @@
 
       <article class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon soil-icon">🌱</div>
+          <div class="stat-icon soil-icon" [innerHTML]="getIconSvg('plant')"></div>
           <span class="stat-label">
             {{ 'DASHBOARD_WATER.TOTAL_AREA' | translate }}
           </span>
@@ -77,7 +77,7 @@
 
       <article class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon plot-icon">♧</div>
+          <div class="stat-icon plot-icon" [innerHTML]="getIconSvg('plant')"></div>
           <span class="stat-label">{{ 'ACTIVE_PLOTS' | translate }}</span>
         </div>
         <div class="stat-value">
@@ -91,7 +91,7 @@
 
       <article class="stat-card">
         <div class="stat-top">
-          <div class="stat-icon saved-icon">⏱</div>
+          <div class="stat-icon saved-icon" [innerHTML]="getIconSvg('timer')"></div>
           <span class="stat-label">
             {{ 'DASHBOARD_WATER.IRRIGATION_DURATION' | translate }}
           </span>
@@ -116,13 +116,13 @@
           <h2>{{ 'DASHBOARD_WATER.IRRIGATION_STATISTICS' | translate }}</h2>
           <p>{{ 'DASHBOARD_WATER.IRRIGATION_STATISTICS_SUBTITLE' | translate }}</p>
         </div>
-        <span class="recommendation-icon">📊</span>
+        <span class="recommendation-icon" [innerHTML]="getIconSvg('chart')"></span>
       </div>
 
       <!-- Total operations -->
       <div class="irrigation-summary">
         <div class="irrigation-summary-item">
-          <span class="summary-icon">🚿</span>
+          <span class="summary-icon" [innerHTML]="getIconSvg('shower')"></span>
           <div>
             <span class="summary-label">
               {{ 'DASHBOARD_WATER.TOTAL_OPERATIONS' | translate }}
@@ -132,7 +132,7 @@
         </div>
 
         <div class="irrigation-summary-item">
-          <span class="summary-icon">💧</span>
+          <span class="summary-icon" [innerHTML]="getIconSvg('drop')"></span>
           <div>
             <span class="summary-label">
               {{ 'DASHBOARD_WATER.TOTAL_CONSUMPTION' | translate }}
@@ -142,7 +142,7 @@
         </div>
 
         <div class="irrigation-summary-item">
-          <span class="summary-icon">⏱</span>
+          <span class="summary-icon" [innerHTML]="getIconSvg('timer')"></span>
           <div>
             <span class="summary-label">
               {{ 'DASHBOARD_WATER.TOTAL_DURATION' | translate }}
@@ -159,7 +159,7 @@
 
         <article class="source-stat-card manual-source">
           <div class="source-stat-header">
-            <span class="source-stat-icon">👤</span>
+            <span class="source-stat-icon" [innerHTML]="getIconSvg('person')"></span>
             <h3>{{ 'DASHBOARD_WATER.MANUAL_IRRIGATION' | translate }}</h3>
           </div>
 
@@ -227,7 +227,7 @@
       <div class="recommendation-statistics-summary">
 
         <div class="recommendation-total-card">
-          <div class="recommendation-total-icon">📋</div>
+          <div class="recommendation-total-icon" [innerHTML]="getIconSvg('clipboard')"></div>
           <div>
             <span class="recommendation-stat-label">
               {{ 'DASHBOARD_RECOMMENDATIONS.TOTAL' | translate }}
@@ -440,7 +440,7 @@
 
         <ng-template #noWaterChartData>
           <div class="chart-empty-state">
-            <div class="chart-empty-icon">💧</div>
+            <div class="chart-empty-icon" [innerHTML]="getIconSvg('drop')"></div>
             <p>{{ 'DASHBOARD_WATER.NO_RECORDS' | translate }}</p>
             <span>{{ 'DASHBOARD_WATER.NO_RECORDS_HINT' | translate }}</span>
           </div>
@@ -471,12 +471,12 @@
 
         <div class="weather-details">
           <div>
-            <span>💧</span>
+            <span [innerHTML]="getIconSvg('drop')"></span>
             <small>{{ 'HUMIDITY' | translate }}</small>
             <strong>{{ weather?.humidityPercent ?? '—' }}%</strong>
           </div>
           <div>
-            <span>💨</span>
+            <span [innerHTML]="getIconSvg('wind')"></span>
             <small>{{ 'WIND' | translate }}</small>
             <strong>{{ weather?.windSpeedKmh ?? '—' }} km/h</strong>
           </div>
@@ -548,7 +548,7 @@
 
         <ng-container *ngIf="plots.length > 0; else noPlots">
           <div class="plot-row" *ngFor="let plot of plots">
-            <div class="plot-thumb plot-thumb-one">🌱</div>
+            <div class="plot-thumb plot-thumb-one" [innerHTML]="getIconSvg('plant')"></div>
             <div class="plot-info">
               <strong>{{ plot.name }}</strong>
               <span>{{ getCropTranslationKey(plot.crop) | translate }}</span>
@@ -575,7 +575,7 @@
           <h2>{{ 'DASHBOARD_WATER.WATER_USAGE_BY_PLOT' | translate }}</h2>
           <p>{{ 'DASHBOARD_WATER.WATER_USAGE_BY_PLOT_SUBTITLE' | translate }}</p>
         </div>
-        <span class="recommendation-icon">🌱</span>
+        <span class="recommendation-icon" [innerHTML]="getIconSvg('plant')"></span>
       </div>
 
       <ng-container *ngIf="plotWaterStatistics.length > 0; else noPlotWaterStatistics">
@@ -583,7 +583,7 @@
           <div class="plot-water-row" *ngFor="let item of plotWaterStatistics">
 
             <div class="plot-water-heading">
-              <div class="plot-thumb plot-thumb-one">🌱</div>
+              <div class="plot-thumb plot-thumb-one" [innerHTML]="getIconSvg('plant')"></div>
               <div class="plot-info">
                 <strong>{{ item.plot.name }}</strong>
                 <span>{{ getCropTranslationKey(item.plot.crop) | translate }}</span>
@@ -634,7 +634,7 @@
 
       <ng-container *ngIf="recentIrrigationRecords.length > 0; else noRecentRecords">
         <div class="record-row" *ngFor="let record of recentIrrigationRecords">
-          <div class="record-icon">💧</div>
+          <div class="record-icon" [innerHTML]="getIconSvg('drop')"></div>
 
           <div class="record-info">
             <strong>{{ record.plotName }}</strong>

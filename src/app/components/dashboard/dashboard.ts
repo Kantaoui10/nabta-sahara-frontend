@@ -4,11 +4,14 @@ import {
   NgZone,
   OnDestroy,
   OnInit,
+  inject,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { TranslatePipe } from "@ngx-translate/core";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { SVG_ICONS } from "../../shared/svg-icons";
 import { EMPTY, Subject, Subscription, catchError, switchMap } from "rxjs";
 
 import { Plot } from "../../models/plot.model";
@@ -125,6 +128,12 @@ export class Dashboard implements OnInit, OnDestroy {
   // Recommendation sync is only triggered after plots are loaded from the server.
   private plotsLoaded = false;
   private readonly syncRequests = new Subject<void>();
+
+  private readonly sanitizer = inject(DomSanitizer);
+
+  getIconSvg(key: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(SVG_ICONS[key] ?? '');
+  }
 
   constructor(
     private readonly plotStore: PlotStore,
