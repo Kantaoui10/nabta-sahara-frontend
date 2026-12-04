@@ -835,6 +835,29 @@
   background: rgba(59,130,246,0.15);
 }
 
+:host-context([data-theme='dark']) .icon-leaf {
+  background: rgba(45,106,79,0.15);
+}
+
+:host-context([data-theme='dark']) .plots-icon {
+  background: rgba(45,106,79,0.15);
+}
+
+:host-context([data-theme='dark']) .pending-icon {
+  background: rgba(217,119,6,0.15);
+  color: #FCD34D;
+}
+
+:host-context([data-theme='dark']) .high-icon {
+  background: rgba(220,38,38,0.15);
+  color: #FCA5A5;
+}
+
+:host-context([data-theme='dark']) .applied-icon {
+  background: rgba(22,163,74,0.15);
+  color: #86EFAC;
+}
+
 /* =====================================================
    Responsive
    ===================================================== */

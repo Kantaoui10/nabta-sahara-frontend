@@ -211,10 +211,10 @@
   font-size: 17px;
 }
 
-.water-icon  { background: #EFF6FF; }
-.soil-icon   { background: var(--brand-soft); }
-.plot-icon   { background: #FFFBEB; }
-.saved-icon  { background: #F0FDF4; }
+.water-icon  { background: #EFF6FF; color: #3B82F6; }
+.soil-icon   { background: var(--brand-soft); color: var(--brand-primary); }
+.plot-icon   { background: #FFFBEB; color: #D97706; }
+.saved-icon  { background: #F0FDF4; color: #16A34A; }
 
 .stat-label {
   color: var(--text-muted);
@@ -413,6 +413,7 @@
   place-items: center;
   border-radius: 9px;
   background: var(--bg-inset);
+  color: var(--text-secondary);
   font-size: 15px;
 }
 
@@ -764,6 +765,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--bg-inset);
+  color: #3B82F6;
   font-size: 22px;
 }
 
@@ -965,9 +967,9 @@
   flex-shrink: 0;
 }
 
-.plot-thumb-one { background: var(--bg-inset); }
-.plot-thumb-two { background: var(--brand-soft); }
-.plot-thumb-three { background: #FEF9C3; }
+.plot-thumb-one   { background: var(--bg-inset);    color: var(--brand-primary); }
+.plot-thumb-two   { background: var(--brand-soft);  color: var(--brand-primary); }
+.plot-thumb-three { background: #FEF9C3;            color: #A16207; }
 
 .plot-info {
   flex: 1;
@@ -1099,6 +1101,7 @@
   place-items: center;
   border-radius: var(--radius-md);
   background: #EFF6FF;
+  color: #3B82F6;
   font-size: 17px;
 }
 
@@ -1172,8 +1175,40 @@
   border-color: var(--border-default);
 }
 
+:host-context([data-theme='dark']) .water-icon {
+  background: rgba(59,130,246,0.15);
+}
+
+:host-context([data-theme='dark']) .soil-icon {
+  background: rgba(45,106,79,0.15);
+}
+
+:host-context([data-theme='dark']) .plot-icon {
+  background: rgba(217,119,6,0.15);
+}
+
+:host-context([data-theme='dark']) .saved-icon {
+  background: rgba(22,163,74,0.15);
+}
+
 :host-context([data-theme='dark']) .record-icon {
-  background: rgba(37,99,235,0.15);
+  background: rgba(59,130,246,0.15);
+}
+
+:host-context([data-theme='dark']) .summary-icon {
+  background: var(--bg-surface-2);
+}
+
+:host-context([data-theme='dark']) .source-stat-icon {
+  background: var(--bg-surface-2);
+}
+
+:host-context([data-theme='dark']) .recommendation-total-icon {
+  background: var(--bg-surface-2);
+}
+
+:host-context([data-theme='dark']) .recommendation-icon {
+  background: var(--bg-surface-2);
 }
 
 :host-context([data-theme='dark']) .weather-symbol {
