@@ -788,8 +788,9 @@
   transition: width 0.26s cubic-bezier(.4,0,.2,1);
   /* No overflow here — scroll is handled by html/body so that
      position:fixed inside components always anchors to the viewport */
-  /* Page fade-in */
-  animation: ns-fade-in 150ms ease both;
+  /* NOTE: NO animation here — animation creates a containing block for
+     position:fixed children, breaking modal/dropdown centering.
+     Page fade-ins are handled by each page's own inner wrapper. */
 }
 
 /* =====================================================
