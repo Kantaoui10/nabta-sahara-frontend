@@ -276,7 +276,9 @@
       "SOURCE_MANUAL": "إدخال يدوي",
       "SOURCE_RECOMMENDATION": "توصية",
       "DELETE": "حذف",
-      "CONFIRM_DELETE": "هل أنت متأكد من حذف عملية الري هذه؟"
+      "CONFIRM_DELETE": "هل أنت متأكد من حذف عملية الري هذه؟",
+      "PLOT": "الأرض",
+      "SOURCE": "المصدر"
     }
   },
   "WEATHER_PAGE": {

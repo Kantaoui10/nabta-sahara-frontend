@@ -276,7 +276,9 @@
       "SOURCE_MANUAL": "Saisie manuelle",
       "SOURCE_RECOMMENDATION": "Recommandation",
       "DELETE": "Supprimer",
-      "CONFIRM_DELETE": "Voulez-vous vraiment supprimer cet enregistrement d'irrigation ?"
+      "CONFIRM_DELETE": "Voulez-vous vraiment supprimer cet enregistrement d'irrigation ?",
+      "PLOT": "Parcelle",
+      "SOURCE": "Source"
     }
   },
   "WEATHER_PAGE": {

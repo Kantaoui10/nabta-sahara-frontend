@@ -276,7 +276,9 @@
       "SOURCE_MANUAL": "Manual Entry",
       "SOURCE_RECOMMENDATION": "Recommendation",
       "DELETE": "Delete",
-      "CONFIRM_DELETE": "Are you sure you want to delete this irrigation record?"
+      "CONFIRM_DELETE": "Are you sure you want to delete this irrigation record?",
+      "PLOT": "Plot",
+      "SOURCE": "Source"
     }
   },
   "WEATHER_PAGE": {

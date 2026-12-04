@@ -38,6 +38,67 @@
     </div>
   </header>
 
+  <!-- ── Estimate Form ── -->
+  <section class="irrigation-card">
+    <div class="irrigation-card-header">
+      <div>
+        <h2>{{ "IRRIGATION_PAGE.FORM.TITLE" | translate }}</h2>
+        <p>{{ "IRRIGATION_PAGE.FORM.DESCRIPTION" | translate }}</p>
+      </div>
+    </div>
+
+    <form #estimateForm="ngForm" (ngSubmit)="calculate()">
+      <div class="irrigation-form-grid">
+
+        <div class="irrigation-field">
+          <label for="crop">{{ "IRRIGATION_PAGE.FORM.CROP" | translate }}</label>
+          <select id="crop" name="crop" [(ngModel)]="form.crop" required>
+            <option *ngFor="let crop of cropOptions" [value]="crop.value">{{ crop.key | translate }}</option>
+          </select>
+        </div>
+
+        <div class="irrigation-field">
+          <label for="areaM2">{{ "IRRIGATION_PAGE.FORM.AREA" | translate }} ({{ units.area }})</label>
+          <input id="areaM2" name="areaM2" type="number" min="1" [(ngModel)]="form.areaM2" required />
+        </div>
+
+        <div class="irrigation-field">
+          <label for="soil">{{ "IRRIGATION_PAGE.FORM.SOIL" | translate }}</label>
+          <select id="soil" name="soil" [(ngModel)]="form.soil" required>
+            <option *ngFor="let soil of soilOptions" [value]="soil.value">{{ soil.key | translate }}</option>
+          </select>
+        </div>
+
+        <div class="irrigation-field">
+          <label for="irrigation">{{ "IRRIGATION_PAGE.FORM.IRRIGATION" | translate }}</label>
+          <select id="irrigation" name="irrigation" [(ngModel)]="form.irrigation" required>
+            <option *ngFor="let method of irrigationOptions" [value]="method.value">{{ method.key | translate }}</option>
+          </select>
+        </div>
+
+        <div class="irrigation-field">
+          <label for="temperature">{{ "IRRIGATION_PAGE.FORM.TEMPERATURE" | translate }}</label>
+          <input id="temperature" name="temperature" type="number" min="-10" max="60" [(ngModel)]="form.temperatureC" required />
+        </div>
+
+        <div class="irrigation-field">
+          <label for="humidity">{{ "IRRIGATION_PAGE.FORM.HUMIDITY" | translate }}</label>
+          <input id="humidity" name="humidity" type="number" min="0" max="100" [(ngModel)]="form.humidityPercent" required />
+        </div>
+
+      </div>
+
+      <div class="irrigation-form-actions">
+        <button type="button" class="irrigation-secondary-button" (click)="resetForm()">
+          {{ "IRRIGATION_PAGE.FORM.RESET" | translate }}
+        </button>
+        <button type="submit" class="irrigation-primary-button" [disabled]="!isFormValid()">
+          {{ "IRRIGATION_PAGE.FORM.CALCULATE" | translate }}
+        </button>
+      </div>
+    </form>
+  </section>
+
   <!-- ── Figma two-column layout: gauge+FAO | planning ── -->
   <div class="irr-two-col" *ngIf="result || todaySchedule.length > 0">
 
@@ -147,67 +208,6 @@
     </section>
   </div>
 
-  <!-- ── Estimate Form ── -->
-  <section class="irrigation-card">
-    <div class="irrigation-card-header">
-      <div>
-        <h2>{{ "IRRIGATION_PAGE.FORM.TITLE" | translate }}</h2>
-        <p>{{ "IRRIGATION_PAGE.FORM.DESCRIPTION" | translate }}</p>
-      </div>
-    </div>
-
-    <form #estimateForm="ngForm" (ngSubmit)="calculate()">
-      <div class="irrigation-form-grid">
-
-        <div class="irrigation-field">
-          <label for="crop">{{ "IRRIGATION_PAGE.FORM.CROP" | translate }}</label>
-          <select id="crop" name="crop" [(ngModel)]="form.crop" required>
-            <option *ngFor="let crop of cropOptions" [value]="crop.value">{{ crop.key | translate }}</option>
-          </select>
-        </div>
-
-        <div class="irrigation-field">
-          <label for="areaM2">{{ "IRRIGATION_PAGE.FORM.AREA" | translate }} ({{ units.area }})</label>
-          <input id="areaM2" name="areaM2" type="number" min="1" [(ngModel)]="form.areaM2" required />
-        </div>
-
-        <div class="irrigation-field">
-          <label for="soil">{{ "IRRIGATION_PAGE.FORM.SOIL" | translate }}</label>
-          <select id="soil" name="soil" [(ngModel)]="form.soil" required>
-            <option *ngFor="let soil of soilOptions" [value]="soil.value">{{ soil.key | translate }}</option>
-          </select>
-        </div>
-
-        <div class="irrigation-field">
-          <label for="irrigation">{{ "IRRIGATION_PAGE.FORM.IRRIGATION" | translate }}</label>
-          <select id="irrigation" name="irrigation" [(ngModel)]="form.irrigation" required>
-            <option *ngFor="let method of irrigationOptions" [value]="method.value">{{ method.key | translate }}</option>
-          </select>
-        </div>
-
-        <div class="irrigation-field">
-          <label for="temperature">{{ "IRRIGATION_PAGE.FORM.TEMPERATURE" | translate }}</label>
-          <input id="temperature" name="temperature" type="number" min="-10" max="60" [(ngModel)]="form.temperatureC" required />
-        </div>
-
-        <div class="irrigation-field">
-          <label for="humidity">{{ "IRRIGATION_PAGE.FORM.HUMIDITY" | translate }}</label>
-          <input id="humidity" name="humidity" type="number" min="0" max="100" [(ngModel)]="form.humidityPercent" required />
-        </div>
-
-      </div>
-
-      <div class="irrigation-form-actions">
-        <button type="button" class="irrigation-secondary-button" (click)="resetForm()">
-          {{ "IRRIGATION_PAGE.FORM.RESET" | translate }}
-        </button>
-        <button type="submit" class="irrigation-primary-button" [disabled]="!isFormValid()">
-          {{ "IRRIGATION_PAGE.FORM.CALCULATE" | translate }}
-        </button>
-      </div>
-    </form>
-  </section>
-
   <!-- ── Actual Irrigation Record Form ── -->
   <section class="irrigation-card irrigation-record-card" *ngIf="dataMode === 'saved' && selectedPlot">
     <div class="irrigation-card-header">
@@ -297,11 +297,11 @@
         <thead>
           <tr>
             <th>{{ "IRRIGATION_PAGE.RECORD.DATE" | translate }}</th>
-            <th>Parcelle</th>
+            <th>{{ "IRRIGATION_PAGE.RECORD.PLOT" | translate }}</th>
             <th>{{ "IRRIGATION_PAGE.RECORD.METHOD" | translate }}</th>
             <th>{{ "IRRIGATION_PAGE.RECORD.DURATION" | translate }}</th>
             <th>{{ "IRRIGATION_PAGE.RECORD.WATER_AMOUNT" | translate }}</th>
-            <th>Source</th>
+            <th>{{ "IRRIGATION_PAGE.RECORD.SOURCE" | translate }}</th>
             <th></th>
           </tr>
         </thead>
