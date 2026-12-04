@@ -11,12 +11,16 @@
    App Shell
    ===================================================== */
 .app-shell {
-  --sidebar-width: var(--sidebar-width, 220px);
+  --sw: 220px;
   display: flex;
   min-height: 100vh;
   width: 100%;
   background: var(--bg-canvas);
   align-items: flex-start;
+}
+
+.app-shell.sidebar-collapsed {
+  --sw: 64px;
 }
 
 /* Main area: stacks topbar + page content vertically */
@@ -26,12 +30,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  margin-inline-start: var(--sidebar-width);
+  margin-inline-start: var(--sw);
   transition: margin-inline-start 0.26s cubic-bezier(.4,0,.2,1);
-}
-
-.app-shell.sidebar-collapsed {
-  --sidebar-width: var(--sidebar-collapsed, 64px);
 }
 
 /* =====================================================
@@ -312,8 +312,8 @@
    Sidebar
    ===================================================== */
 .sidebar {
-  width: var(--sidebar-width);
-  min-width: var(--sidebar-width);
+  width: var(--sw);
+  min-width: var(--sw);
   height: 100vh;
   position: fixed;
   top: 0;
