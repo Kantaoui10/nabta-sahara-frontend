@@ -1,18 +1,20 @@
-import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, NgZone, ApplicationRef } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  inject,
+  ChangeDetectorRef,
+  NgZone,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TranslateService } from "@ngx-translate/core";
 import { Subscription, finalize } from "rxjs";
-import { ChatbotService } from "../../services/chatbot";
+import { ChatbotService, ChatContext } from "../../services/chatbot";
 import { ChatMessage } from "../../models/chatbot.model";
-
-interface StoredAuthSnapshot {
-  id?: string | number;
-  fullName?: string;
-  email?: string;
-  farmName?: string;
-  role?: string;
-}
+import { AuthService } from "../../services/auth";
+import { PlotStore } from "../../services/plot-store";
+import { RecommendationsService } from "../../services/recommendations";
 
 @Component({
   selector: "app-chatbot",
@@ -24,14 +26,13 @@ interface StoredAuthSnapshot {
 export class Chatbot implements OnInit, OnDestroy {
   private chatbotService = inject(ChatbotService);
   private translate = inject(TranslateService);
+  private authService = inject(AuthService);
+  private plotStore = inject(PlotStore);
+  private recommendationsService = inject(RecommendationsService);
   private cdr = inject(ChangeDetectorRef);
   private ngZone = inject(NgZone);
-  private appRef = inject(ApplicationRef);
-  private langSub?: Subscription;
-  private sessionWatchTimer?: ReturnType<typeof setInterval>;
 
-  private readonly authStorageKey = "nabta_sahara_auth_user";
-  private activeUserKey = "";
+  private readonly subs = new Subscription();
 
   isOpen = false;
   isSending = false;
@@ -45,28 +46,33 @@ export class Chatbot implements OnInit, OnDestroy {
   };
 
   ngOnInit(): void {
-    this.syncSessionWithCurrentUser(true);
+    // Seed a welcome message on startup.
+    this.seedWelcomeMessage();
 
-    this.langSub = this.translate.onLangChange.subscribe(() => {
-      this.ngZone.run(() => {
-        this.updateWelcomeForLangChange();
-        this.refreshView();
-      });
-    });
+    // When the user changes, reset the conversation.
+    this.subs.add(
+      this.authService.sessionChanged$.subscribe(() => {
+        this.ngZone.run(() => {
+          this.messages = [];
+          this.seedWelcomeMessage();
+          this.cdr.detectChanges();
+        });
+      })
+    );
 
-    this.sessionWatchTimer = setInterval(() => {
-      const changed = this.syncSessionWithCurrentUser(false);
-      if (changed) {
-        this.ngZone.run(() => this.refreshView());
-      }
-    }, 800);
+    // When the language changes, replace the welcome message if no user messages exist yet.
+    this.subs.add(
+      this.translate.onLangChange.subscribe(() => {
+        this.ngZone.run(() => {
+          this.updateWelcomeForLangChange();
+          this.cdr.detectChanges();
+        });
+      })
+    );
   }
 
   ngOnDestroy(): void {
-    this.langSub?.unsubscribe();
-    if (this.sessionWatchTimer) {
-      clearInterval(this.sessionWatchTimer);
-    }
+    this.subs.unsubscribe();
   }
 
   get currentLang(): string {
@@ -78,120 +84,40 @@ export class Chatbot implements OnInit, OnDestroy {
   }
 
   toggleChat(): void {
-    this.syncSessionWithCurrentUser(false);
     this.isOpen = !this.isOpen;
-    if (this.isOpen && this.messages.length === 0) {
-      this.seedWelcomeMessage();
-    }
-    this.refreshView();
-  }
-
-  private readAuthUser(): StoredAuthSnapshot | null {
-    try {
-      const raw = localStorage.getItem(this.authStorageKey);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw) as StoredAuthSnapshot;
-      if (!parsed || (!parsed.email && !parsed.id && !parsed.fullName)) {
-        return null;
-      }
-      return parsed;
-    } catch {
-      return null;
-    }
-  }
-
-  private getUserKey(user: StoredAuthSnapshot | null): string {
-    if (!user) return "";
-    return String(user.id ?? user.email ?? user.fullName ?? "").trim().toLowerCase();
-  }
-
-  private syncSessionWithCurrentUser(initialLoad: boolean): boolean {
-    const user = this.readAuthUser();
-    const nextUserKey = this.getUserKey(user);
-
-    if (!nextUserKey) {
-      const hadActiveUser = Boolean(this.activeUserKey);
-      this.activeUserKey = "";
-      this.messages = [];
-      if (initialLoad || hadActiveUser) {
-        this.seedWelcomeMessage();
-        return !initialLoad;
-      }
-      return false;
-    }
-
-    if (this.activeUserKey && this.activeUserKey !== nextUserKey) {
-      this.activeUserKey = nextUserKey;
-      this.messages = [];
-      this.seedWelcomeMessage();
-      return true;
-    }
-
-    this.activeUserKey = nextUserKey;
-    if (this.messages.length === 0) {
-      this.seedWelcomeMessage();
-    }
-    return false;
-  }
-
-  private getWelcomeText(): string {
-    if (this.currentLang === "fr") {
-      return "Bonjour, je suis l'assistant de Nabta Sahara pour l'irrigation, les cultures et la météo.";
-    }
-    if (this.currentLang === "en") {
-      return "Hello, I am the Nabta Sahara assistant for irrigation, crops, and weather.";
-    }
-    return "مرحباً، أنا مساعد نبتة الصحراء للإجابة عن أسئلتك حول الري والمحاصيل والطقس والتوصيات.";
-  }
-
-  private seedWelcomeMessage(): void {
-    this.messages = [
-      { id: "welcome-1", sender: "assistant", text: this.getWelcomeText(), timestamp: this.formatTime(new Date()) },
-    ];
-  }
-
-  private updateWelcomeForLangChange(): void {
-    const hasUserMessages = this.messages.some((m) => m.sender === "user");
-    if (!hasUserMessages) {
-      this.seedWelcomeMessage();
-    }
+    this.cdr.detectChanges();
   }
 
   sendPrompt(text?: string): void {
-    this.syncSessionWithCurrentUser(false);
     const content = (text ?? this.draftMessage).trim();
     if (!content || this.isSending) return;
 
     this.messages = [
       ...this.messages,
-      { id: `u-${Date.now()}`, sender: "user", text: content, timestamp: this.formatTime(new Date()) },
+      {
+        id: `u-${Date.now()}`,
+        sender: "user",
+        text: content,
+        timestamp: this.formatTime(new Date()),
+      },
     ];
 
     if (!text) {
       this.draftMessage = "";
     }
-    this.isSending = true;
-    this.refreshView();
 
-    const currentUser = this.readAuthUser();
+    this.isSending = true;
+    this.cdr.detectChanges();
+
+    const context = this.buildContext();
 
     this.chatbotService
-      .sendMessage(content, {
-        language: this.currentLang,
-        ...(currentUser
-          ? {
-              userId: currentUser.id,
-              userEmail: currentUser.email,
-              userName: currentUser.fullName,
-              farmName: currentUser.farmName,
-            }
-          : {}),
-      } as never)
+      .sendMessage(content, context)
       .pipe(
         finalize(() => {
           this.ngZone.run(() => {
             this.isSending = false;
-            this.refreshView();
+            this.cdr.detectChanges();
           });
         }),
       )
@@ -207,7 +133,7 @@ export class Chatbot implements OnInit, OnDestroy {
             },
           ];
           this.isSending = false;
-          this.refreshView();
+          this.cdr.detectChanges();
         });
       });
   }
@@ -219,47 +145,77 @@ export class Chatbot implements OnInit, OnDestroy {
     }
   }
 
-  private refreshView(): void {
-    this.cdr.markForCheck();
-    this.cdr.detectChanges();
-    try {
-      this.appRef.tick();
-    } catch {
-      // Ignore tick errors during lifecycle transitions
+  private buildContext(): ChatContext {
+    // Find weather data for the first plot's city from the shared weather cache.
+    const plots = this.plotStore.getPlots();
+    let weather: ChatContext["weather"] = null;
+
+    if (plots.length > 0) {
+      const firstCityId = this.recommendationsService.getWeatherCacheEntry(
+        plots[0].region
+      );
+      if (firstCityId) {
+        weather = {
+          cityId: firstCityId.cityId,
+          temperatureC: firstCityId.temperatureC,
+          humidityPercent: firstCityId.humidityPercent,
+          windSpeedKmh: firstCityId.windSpeedKmh,
+          rainProbability: firstCityId.rainProbability,
+          conditionKey: firstCityId.conditionKey,
+          alertType: firstCityId.alertType,
+        };
+      }
+    }
+
+    return {
+      language: this.currentLang,
+      weather,
+    };
+  }
+
+  private getWelcomeText(): string {
+    const user = this.authService.currentUser();
+    const nameSuffix = user?.fullName ? ` (${user.fullName.trim()})` : "";
+
+    if (this.currentLang === "fr") {
+      return `Bonjour${nameSuffix}, je suis l'assistant de Nabta Sahara pour l'irrigation, les cultures et la météo.`;
+    }
+    if (this.currentLang === "en") {
+      return `Hello${nameSuffix}, I am the Nabta Sahara assistant for irrigation, crops, and weather.`;
+    }
+    return `مرحباً${nameSuffix}؛ يمكنك سؤالي عن أراضيك أو الري أو الطقس أو التوصيات.`;
+  }
+
+  private seedWelcomeMessage(): void {
+    this.messages = [
+      {
+        id: "welcome-1",
+        sender: "assistant",
+        text: this.getWelcomeText(),
+        timestamp: this.formatTime(new Date()),
+      },
+    ];
+  }
+
+  private updateWelcomeForLangChange(): void {
+    const hasUserMessages = this.messages.some((m) => m.sender === "user");
+    if (!hasUserMessages) {
+      this.seedWelcomeMessage();
     }
   }
 
-  private formatTime(date: Date): string {
-    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-
-    private cleanAssistantReply(raw: string): string {
-    let text = (raw || "")
+  private cleanAssistantReply(raw: string): string {
+    // Remove markdown bold markers and tidy whitespace.
+    return (raw || "")
       .replace(/\*\*/g, "")
       .replace(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]+/g, "")
       .replace(/^\s*[-*]\s+/gm, "• ")
       .replace(/[ \t]{2,}/g, " ")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
+  }
 
-    if (this.currentLang === "ar") {
-      text = text
-        .replace(/examination of recommendations\s*:?\s*/gi, "")
-        .replace(/application of suitable actions\s*:?\s*/gi, "")
-        .replace(/tracking results in management logs and control panel\s*:?\s*/gi, "")
-        .replace(/\(KPIs\s*&\s*irrigation stats\)/gi, "(مؤشرات الأداء وإحصائيات الري)")
-        .replace(/\(plots\)/gi, "(الأراضي الزراعية)")
-        .replace(/\(irrigation logs & water estimation\)/gi, "(سجلات الري وتقدير المياه)")
-        .replace(/irrigation logs & water estimation/gi, "سجلات الري وتقدير المياه")
-        .replace(/\(estimation\b/gi, "(سجلات الري وتقدير المياه")
-        .replace(/\balerts\s*&\s*recommendations\b/gi, "التنبيهات والتوصيات")
-        .replace(/\balerts\b/gi, "التنبيهات")
-        .replace(/\brecommendations\b/gi, "التوصيات")
-        .replace(/\birrigation\b/gi, "الري")
-        .replace(/\s+([.,؛:!?؟])/g, "$1")
-        .trim();
-    }
-
-    return text;
+  private formatTime(date: Date): string {
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 }

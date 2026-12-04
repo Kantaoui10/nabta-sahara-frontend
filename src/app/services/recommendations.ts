@@ -604,6 +604,18 @@ export class RecommendationsService {
     return `${plotId}:${type}:${date}`;
   }
 
+  /**
+   * Returns the cached weather entry for the city matching the given region,
+   * or null if not cached yet. Used by the chatbot to include weather context.
+   */
+  getWeatherCacheEntry(region: string): (CachedWeather["data"] & { cityId: string }) | null {
+    const cityId = this.resolveCityId(region);
+    if (!cityId) return null;
+    const entry = this.weatherCache.get(cityId);
+    if (!entry || this.isWeatherStale(entry)) return null;
+    return { ...entry.data, cityId };
+  }
+
   private isWeatherStale(entry: CachedWeather): boolean {
     return Date.now() - entry.fetchedAt > this.WEATHER_CACHE_TTL_MS;
   }

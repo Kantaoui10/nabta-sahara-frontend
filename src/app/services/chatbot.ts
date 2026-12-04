@@ -1,7 +1,19 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { Observable, of, catchError, map, timeout, TimeoutError } from "rxjs";
-import { ChatContextPayload } from "../models/chatbot.model";
+
+export interface ChatContext {
+  language: string;
+  weather?: {
+    cityId: string;
+    temperatureC: number;
+    humidityPercent: number;
+    windSpeedKmh: number;
+    rainProbability: number;
+    conditionKey: string;
+    alertType: string;
+  } | null;
+}
 
 @Injectable({
   providedIn: "root",
@@ -10,7 +22,7 @@ export class ChatbotService {
   private http = inject(HttpClient);
   private readonly apiEndpoint = "/api/chat";
 
-  sendMessage(prompt: string, context: ChatContextPayload): Observable<string> {
+  sendMessage(prompt: string, context: ChatContext): Observable<string> {
     const trimmed = prompt.trim();
     const lang = context?.language || "ar";
 
@@ -19,7 +31,10 @@ export class ChatbotService {
         this.apiEndpoint,
         {
           message: trimmed,
-          context: { ...context, lang },
+          context: {
+            lang,
+            weather: context.weather ?? null,
+          },
         },
       )
       .pipe(
@@ -47,19 +62,19 @@ export class ChatbotService {
     if (lang === "fr") {
       if (reason === "UNAUTHORIZED") return "Votre session a expiré. Veuillez vous reconnecter pour utiliser l'assistant.";
       if (reason === "TIMEOUT") return "Le modèle IA met plus de temps que prévu à répondre. Réessayez dans un instant.";
-      return "Impossible de joindre le serveur IA (port 8080). Vérifiez que le backend Spring Boot est démarré.";
+      return "Impossible de joindre le serveur IA. Vérifiez que le backend Spring Boot est démarré.";
     }
     if (lang === "en") {
       if (reason === "UNAUTHORIZED") return "Your session has expired. Please log in again to use the assistant.";
       if (reason === "TIMEOUT") return "The AI model took too long to respond. Please try again shortly.";
-      return "Cannot reach the AI server (port 8080). Make sure the Spring Boot backend is running.";
+      return "Cannot reach the AI server. Make sure the Spring Boot backend is running.";
     }
     if (reason === "UNAUTHORIZED") {
       return "انتهت صلاحية الجلسة؛ يرجى تسجيل الخروج ثم الدخول مجدداً لتفعيل المساعد الذكي.";
     }
     if (reason === "TIMEOUT") {
-      return "استغرق نموذج الذكاء الاصطناعي وقتاً أطول من المعتاد للرد؛ أعد إرسال سؤالك الآن (الرد التالي سيكون أسرع).";
+      return "استغرق نموذج الذكاء الاصطناعي وقتاً أطول من المعتاد للرد؛ أعد إرسال سؤالك الآن.";
     }
-    return "تعذّر الاتصال بخادم الذكاء الاصطناعي (المنفذ 8080)؛ تأكد من تشغيل الباك إند.";
+    return "تعذّر الاتصال بخادم الذكاء الاصطناعي؛ تأكد من تشغيل الباك إند.";
   }
 }
