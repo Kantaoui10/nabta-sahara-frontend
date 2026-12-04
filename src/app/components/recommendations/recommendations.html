@@ -172,6 +172,21 @@
         </select>
       </label>
 
+      <label class="filter-field">
+        <span>{{ 'RECOMMENDATIONS_PAGE.FILTERS.STATUS' | translate }}</span>
+        <select
+          [(ngModel)]="selectedStatus"
+          (ngModelChange)="updateFilteredRecommendations()"
+        >
+          <option value="active">{{ 'RECOMMENDATIONS_PAGE.FILTERS.ACTIVE_STATUSES' | translate }}</option>
+          <option value="PENDING">{{ 'RECOMMENDATIONS_PAGE.STATUSES.PENDING' | translate }}</option>
+          <option value="APPLIED">{{ 'RECOMMENDATIONS_PAGE.STATUSES.APPLIED' | translate }}</option>
+          <option value="DISMISSED">{{ 'RECOMMENDATIONS_PAGE.STATUSES.DISMISSED' | translate }}</option>
+          <option value="EXPIRED">{{ 'RECOMMENDATIONS_PAGE.STATUSES.EXPIRED' | translate }}</option>
+          <option value="all">{{ 'RECOMMENDATIONS_PAGE.FILTERS.ALL_STATUSES' | translate }}</option>
+        </select>
+      </label>
+
     </div>
   </section>
 
@@ -207,7 +222,7 @@
       <article
         class="recommendation-card"
         *ngFor="let recommendation of filteredRecommendations"
-        [class.dismissed-card]="recommendation.status === 'DISMISSED'"
+        [class.dismissed-card]="recommendation.status === 'DISMISSED' || recommendation.status === 'EXPIRED'"
       >
 
         <div class="card-top">
@@ -335,7 +350,7 @@
             </button>
 
             <button
-              *ngIf="recommendation.status !== 'PENDING'"
+              *ngIf="recommendation.status === 'APPLIED' || recommendation.status === 'DISMISSED'"
               class="restore-button"
               type="button"
               (click)="restoreRecommendation(recommendation)"
@@ -344,6 +359,7 @@
             </button>
 
             <button
+              *ngIf="recommendation.status !== 'EXPIRED'"
               class="irrigation-button"
               type="button"
               (click)="goToIrrigation(recommendation)"

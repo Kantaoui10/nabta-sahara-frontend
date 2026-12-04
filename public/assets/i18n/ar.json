@@ -365,6 +365,9 @@
       "ALL_PLOTS": "جميع الأراضي",
       "ALL_TYPES": "جميع الأنواع",
       "ALL_PRIORITIES": "جميع الأولويات",
+      "STATUS": "الحالة",
+      "ACTIVE_STATUSES": "الكل عدا المنتهية",
+      "ALL_STATUSES": "جميع الحالات",
       "RESET": "إعادة ضبط"
     },
     "LIST": {
@@ -385,7 +388,8 @@
     "STATUSES": {
       "PENDING": "قيد المراجعة",
       "APPLIED": "تم التطبيق",
-      "DISMISSED": "تم التجاهل"
+      "DISMISSED": "تم التجاهل",
+      "EXPIRED": "منتهية الصلاحية"
     },
     "CARDS": {
       "HEAT": {

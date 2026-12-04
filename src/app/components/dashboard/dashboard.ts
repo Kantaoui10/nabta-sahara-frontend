@@ -1,4 +1,3 @@
-
 import {
   ChangeDetectorRef,
   Component,
@@ -10,12 +9,13 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { TranslatePipe } from "@ngx-translate/core";
-import { Subscription } from "rxjs";
+import { EMPTY, Subject, Subscription, catchError, switchMap } from "rxjs";
 
 import { Plot } from "../../models/plot.model";
 import { WeatherData } from "../../models/weather.model";
 import {
-  Recommendation
+  Recommendation,
+  RecommendationPriority,
 } from "../../models/recommendation.model";
 import { IrrigationRecord } from "../../models/irrigation-record.model";
 
@@ -40,6 +40,12 @@ interface DashboardPlotWaterUsage extends IrrigationUsageSummary {
   plot: Plot;
 }
 
+const PRIORITY_RANK: Record<RecommendationPriority, number> = {
+  HIGH: 0,
+  MEDIUM: 1,
+  LOW: 2,
+};
+
 @Component({
   selector: "app-dashboard",
   standalone: true,
@@ -53,14 +59,14 @@ export class Dashboard implements OnInit, OnDestroy {
 
   weatherCityNameKey = "WEATHER_PAGE.CITIES.SMARA";
 
-  // Candidate recommendations: used by the existing featured recommendation.
-  recommendations: Recommendation[] = [];
+  // Featured card: the most important PENDING saved recommendation.
   featuredRecommendation?: Recommendation;
   pendingRecommendationsCount = 0;
 
-  // Persisted recommendations: used only for dashboard statistics.
+  // Saved recommendations (single source shared with the Recommendations page).
   savedRecommendations: Recommendation[] = [];
 
+  // Statistics exclude EXPIRED (auto-generated, never acted on).
   totalRecommendationsCount = 0;
 
   highPriorityRecommendationsCount = 0;
@@ -116,6 +122,10 @@ export class Dashboard implements OnInit, OnDestroy {
 
   private weatherRequest?: Subscription;
 
+  // Recommendation sync is only triggered after plots are loaded from the server.
+  private plotsLoaded = false;
+  private readonly syncRequests = new Subject<void>();
+
   constructor(
     private readonly plotStore: PlotStore,
     private readonly weatherService: WeatherService,
@@ -139,7 +149,6 @@ export class Dashboard implements OnInit, OnDestroy {
 
           this.refreshPlotWaterStatistics();
           this.refreshWeather();
-          this.refreshRecommendations();
 
           this.cdr.markForCheck();
         });
@@ -157,27 +166,59 @@ export class Dashboard implements OnInit, OnDestroy {
       }),
     );
 
-    // Observe candidate recommendation changes.
-    this.subscriptions.add(
-      this.recommendationsService.changes$.subscribe(() => {
-        this.ngZone.run(() => {
-          this.refreshRecommendations();
-          this.cdr.markForCheck();
-        });
-      }),
-    );
-
-    // Observe persisted recommendation changes.
+    // Saved recommendations: statistics + featured card.
     this.subscriptions.add(
       this.recommendationsService.savedRecommendations$.subscribe(
         (recommendations) => {
           this.ngZone.run(() => {
             this.savedRecommendations = recommendations;
             this.refreshRecommendationStatistics();
+            this.refreshFeaturedRecommendation();
             this.cdr.markForCheck();
           });
         },
       ),
+    );
+
+    // Sync candidates and reload the saved list (switchMap drops outdated runs).
+    this.subscriptions.add(
+      this.syncRequests
+        .pipe(
+          switchMap(() =>
+            this.recommendationsService
+              .syncAndRefresh(this.plotStore.getPlots())
+              .pipe(
+                catchError((error) => {
+                  console.error(
+                    "Failed to synchronize dashboard recommendations:",
+                    error,
+                  );
+
+                  this.ngZone.run(() => {
+                    this.recommendationsLoadError = true;
+                    this.cdr.markForCheck();
+                  });
+
+                  return EMPTY;
+                }),
+              ),
+          ),
+        )
+        .subscribe(() => {
+          this.ngZone.run(() => {
+            this.recommendationsLoadError = false;
+            this.cdr.markForCheck();
+          });
+        }),
+    );
+
+    // Weather data arrived for a city: weather recommendations may change.
+    this.subscriptions.add(
+      this.recommendationsService.changes$.subscribe(() => {
+        if (this.plotsLoaded) {
+          this.syncRequests.next();
+        }
+      }),
     );
 
     // Load real data whenever Dashboard is opened.
@@ -186,6 +227,8 @@ export class Dashboard implements OnInit, OnDestroy {
         next: () => {
           this.ngZone.run(() => {
             this.plotsLoadError = false;
+            this.plotsLoaded = true;
+            this.syncRequests.next();
             this.cdr.markForCheck();
           });
         },
@@ -221,32 +264,6 @@ export class Dashboard implements OnInit, OnDestroy {
         },
       }),
     );
-
-    // Load persisted recommendations once through the shared service.
-    this.subscriptions.add(
-      this.recommendationsService.loadSavedRecommendations().subscribe({
-        next: () => {
-          this.ngZone.run(() => {
-            this.recommendationsLoadError = false;
-            this.cdr.markForCheck();
-          });
-        },
-        error: (error) => {
-          console.error(
-            "Failed to load dashboard recommendations:",
-            error,
-          );
-
-          this.ngZone.run(() => {
-            this.recommendationsLoadError = true;
-            this.cdr.markForCheck();
-          });
-        },
-      }),
-    );
-
-    // Initial candidate recommendations for the featured card.
-    this.refreshRecommendations();
   }
 
   get activePlotsCount(): number {
@@ -297,7 +314,9 @@ export class Dashboard implements OnInit, OnDestroy {
   }
 
   private refreshRecommendationStatistics(): void {
-    const recommendations = this.savedRecommendations;
+    const recommendations = this.savedRecommendations.filter(
+      (recommendation) => recommendation.status !== "EXPIRED",
+    );
 
     this.totalRecommendationsCount = recommendations.length;
 
@@ -339,6 +358,23 @@ export class Dashboard implements OnInit, OnDestroy {
               100,
           )
         : 0;
+  }
+
+  /**
+   * The featured card shows the most important pending saved recommendation:
+   * highest priority first, then newest (the saved list is already newest first).
+   */
+  private refreshFeaturedRecommendation(): void {
+    const pending = this.savedRecommendations.filter(
+      (recommendation) => recommendation.status === "PENDING",
+    );
+
+    this.pendingRecommendationsCount = pending.length;
+
+    this.featuredRecommendation = [...pending].sort(
+      (first, second) =>
+        PRIORITY_RANK[first.priority] - PRIORITY_RANK[second.priority],
+    )[0];
   }
 
   private refreshPlotWaterStatistics(): void {
@@ -549,24 +585,6 @@ export class Dashboard implements OnInit, OnDestroy {
       });
   }
 
-  /**
-   * التوصيات المرشحة تبقى مخصصة للبطاقة المميزة فقط.
-   * لا تُستخدم هذه القائمة لحساب إحصائيات التوصيات المحفوظة.
-   */
-  private refreshRecommendations(): void {
-    this.recommendations =
-      this.recommendationsService.getRecommendations();
-
-    this.pendingRecommendationsCount = this.recommendations.filter(
-      (recommendation) => recommendation.status === "PENDING",
-    ).length;
-
-    this.featuredRecommendation =
-      this.recommendations.find(
-        (recommendation) => recommendation.status === "PENDING",
-      ) ?? this.recommendations[0];
-  }
-
   getCropTranslationKey(crop: string): string {
     return cropTranslationKey(crop);
   }
@@ -591,6 +609,7 @@ export class Dashboard implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
     this.weatherRequest?.unsubscribe();
+    this.syncRequests.complete();
   }
 
   getDurationLabel(minutes: number | null | undefined): string {

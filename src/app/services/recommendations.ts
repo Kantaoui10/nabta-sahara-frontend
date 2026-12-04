@@ -9,12 +9,13 @@ import {
   tap,
   finalize,
   shareReplay,
+  switchMap,
 } from "rxjs";
 
 import { Plot } from "../models/plot.model";
 import {
   Recommendation,
-  RecommendationStatus,
+  UserRecommendationStatus,
 } from "../models/recommendation.model";
 import { WeatherData } from "../models/weather.model";
 
@@ -340,11 +341,65 @@ export class RecommendationsService {
   }
 
   /**
+   * إعادة تحميل كل التوصيات المحفوظة من الخادم واستبدال القائمة المحلية بها.
+   * الخادم يطبّق حالة EXPIRED قبل الإرجاع، فتبقى القائمة متسقة بين الصفحات.
+   */
+  refreshSavedRecommendations(): Observable<Recommendation[]> {
+    const epoch = this.sessionEpoch;
+
+    return this.http
+      .get<RecommendationApiResponse[]>(this.apiUrl)
+      .pipe(
+        map((items) =>
+          items.map((item) => ({
+            ...item,
+            id: String(item.id),
+          }))
+        ),
+        tap((recommendations) => {
+          if (epoch !== this.sessionEpoch) {
+            return;
+          }
+
+          this.savedRecommendationsSubject.next(
+            this.sortNewestFirst(recommendations)
+          );
+          this.savedRecommendationsLoaded = true;
+        })
+      );
+  }
+
+  /**
+   * توليد التوصيات المرشحة ومزامنتها، ثم تحميل القائمة الكاملة المحدّثة.
+   * تستعملها لوحة التحكم وصفحة التوصيات معاً.
+   */
+  syncAndRefresh(
+    plots: Plot[] = this.plotStore.getPlots()
+  ): Observable<Recommendation[]> {
+    const candidates = this.getRecommendations(plots);
+
+    return this.synchronizeRecommendations(candidates).pipe(
+      switchMap(() => this.refreshSavedRecommendations())
+    );
+  }
+
+  private sortNewestFirst(list: Recommendation[]): Recommendation[] {
+    const time = (value?: string): number => {
+      const parsed = new Date(value ?? 0).getTime();
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+
+    return [...list].sort(
+      (first, second) => time(second.createdAt) - time(first.createdAt)
+    );
+  }
+
+  /**
    * تحديث حالة التوصية في قاعدة البيانات.
    */
   updateStatus(
     recommendationId: string,
-    status: RecommendationStatus
+    status: UserRecommendationStatus
   ): Observable<Recommendation> {
     const epoch = this.sessionEpoch;
 

@@ -562,6 +562,36 @@ describe("RecommendationsService", () => {
     });
   });
 
+  describe("Saved list refresh", () => {
+    it("should sync, then replace the saved list with the server list", () => {
+      let emitted: Recommendation[] = [];
+
+      const subscription = service.savedRecommendations$.subscribe(
+        (list) => (emitted = list)
+      );
+
+      const [candidate] = getRecommendations();
+
+      service.syncAndRefresh([plot]).subscribe();
+
+      const syncRequest = httpTestingController.expectOne(`${apiUrl}/sync`);
+      expect(syncRequest.request.method).toBe("POST");
+      syncRequest.flush([]);
+
+      const listRequest = httpTestingController.expectOne(apiUrl);
+      expect(listRequest.request.method).toBe("GET");
+      listRequest.flush([
+        { ...candidate, id: 7, status: "EXPIRED", createdAt: "2026-12-01T08:00:00Z" },
+        { ...candidate, id: 8, status: "PENDING", createdAt: "2026-12-04T08:00:00Z" },
+      ]);
+
+      expect(emitted.map((item) => item.id)).toEqual(["8", "7"]);
+      expect(emitted[1].status).toBe("EXPIRED");
+
+      subscription.unsubscribe();
+    });
+  });
+
   describe("Normal weather", () => {
     it("should not generate climate recommendations under normal conditions", () => {
       weather.temperatureC = 20;

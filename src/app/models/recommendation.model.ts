@@ -1,9 +1,12 @@
-
 export type RecommendationType = "HEAT" | "WIND" | "RAIN" | "CROP";
 
 export type RecommendationPriority = "HIGH" | "MEDIUM" | "LOW";
 
-export type RecommendationStatus = "PENDING" | "APPLIED" | "DISMISSED";
+// EXPIRED is assigned by the server only (outdated weather day or growth stage).
+export type RecommendationStatus = "PENDING" | "APPLIED" | "DISMISSED" | "EXPIRED";
+
+// Statuses the user is allowed to set.
+export type UserRecommendationStatus = Exclude<RecommendationStatus, "EXPIRED">;
 
 export interface Recommendation {
   // ID الحقيقي للسجل في قاعدة البيانات بعد المزامنة
@@ -33,6 +36,10 @@ export interface Recommendation {
   windSpeedKmh: number;
   rainProbability: number;
   evaporationMm: number;
+
+  // Present on recommendations returned by the server.
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface RecommendationFilter {
@@ -40,4 +47,5 @@ export interface RecommendationFilter {
   plotId: string;
   type: string;
   priority: string;
+  status: string;
 }

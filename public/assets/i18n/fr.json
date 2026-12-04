@@ -365,6 +365,9 @@
       "ALL_PLOTS": "Toutes les parcelles",
       "ALL_TYPES": "Tous les types",
       "ALL_PRIORITIES": "Toutes les priorités",
+      "STATUS": "Statut",
+      "ACTIVE_STATUSES": "Toutes sauf expirées",
+      "ALL_STATUSES": "Tous les statuts",
       "RESET": "Réinitialiser"
     },
     "LIST": {
@@ -385,7 +388,8 @@
     "STATUSES": {
       "PENDING": "En attente",
       "APPLIED": "Appliquée",
-      "DISMISSED": "Ignorée"
+      "DISMISSED": "Ignorée",
+      "EXPIRED": "Expirée"
     },
     "CARDS": {
       "HEAT": {

@@ -211,7 +211,7 @@
 
 .filters-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -1103,4 +1103,15 @@
 :host-context(html[data-theme="dark"]) .empty-icon {
   background: rgba(53, 159, 102, 0.16);
   color: #78d69c;
+}
+/* 2C: expired recommendations */
+.status-badge.expired {
+  color: #8a6d3b;
+  background: #f4efe4;
+}
+
+:host-context([data-theme="dark"]) .status-badge.expired,
+:host-context(html[data-theme="dark"]) .status-badge.expired {
+  color: #d6c39a;
+  background: rgba(214, 195, 154, 0.12);
 }

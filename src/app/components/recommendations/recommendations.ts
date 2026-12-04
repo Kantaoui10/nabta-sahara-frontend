@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnDestroy,
@@ -25,6 +24,7 @@ import {
   RecommendationPriority,
   RecommendationStatus,
   RecommendationType,
+  UserRecommendationStatus,
 } from "../../models/recommendation.model";
 
 import { Plot } from "../../models/plot.model";
@@ -66,13 +66,16 @@ export class Recommendations implements OnInit, OnDestroy {
   private readonly subscriptions = new Subscription();
 
   /**
-   * استقبال التوصيات المرشحة وإرسالها للمزامنة.
+   * طلبات المزامنة ثم إعادة التحميل.
    * switchMap يمنع اعتماد استجابة قديمة عند وصول طلب أحدث.
    */
-  private readonly syncRequests = new Subject<Recommendation[]>();
+  private readonly syncRequests = new Subject<void>();
 
   plots: Plot[] = [];
+
+  // القائمة المحفوظة الكاملة (نفس المصدر الذي تستعمله لوحة التحكم).
   recommendations: Recommendation[] = [];
+
   irrigationRecords: IrrigationRecord[] = [];
 
   filteredRecommendations: Recommendation[] = [];
@@ -88,13 +91,26 @@ export class Recommendations implements OnInit, OnDestroy {
   selectedType = "all";
   selectedPriority = "all";
 
+  // "active" = كل الحالات ما عدا EXPIRED.
+  selectedStatus = "active";
+
   loading = true;
   error = false;
 
   readonly cities = this.weatherService.getCities();
 
   ngOnInit(): void {
-    // الاستماع إلى تحديثات الطقس.
+    // القائمة المحفوظة هي مصدر العرض الوحيد.
+    this.subscriptions.add(
+      this.recommendationsService.savedRecommendations$.subscribe(
+        (recommendations) => {
+          this.recommendations = recommendations;
+          this.updateFilteredRecommendations();
+        }
+      )
+    );
+
+    // وصول بيانات طقس جديدة قد يغيّر توصيات الطقس.
     this.subscriptions.add(
       this.recommendationsService.changes$.subscribe(() => {
         this.refreshRecommendations();
@@ -113,13 +129,13 @@ export class Recommendations implements OnInit, OnDestroy {
     // تحميل سجلات الري من Backend.
     this.loadIrrigationRecords();
 
-    // مزامنة التوصيات مع Backend.
+    // مزامنة التوصيات ثم تحميل القائمة الكاملة المحدّثة.
     this.subscriptions.add(
       this.syncRequests
         .pipe(
-          switchMap((candidates) =>
+          switchMap(() =>
             this.recommendationsService
-              .synchronizeRecommendations(candidates)
+              .syncAndRefresh(this.plots)
               .pipe(
                 catchError((error) => {
                   console.error(
@@ -133,17 +149,10 @@ export class Recommendations implements OnInit, OnDestroy {
           )
         )
         .subscribe((savedRecommendations) => {
-          this.recommendations = savedRecommendations;
-
-          this.updateUniquePlots();
-          this.updateFilteredRecommendations();
-
           console.log(
             "[Recommendations] Recommendations synchronized:",
-            this.recommendations.length
+            savedRecommendations.length
           );
-
-          this.cdr.markForCheck();
         })
     );
 
@@ -215,7 +224,6 @@ export class Recommendations implements OnInit, OnDestroy {
           );
 
           this.plots = [];
-          this.recommendations = [];
           this.filteredRecommendations = [];
           this.uniquePlots = [];
 
@@ -241,17 +249,14 @@ export class Recommendations implements OnInit, OnDestroy {
   }
 
   /**
-   * إنشاء التوصيات المرشحة ثم إرسالها إلى Backend.
+   * طلب مزامنة جديدة (بعد تحميل الأراضي أو وصول بيانات طقس).
    */
   private refreshRecommendations(): void {
     if (this.loading || this.error) {
       return;
     }
 
-    const candidates =
-      this.recommendationsService.getRecommendations(this.plots);
-
-    this.syncRequests.next(candidates);
+    this.syncRequests.next();
   }
 
   updateFilteredRecommendations(): void {
@@ -273,11 +278,18 @@ export class Recommendations implements OnInit, OnDestroy {
           this.selectedPriority === "all" ||
           recommendation.priority === this.selectedPriority;
 
+        const statusMatches =
+          this.selectedStatus === "all" ||
+          (this.selectedStatus === "active"
+            ? recommendation.status !== "EXPIRED"
+            : recommendation.status === this.selectedStatus);
+
         return (
           cityMatches &&
           plotMatches &&
           typeMatches &&
-          priorityMatches
+          priorityMatches &&
+          statusMatches
         );
       }
     );
@@ -391,33 +403,26 @@ export class Recommendations implements OnInit, OnDestroy {
 
   /**
    * تحديث الحالة في Backend أولاً.
-   * لا نغيّر الواجهة إلا بعد نجاح الطلب.
+   * الخدمة تدمج الرد في القائمة المحفوظة، والاشتراك يحدّث العرض.
    */
   private changeRecommendationStatus(
     recommendation: Recommendation,
-    status: RecommendationStatus
+    status: UserRecommendationStatus
   ): void {
+    if (recommendation.status === "EXPIRED") {
+      return;
+    }
+
     this.subscriptions.add(
       this.recommendationsService
         .updateStatus(recommendation.id, status)
         .subscribe({
           next: (updatedRecommendation) => {
-            this.recommendations = this.recommendations.map(
-              (item) =>
-                item.id === updatedRecommendation.id
-                  ? updatedRecommendation
-                  : item
-            );
-
-            this.updateFilteredRecommendations();
-
             console.log(
               "[Recommendations] Status updated:",
               updatedRecommendation.id,
               updatedRecommendation.status
             );
-
-            this.cdr.markForCheck();
           },
 
           error: (error) => {
@@ -455,6 +460,10 @@ export class Recommendations implements OnInit, OnDestroy {
    * الانتقال إلى صفحة الري مع تمرير الأرض والتوصية.
    */
   goToIrrigation(recommendation: Recommendation): void {
+    if (recommendation.status === "EXPIRED") {
+      return;
+    }
+
     this.router.navigate(["/irrigation"], {
       queryParams: {
         plotId: recommendation.plotId,
@@ -468,6 +477,7 @@ export class Recommendations implements OnInit, OnDestroy {
     this.selectedPlot = "all";
     this.selectedType = "all";
     this.selectedPriority = "all";
+    this.selectedStatus = "active";
 
     this.updateFilteredRecommendations();
   }

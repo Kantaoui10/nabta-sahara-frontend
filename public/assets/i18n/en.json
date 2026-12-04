@@ -365,6 +365,9 @@
       "ALL_PLOTS": "All plots",
       "ALL_TYPES": "All types",
       "ALL_PRIORITIES": "All priorities",
+      "STATUS": "Status",
+      "ACTIVE_STATUSES": "All except expired",
+      "ALL_STATUSES": "All statuses",
       "RESET": "Reset filters"
     },
     "LIST": {
@@ -385,7 +388,8 @@
     "STATUSES": {
       "PENDING": "Pending",
       "APPLIED": "Applied",
-      "DISMISSED": "Dismissed"
+      "DISMISSED": "Dismissed",
+      "EXPIRED": "Expired"
     },
     "CARDS": {
       "HEAT": {
