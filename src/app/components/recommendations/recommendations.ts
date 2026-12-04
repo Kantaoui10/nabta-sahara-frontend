@@ -95,6 +95,24 @@ export class Recommendations implements OnInit, OnDestroy {
   // "active" = كل الحالات ما عدا EXPIRED.
   selectedStatus = "active";
 
+  /** Figma tab bar: Toutes | HIGH | MEDIUM | LOW | Historique */
+  activeTab: 'all' | 'HIGH' | 'MEDIUM' | 'LOW' | 'history' = 'all';
+
+  setTab(tab: 'all' | 'HIGH' | 'MEDIUM' | 'LOW' | 'history'): void {
+    this.activeTab = tab;
+    if (tab === 'history') {
+      this.selectedStatus = 'APPLIED';
+      this.selectedPriority = 'all';
+    } else if (tab === 'all') {
+      this.selectedStatus = 'active';
+      this.selectedPriority = 'all';
+    } else {
+      this.selectedStatus = 'active';
+      this.selectedPriority = tab;
+    }
+    this.updateFilteredRecommendations();
+  }
+
   loading = true;
   error = false;
 

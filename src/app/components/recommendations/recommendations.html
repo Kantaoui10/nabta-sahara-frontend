@@ -190,6 +190,28 @@
     </div>
   </section>
 
+  <!-- Figma tab bar -->
+  <nav class="rec-tab-bar" role="tablist" aria-label="Filtrer les recommandations">
+    <button type="button" role="tab" class="rec-tab" [class.active]="activeTab === 'all'" (click)="setTab('all')">
+      {{ 'RECOMMENDATIONS_PAGE.TABS.ALL' | translate }}
+      <span class="rec-tab-count">{{ recommendations.length }}</span>
+    </button>
+    <button type="button" role="tab" class="rec-tab rec-tab-high" [class.active]="activeTab === 'HIGH'" (click)="setTab('HIGH')">
+      {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.HIGH' | translate }}
+      <span class="rec-tab-count">{{ highPriorityCount }}</span>
+    </button>
+    <button type="button" role="tab" class="rec-tab rec-tab-mid" [class.active]="activeTab === 'MEDIUM'" (click)="setTab('MEDIUM')">
+      {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.MEDIUM' | translate }}
+    </button>
+    <button type="button" role="tab" class="rec-tab rec-tab-low" [class.active]="activeTab === 'LOW'" (click)="setTab('LOW')">
+      {{ 'RECOMMENDATIONS_PAGE.PRIORITIES.LOW' | translate }}
+    </button>
+    <button type="button" role="tab" class="rec-tab" [class.active]="activeTab === 'history'" (click)="setTab('history')">
+      {{ 'RECOMMENDATIONS_PAGE.TABS.HISTORY' | translate }}
+      <span class="rec-tab-count">{{ appliedCount }}</span>
+    </button>
+  </nav>
+
   <!-- Recommendations -->
   <section class="recommendations-section">
 

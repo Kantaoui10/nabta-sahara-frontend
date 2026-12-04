@@ -18,6 +18,15 @@
   background: var(--bg-canvas);
 }
 
+/* Main area: stacks topbar + page content vertically */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .app-shell.sidebar-collapsed {
   --sidebar-width: var(--sidebar-collapsed, 64px);
 }
@@ -117,10 +126,183 @@
 
 .topbar-avatar:hover { opacity: 0.85; }
 
+/* ── Topbar Search ──────────────────────────────── */
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  height: 36px;
+  min-width: 220px;
+  max-width: 320px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.topbar-search:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+
+.topbar-search-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.topbar-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+
+.topbar-search-input::placeholder { color: var(--text-muted); }
+
+.topbar-search-kbd {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-inset, var(--bg-surface));
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: inherit;
+  flex-shrink: 0;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* ── Topbar Controls (right side) ───────────────── */
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* ── Weather chip ───────────────────────────────── */
+.topbar-weather-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-sand-soft);
+  border: 1px solid var(--accent-sand, #C98B4E);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  color: var(--accent-sand, #C98B4E);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+  transition: opacity 0.15s;
+}
+
+.topbar-weather-chip:hover { opacity: 0.8; }
+
+.topbar-weather-icon {
+  width: 14px;
+  height: 14px;
+  color: inherit;
+}
+
+.topbar-weather-label {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ── Language pills ─────────────────────────────── */
+.topbar-lang-pills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.topbar-lang-pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  line-height: 1.4;
+}
+
+.topbar-lang-pill:hover { background: var(--bg-inset, var(--bg-surface)); color: var(--text-primary); }
+.topbar-lang-pill.active { background: var(--brand-primary); color: var(--text-inverse); }
+
+/* ── Icon buttons (theme, bell) ─────────────────── */
+.topbar-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  position: relative;
+}
+
+.topbar-icon-btn:hover { background: var(--bg-surface-2); color: var(--text-primary); }
+.topbar-icon-btn svg { width: 18px; height: 18px; }
+
+/* Bell dot indicator */
+.topbar-bell-dot {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-danger);
+  border: 1.5px solid var(--bg-surface);
+}
+
+/* Avatar */
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2px solid var(--brand-primary);
+  transition: opacity 0.15s;
+}
+
+.topbar-avatar:hover { opacity: 0.85; }
+
 [data-theme='dark'] .topbar {
   background: var(--bg-surface) !important;
   border-color: var(--border-default) !important;
 }
+
+[data-theme='dark'] .topbar-search { background: var(--bg-surface-2); }
+[data-theme='dark'] .topbar-lang-pills { background: var(--bg-surface-2); border-color: var(--border-default); }
+[data-theme='dark'] .topbar-lang-pill.active { background: var(--brand-primary); color: var(--text-on-brand); }
 
 
 /* =====================================================
@@ -603,6 +785,7 @@
   flex: 1;
   min-width: 0;
   transition: width 0.26s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
   /* Page fade-in */
   animation: ns-fade-in 150ms ease both;
 }

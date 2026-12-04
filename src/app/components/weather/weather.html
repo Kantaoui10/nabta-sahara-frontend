@@ -236,6 +236,71 @@
 
       </section>
 
+      <!-- 24h Temperature Chart (Figma v3.0) -->
+      <section class="section-card temp-chart-section">
+        <div class="section-heading">
+          <div>
+            <h2>{{ "WEATHER_PAGE.CHART.TITLE" | translate }}</h2>
+            <p>{{ "WEATHER_PAGE.CHART.DESCRIPTION" | translate }}</p>
+          </div>
+          <span class="chart-unit-badge" dir="ltr">°C</span>
+        </div>
+
+        <div class="temp-chart-wrap" aria-label="Temperature 24h chart">
+          <svg
+            class="temp-chart-svg"
+            viewBox="0 0 580 100"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+          >
+            <!-- Gradient fill -->
+            <defs>
+              <linearGradient id="tempGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--water-primary)" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="var(--water-primary)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Filled area -->
+            <path [attr.d]="tempChartFillPath" fill="url(#tempGradient)"/>
+            <!-- Line -->
+            <polyline
+              [attr.points]="tempChartPoints"
+              fill="none"
+              stroke="var(--water-primary)"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Hour labels -->
+          <div class="temp-chart-labels" aria-hidden="true">
+            @for (pt of hourlyTemperatures; track pt.hour) {
+              @if (pt.label) {
+                <span class="temp-chart-label" dir="ltr">{{ pt.label }}</span>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Min / max legend -->
+        <div class="temp-chart-legend" dir="ltr">
+          <div class="temp-legend-item">
+            <span class="legend-dot dot-min"></span>
+            <span>{{ "WEATHER_PAGE.CHART.MIN" | translate }} {{ weather.forecast[0]?.minTemperatureC }}°C</span>
+          </div>
+          <div class="temp-legend-item">
+            <span class="legend-dot dot-max"></span>
+            <span>{{ "WEATHER_PAGE.CHART.MAX" | translate }} {{ weather.forecast[0]?.maxTemperatureC }}°C</span>
+          </div>
+          <div class="temp-legend-item">
+            <span class="legend-dot dot-current"></span>
+            <span>{{ "WEATHER_PAGE.CHART.CURRENT" | translate }} {{ currentWeather.temperatureC }}°C</span>
+          </div>
+        </div>
+      </section>
+
       <!-- Five-day forecast -->
       <section class="section-card forecast-section">
         <div class="section-heading">

@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, NgZone, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { TranslateService } from "@ngx-translate/core";
 import { PlotStore } from "../../services/plot-store";
 import { WeatherService } from "../../services/weather";
@@ -11,7 +11,7 @@ import { resolveCropCategory } from "../../utils/crop";
 @Component({
   selector: "app-plots-list",
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: "./plots-list.html",
   styleUrl: "./plots-list.css",
 })
@@ -634,5 +634,57 @@ export class PlotsList implements OnInit {
 
   navigateToIrrigation(plot: Plot): void {
     this.router.navigate(['/irrigation'], { queryParams: { plotId: plot.id } });
+  }
+
+  /**
+   * Derive a visual irrigation mode badge from plot metadata.
+   * Returns 'auto' | 'manuel' | 'alerte'
+   */
+  getIrrigationMode(plot: Plot): 'auto' | 'manuel' | 'alerte' {
+    const temp = this.getTemp(plot);
+    const irr = this.getIrrigation(plot).toLowerCase();
+    if (temp > 38) return 'alerte';
+    if (irr === 'drip' || irr === 'goutte' || irr === 'trickle') return 'auto';
+    return 'manuel';
+  }
+
+  getIrrigationModeLabel(plot: Plot): string {
+    const mode = this.getIrrigationMode(plot);
+    if (mode === 'auto') return this.currentLang === 'ar' ? 'تلقائي' : 'Auto';
+    if (mode === 'alerte') return this.currentLang === 'ar' ? 'تنبيه' : this.currentLang === 'en' ? 'Alert' : 'Alerte';
+    return this.currentLang === 'ar' ? 'يدوي' : 'Manuel';
+  }
+
+  /**
+   * Derive estimated water need per day from temperature + area.
+   */
+  getWaterPerDay(plot: Plot): string {
+    const area = this.getArea(plot);
+    const temp = this.getTemp(plot);
+    // Simple estimation: ~4–8 L/m²/day depending on temp
+    const litersPerM2 = 4 + Math.min(4, (temp - 20) * 0.2);
+    const total = area * litersPerM2;
+    if (total >= 1000) return (total / 1000).toFixed(1) + ' m³';
+    return Math.round(total) + ' L';
+  }
+
+  /**
+   * Soil moisture estimate (0–100%) derived from growth stage and soil type.
+   */
+  getSoilMoisture(plot: Plot): number {
+    const soil = String(this.propVal(plot, 'soil') || 'Sandy').toLowerCase();
+    const stage = String(this.propVal(plot, 'growthStage') || '').toLowerCase();
+    let base = 50;
+    if (soil.includes('loam')) base = 65;
+    else if (soil.includes('clay')) base = 72;
+    else if (soil.includes('sandy')) base = 40;
+    if (stage.includes('flower') || stage.includes('grain')) base += 10;
+    // Use plot id as salt for variety
+    const salt = (typeof plot.id === 'number' ? plot.id : 0) % 15;
+    return Math.min(95, Math.max(20, base + salt - 7));
+  }
+
+  get currentLang(): string {
+    return this.translate.currentLang() || 'ar';
   }
 }

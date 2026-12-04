@@ -1128,3 +1128,83 @@
   border-top: 1px solid var(--border-default);
 }
 
+
+/* =====================================================
+   Figma v3.0 — Tab bar
+   ===================================================== */
+.rec-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid var(--border-default);
+  margin-bottom: var(--space-6);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.rec-tab-bar::-webkit-scrollbar { display: none; }
+
+.rec-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.rec-tab:hover { color: var(--text-primary); background: var(--bg-surface-2); }
+
+.rec-tab.active {
+  color: var(--brand-primary);
+  font-weight: 600;
+  background: var(--brand-soft);
+}
+
+.rec-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--brand-primary);
+  border-radius: 2px 2px 0 0;
+}
+
+.rec-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-inset, var(--bg-surface-2));
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rec-tab.active .rec-tab-count {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+/* Priority tab colors */
+.rec-tab-high.active { color: var(--status-danger); }
+.rec-tab-high.active::after { background: var(--status-danger); }
+.rec-tab-mid.active { color: var(--status-warning); }
+.rec-tab-mid.active::after { background: var(--status-warning); }
+.rec-tab-low.active { color: var(--status-success); }
+.rec-tab-low.active::after { background: var(--status-success); }
+
+[data-theme='dark'] .rec-tab.active { background: rgba(82,183,136,0.12); }

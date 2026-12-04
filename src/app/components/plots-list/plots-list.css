@@ -874,3 +874,153 @@
   font-weight: 500;
 }
 
+
+/* =====================================================
+   Figma v3.0 — Topographic SVG, Status Badge, Metrics
+   ===================================================== */
+
+/* Topographic SVG inside card image */
+.plot-topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--brand-primary);
+}
+
+.plot-card-image {
+  position: relative;
+  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-inset) 100%);
+}
+
+/* Status badge (Auto / Manuel / Alerte) */
+.plot-status-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(4px);
+  border: 1px solid transparent;
+  transition: opacity 0.15s;
+}
+
+.plot-status-dot {
+  font-size: 7px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+[data-status='auto'] {
+  background: rgba(46,158,91,0.15);
+  color: var(--status-success);
+  border-color: rgba(46,158,91,0.3);
+}
+
+[data-status='manuel'] {
+  background: rgba(201,133,14,0.15);
+  color: var(--status-warning);
+  border-color: rgba(201,133,14,0.3);
+}
+
+[data-status='alerte'] {
+  background: rgba(214,69,69,0.15);
+  color: var(--status-danger);
+  border-color: rgba(214,69,69,0.3);
+}
+
+/* Progress fill colors */
+.plot-progress-fill.fill-ok     { background: var(--water-primary); }
+.plot-progress-fill.fill-warn   { background: var(--status-warning); }
+.plot-progress-fill.fill-danger { background: var(--status-danger); }
+/* default fill (no class) */
+.plot-progress-fill { background: var(--water-primary); }
+
+/* 3-metric row */
+.plot-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-default);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+  margin: var(--space-3) calc(-1 * var(--space-4));
+}
+
+.plot-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px var(--space-2);
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.plot-metric-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.plot-metric-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Détails button */
+.btn-details {
+  flex: 1;
+  height: 34px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-details:hover {
+  background: var(--bg-inset);
+  color: var(--text-primary);
+}
+
+/* Update plot-card-footer to flex row */
+/* (overrides any previous single-child style) */
+.plot-card-footer {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border-default);
+  align-items: center;
+}
+
+.btn-irrigate {
+  flex: 1;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-irrigate:hover { background: var(--brand-hover); }
+
+/* Dark mode overrides */
+:host-context([data-theme='dark']) .plot-metric { background: var(--bg-surface); }
+:host-context([data-theme='dark']) .plot-topo-svg { color: var(--brand-light, #52B788); }

@@ -96,11 +96,31 @@
   } @else {
     <div class="plots-grid">
       @for (plot of filteredPlots; track plot.id ?? plot.name) {
-        <article class="plot-card">
+        <article class="plot-card" [attr.data-mode]="getIrrigationMode(plot)">
 
-          <!-- Image header with crop illustration -->
+          <!-- Image header with topographic SVG + status badge -->
           <div class="plot-card-image">
-            <div class="plot-card-image-placeholder" aria-hidden="true">🌾</div>
+            <!-- Topographic lines SVG pattern -->
+            <svg class="plot-topo-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient [id]="'topoGrad' + plot.id" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="100" [attr.fill]="'url(#topoGrad' + plot.id + ')'" />
+              <path d="M0 70 Q50 40 100 60 Q150 80 200 50" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <path d="M0 80 Q40 55 90 72 Q140 90 200 65" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.5"/>
+              <path d="M0 55 Q60 30 110 50 Q160 70 200 40" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1.5"/>
+              <path d="M0 42 Q70 20 120 38 Q170 55 200 30" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="1.5"/>
+              <circle cx="100" cy="50" r="22" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1.5"/>
+              <circle cx="100" cy="50" r="12" fill="none" stroke="currentColor" stroke-opacity="0.10" stroke-width="1.5"/>
+            </svg>
+            <!-- Status badge (Auto / Manuel / Alerte) -->
+            <span class="plot-status-badge" [attr.data-status]="getIrrigationMode(plot)">
+              <span class="plot-status-dot" aria-hidden="true">●</span>
+              {{ getIrrigationModeLabel(plot) }}
+            </span>
             <div class="plot-card-image-overlay">
               <span class="crop-badge-icon" aria-hidden="true">🌱</span>
             </div>
@@ -135,35 +155,57 @@
               }
             </div>
 
-            <!-- Water level progress bar -->
+            <!-- Soil moisture progress bar (color-coded) -->
             <div class="plot-progress-wrap">
               <div class="plot-progress-label">
-                <span>{{ t('area') }}</span>
-                <span dir="ltr">{{ formatArea(getArea(plot)) }} m²</span>
+                <span>{{ currentLang === 'ar' ? 'رطوبة التربة' : currentLang === 'en' ? 'Soil moisture' : 'Humidité sol' }}</span>
+                <span dir="ltr">{{ getSoilMoisture(plot) }}%</span>
               </div>
               <div class="plot-progress-bar">
                 <div
                   class="plot-progress-fill"
-                  [style.width.%]="(getArea(plot) / 10000) * 100 | number:'1.0-0'"
-                  [attr.aria-valuenow]="getArea(plot)"
+                  [class.fill-ok]="getSoilMoisture(plot) >= 50"
+                  [class.fill-warn]="getSoilMoisture(plot) >= 30 && getSoilMoisture(plot) < 50"
+                  [class.fill-danger]="getSoilMoisture(plot) < 30"
+                  [style.width.%]="getSoilMoisture(plot)"
+                  [attr.aria-valuenow]="getSoilMoisture(plot)"
                   role="progressbar"
                 ></div>
               </div>
             </div>
           </div>
 
-          <div class="plot-card-footer">
-            <div class="metric-item">
-              <span class="metric-label">{{ t('temperature') }}</span>
-              <strong class="metric-val" dir="ltr">{{ getTemp(plot) }} °C</strong>
+          <!-- 3-metric row -->
+          <div class="plot-metrics-row">
+            <div class="plot-metric">
+              <span class="plot-metric-label">{{ currentLang === 'ar' ? 'رطوبة' : 'Humidité' }}</span>
+              <strong class="plot-metric-val" dir="ltr">{{ getSoilMoisture(plot) }}%</strong>
             </div>
+            <div class="plot-metric">
+              <span class="plot-metric-label">{{ currentLang === 'ar' ? 'ماء/يوم' : 'Eau/jour' }}</span>
+              <strong class="plot-metric-val" dir="ltr">{{ getWaterPerDay(plot) }}</strong>
+            </div>
+            <div class="plot-metric">
+              <span class="plot-metric-label">{{ currentLang === 'ar' ? 'حرارة' : 'Temp' }}</span>
+              <strong class="plot-metric-val" dir="ltr">{{ getTemp(plot) }}°C</strong>
+            </div>
+          </div>
+
+          <div class="plot-card-footer">
+            <button
+              type="button"
+              class="btn-details"
+              [routerLink]="['/plots', plot.id]"
+            >
+              {{ currentLang === 'ar' ? 'تفاصيل' : currentLang === 'en' ? 'Details' : 'Détails' }}
+            </button>
 
             <button
               type="button"
               class="btn-irrigate"
               (click)="navigateToIrrigation(plot)"
             >
-              💧 {{ t('irrigate') || 'Irrigate' }}
+              💧 {{ t('irrigate') || 'Irriguer' }}
             </button>
           </div>
         </article>

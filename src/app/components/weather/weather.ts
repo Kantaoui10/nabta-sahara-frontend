@@ -225,4 +225,61 @@ export class Weather implements OnInit, OnDestroy {
   getAlertType(): WeatherAlertType {
     return this.weather?.alertType ?? "NORMAL";
   }
+
+  /**
+   * Generate synthetic 24-hour temperature curve from current + forecast data.
+   * Returns array of {hour, temp} objects.
+   */
+  get hourlyTemperatures(): { hour: number; temp: number; label: string }[] {
+    if (!this.weather) return [];
+    const base = this.weather.temperatureC;
+    const forecast = this.weather.forecast;
+    const minT = forecast[0]?.minTemperatureC ?? (base - 6);
+    const maxT = forecast[0]?.maxTemperatureC ?? (base + 4);
+    const result: { hour: number; temp: number; label: string }[] = [];
+    for (let h = 0; h < 24; h++) {
+      // Sinusoidal curve: min at ~5h, max at ~14h
+      const phase = (h - 5) / 24 * 2 * Math.PI;
+      const factor = (Math.cos(phase - Math.PI) + 1) / 2;
+      const temp = minT + (maxT - minT) * factor;
+      const label = h % 3 === 0 ? `${String(h).padStart(2,'0')}h` : '';
+      result.push({ hour: h, temp: Math.round(temp * 10) / 10, label });
+    }
+    return result;
+  }
+
+  /**
+   * Build SVG polyline points from hourly data.
+   */
+  get tempChartPoints(): string {
+    const pts = this.hourlyTemperatures;
+    if (!pts.length) return '';
+    const minTemp = Math.min(...pts.map(p => p.temp));
+    const maxTemp = Math.max(...pts.map(p => p.temp));
+    const range = maxTemp - minTemp || 1;
+    const W = 580, H = 100, padX = 10, padY = 12;
+    return pts.map((p, i) => {
+      const x = padX + (i / (pts.length - 1)) * (W - padX * 2);
+      const y = padY + (1 - (p.temp - minTemp) / range) * (H - padY * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
+
+  get tempChartFillPath(): string {
+    const pts = this.hourlyTemperatures;
+    if (!pts.length) return '';
+    const minTemp = Math.min(...pts.map(p => p.temp));
+    const maxTemp = Math.max(...pts.map(p => p.temp));
+    const range = maxTemp - minTemp || 1;
+    const W = 580, H = 100, padX = 10, padY = 12;
+    const coords = pts.map((p, i) => {
+      const x = padX + (i / (pts.length - 1)) * (W - padX * 2);
+      const y = padY + (1 - (p.temp - minTemp) / range) * (H - padY * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    const bottom = H - 1;
+    const firstX = padX;
+    const lastX = (W - padX).toFixed(1);
+    return `M${firstX},${bottom} L${coords.join(' L')} L${lastX},${bottom} Z`;
+  }
 }

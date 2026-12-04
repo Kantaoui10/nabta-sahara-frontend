@@ -16,6 +16,8 @@
   --brand-soft:      #E3F1EA;
   --brand-sand:      #C98B4E;
   --brand-sand-soft: #FBF1E4;
+  --accent-sand:     #C98B4E;   /* Figma: accent/sand */
+  --accent-sand-soft: #FBF1E4;  /* Figma: accent/sand-soft */
 
   /* ── Background surfaces (light) ────────────────── */
   --bg-canvas:    #F6F4EE;   /* Figma: bg/canvas — warm cream */
@@ -29,12 +31,13 @@
   --bg-subtle: var(--bg-surface-2);
 
   /* ── Sidebar ─────────────────────────────────────── */
-  --sidebar-bg:        #0F2318;
-  --sidebar-text:      #B7CBBE;
-  --sidebar-text-high: #FFFFFF;
-  --sidebar-muted:     rgba(255,255,255,0.35);
-  --sidebar-active-bg: #1E4A35;
-  --sidebar-hover-bg:  rgba(255,255,255,0.06);
+  --sidebar-bg:          #0F2318;
+  --sidebar-text:        #B7CBBE;
+  --sidebar-text-high:   #FFFFFF;
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-muted:       rgba(255,255,255,0.35);
+  --sidebar-active-bg:   #1E4A35;
+  --sidebar-hover-bg:    rgba(255,255,255,0.06);
   --sidebar-width:     220px;
   --sidebar-collapsed: 64px;
 
@@ -43,6 +46,8 @@
   --text-secondary: #5B6B61;
   --text-muted:     #8A968E;
   --text-disabled:  #B5C1BB;
+  --text-inverse:   #FFFFFF;
+  --text-on-brand:  #FFFFFF;   /* alias: on brand-primary buttons */
 
   /* ── Borders ─────────────────────────────────────── */
   --border-default: #E6E1D3;
@@ -148,6 +153,8 @@
   --text-secondary: #94B3A0;
   --text-muted:     #6A8C78;
   --text-disabled:  #3D5547;
+  --text-inverse:   #0B1510;
+  --text-on-brand:  #08140E;
 
   /* Borders */
   --border-default: #1E2E26;
@@ -161,6 +168,9 @@
   --brand-soft:      rgba(82,183,136,0.15);
   --brand-sand:      #E0B788;
   --brand-sand-soft: rgba(224,183,136,0.15);
+  --accent-sand:      #E0B788;
+  --accent-sand-soft: rgba(224,183,136,0.15);
+  --sidebar-active-text: #E8F0EA;
 
   /* Water */
   --water-primary: #5AB0F5;

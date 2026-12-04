@@ -321,10 +321,106 @@
     </div>
   </aside>
 
+  <!-- Main area: topbar + page content stacked vertically -->
+  <div class="main-area">
+
+  <!-- Global Topbar (Figma v3.0) -->
+  <header class="topbar" role="banner">
+
+    <!-- Search -->
+    <div class="topbar-search">
+      <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M17 17L21 21"/>
+      </svg>
+      <input
+        type="search"
+        class="topbar-search-input"
+        [placeholder]="currentLang === 'ar' ? 'بحث سريع...' : currentLang === 'fr' ? 'Recherche rapide...' : 'Quick search...'"
+        aria-label="Quick search"
+      />
+      <kbd class="topbar-search-kbd" aria-hidden="true">⌘K</kbd>
+    </div>
+
+    <!-- Right controls -->
+    <div class="topbar-controls">
+
+      <!-- Weather chip -->
+      <div class="topbar-weather-chip" title="Météo actuelle">
+        <svg class="topbar-weather-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="topbar-weather-label" dir="ltr">Es-Smara · 34°</span>
+      </div>
+
+      <!-- Language pills -->
+      <div class="topbar-lang-pills" role="group" [attr.aria-label]="'Language'">
+        <button
+          type="button"
+          class="topbar-lang-pill"
+          [class.active]="currentLang === 'fr'"
+          (click)="changeLanguage('fr')"
+        >FR</button>
+        <button
+          type="button"
+          class="topbar-lang-pill"
+          [class.active]="currentLang === 'ar'"
+          (click)="changeLanguage('ar')"
+        >AR</button>
+        <button
+          type="button"
+          class="topbar-lang-pill"
+          [class.active]="currentLang === 'en'"
+          (click)="changeLanguage('en')"
+        >EN</button>
+      </div>
+
+      <!-- Dark mode toggle -->
+      <button
+        type="button"
+        class="topbar-icon-btn topbar-theme-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="(isDarkMode ? 'THEME.LIGHT' : 'THEME.DARK') | translate"
+        [title]="(isDarkMode ? 'THEME.LIGHT' : 'THEME.DARK') | translate"
+      >
+        @if (isDarkMode) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/>
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Notifications bell -->
+      <button type="button" class="topbar-icon-btn topbar-bell-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="topbar-bell-dot" aria-hidden="true"></span>
+      </button>
+
+      <!-- User avatar -->
+      @if (currentUser) {
+        <div class="topbar-avatar" [title]="currentUser.fullName">
+          {{ currentUser.fullName?.charAt(0)?.toUpperCase() }}
+        </div>
+      }
+
+    </div>
+  </header>
+
   <!-- Page Content -->
   <main class="main-content">
     <router-outlet></router-outlet>
   </main>
+
+  </div><!-- /.main-area -->
 @if (!isAuthPage) { <app-chatbot></app-chatbot> }
 </div>
 }

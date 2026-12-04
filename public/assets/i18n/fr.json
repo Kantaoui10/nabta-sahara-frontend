@@ -323,6 +323,13 @@
       "WINDY": "Venteux",
       "RAINY": "Pluvieux"
     },
+    "CHART": {
+      "TITLE": "Température sur 24 heures",
+      "DESCRIPTION": "Courbe de température prévisionnelle pour les 24 prochaines heures",
+      "MIN": "Min",
+      "MAX": "Max",
+      "CURRENT": "Actuel"
+    },
     "FORECAST": {
       "TITLE": "Prévisions des prochains jours",
       "DESCRIPTION": "Prévisions météorologiques pour les cinq prochains jours"
@@ -379,6 +386,10 @@
       "WIND": "Alerte vent",
       "RAIN": "Probabilité de pluie",
       "CROP": "Besoins de la culture"
+    },
+    "TABS": {
+      "ALL": "Toutes",
+      "HISTORY": "Historique"
     },
     "PRIORITIES": {
       "HIGH": "Élevée",

@@ -323,6 +323,13 @@
       "WINDY": "Windy",
       "RAINY": "Rainy"
     },
+    "CHART": {
+      "TITLE": "24-hour Temperature",
+      "DESCRIPTION": "Temperature forecast curve for the next 24 hours",
+      "MIN": "Min",
+      "MAX": "Max",
+      "CURRENT": "Current"
+    },
     "FORECAST": {
       "TITLE": "Upcoming Forecast",
       "DESCRIPTION": "Weather forecast for the next five days"
@@ -379,6 +386,10 @@
       "WIND": "Wind alert",
       "RAIN": "Rain probability",
       "CROP": "Crop requirements"
+    },
+    "TABS": {
+      "ALL": "All",
+      "HISTORY": "History"
     },
     "PRIORITIES": {
       "HIGH": "High",
