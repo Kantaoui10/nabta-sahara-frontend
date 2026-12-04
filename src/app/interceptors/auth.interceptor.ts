@@ -24,9 +24,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const raw = localStorage.getItem(AUTH_STORAGE_KEY);
     if (raw) {
       const user = JSON.parse(raw);
-      if (user?.id != null && !headers.has("X-User-Id")) {
-        headers = headers.set("X-User-Id", String(user.id));
-      }
       if (user?.token && !headers.has("Authorization")) {
         headers = headers.set("Authorization", `Bearer ${user.token}`);
       }
