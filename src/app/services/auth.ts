@@ -1,23 +1,32 @@
 import { Injectable, inject, signal, computed } from "@angular/core";
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
-import { Observable, of, catchError, map, timeout } from "rxjs";
+import { Observable, Subject, of, catchError, map, timeout } from "rxjs";
 import { AuthUser, LoginPayload, RegisterPayload } from "../models/auth.model";
 
 const STORAGE_KEY = "nabta_sahara_auth_user";
-const PROFILE_OVERRIDES_KEY = "nabta_sahara_profile_overrides";
 
-interface ProfileOverride {
-  fullName?: string;
-  farmName?: string;
-}
+// Legacy key from when the profile lived only in the browser.
+// The server is now the source of truth, so the key is removed on startup.
+const LEGACY_PROFILE_OVERRIDES_KEY = "nabta_sahara_profile_overrides";
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
   private http = inject(HttpClient);
   private currentUserSignal = signal<AuthUser | null>(this.readStoredUser());
+  private readonly sessionChangedSubject = new Subject<void>();
 
   readonly currentUser = this.currentUserSignal.asReadonly();
   readonly isAuthenticated = computed(() => !!this.currentUserSignal());
+
+  /**
+   * Emits whenever the active user changes: logout, expired session,
+   * or login as a different user. Every per-user cache must reset on it.
+   */
+  readonly sessionChanged$ = this.sessionChangedSubject.asObservable();
+
+  constructor() {
+    try { localStorage.removeItem(LEGACY_PROFILE_OVERRIDES_KEY); } catch {}
+  }
 
   login(payload: LoginPayload): Observable<{ ok: boolean; status?: number }> {
     const email = payload.email.trim().toLowerCase();
@@ -27,7 +36,7 @@ export class AuthService {
     return this.http.post<AuthUser>("/api/auth/login", { email, password }).pipe(
       timeout(8000),
       map((res) => {
-        const baseUser: AuthUser = {
+        const user: AuthUser = {
           id: res.id,
           fullName: res.fullName || email.split("@")[0] || "Farmer",
           email: res.email || email,
@@ -35,7 +44,7 @@ export class AuthService {
           role: res.role || "FARMER",
           token: res.token,
         };
-        this.persistUser(this.applyOverride(baseUser));
+        this.persistUser(user);
         return { ok: true, status: 200 };
       }),
       catchError((err: HttpErrorResponse) => of({ ok: false, status: err.status ?? 0 })),
@@ -56,19 +65,18 @@ export class AuthService {
     );
   }
 
+  /**
+   * Updates the locally cached user after the server has confirmed a profile change.
+   * Does not call the server itself.
+   */
   updateProfile(changes: { fullName: string; farmName?: string }): AuthUser | null {
     const current = this.currentUserSignal();
     if (!current) return null;
 
-    const nextFullName = changes.fullName.trim() || current.fullName;
-    const nextFarmName = (changes.farmName ?? current.farmName ?? "").trim();
-
-    this.saveOverride(current.email, { fullName: nextFullName, farmName: nextFarmName });
-
     const updatedUser: AuthUser = {
       ...current,
-      fullName: nextFullName,
-      farmName: nextFarmName,
+      fullName: changes.fullName.trim() || current.fullName,
+      farmName: (changes.farmName ?? current.farmName ?? "").trim(),
     };
 
     this.persistUser(updatedUser);
@@ -113,13 +121,26 @@ export class AuthService {
    * Used by the HTTP interceptor on 401 and after a password reset.
    */
   clearSession(): void {
+    const hadUser = this.currentUserSignal() !== null;
+
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     this.currentUserSignal.set(null);
+
+    if (hadUser) {
+      this.sessionChangedSubject.next();
+    }
   }
 
   private persistUser(user: AuthUser): void {
+    const previousUserId = this.currentUserSignal()?.id;
+
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(user)); } catch {}
     this.currentUserSignal.set(user);
+
+    // A profile edit keeps the same id and must not wipe the caches.
+    if (previousUserId !== user.id) {
+      this.sessionChangedSubject.next();
+    }
   }
 
   private readStoredUser(): AuthUser | null {
@@ -128,42 +149,9 @@ export class AuthService {
       if (!raw) return null;
       const parsed = JSON.parse(raw) as AuthUser;
       if (!parsed || !parsed.email) return null;
-      return this.applyOverride(parsed);
+      return parsed;
     } catch {
       return null;
     }
-  }
-
-  private readOverrides(): Record<string, ProfileOverride> {
-    try {
-      const raw = localStorage.getItem(PROFILE_OVERRIDES_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch {
-      return {};
-    }
-  }
-
-  private saveOverride(email: string, data: ProfileOverride): void {
-    if (!email) return;
-    try {
-      const all = this.readOverrides();
-      const key = email.trim().toLowerCase();
-      all[key] = { ...(all[key] || {}), ...data };
-      localStorage.setItem(PROFILE_OVERRIDES_KEY, JSON.stringify(all));
-    } catch {}
-  }
-
-  private applyOverride(user: AuthUser): AuthUser {
-    const all = this.readOverrides();
-    const key = (user.email || "").trim().toLowerCase();
-    const ov = all[key];
-    if (!ov) return user;
-    return {
-      ...user,
-      fullName: ov.fullName?.trim() || user.fullName,
-      farmName: ov.farmName !== undefined ? ov.farmName.trim() : user.farmName,
-    };
   }
 }

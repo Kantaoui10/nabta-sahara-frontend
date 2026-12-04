@@ -1,5 +1,4 @@
-
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { BehaviorSubject, Observable, tap } from "rxjs";
 
@@ -7,6 +6,8 @@ import {
   CreateIrrigationRecord,
   IrrigationRecord,
 } from "../models/irrigation-record.model";
+
+import { AuthService } from "./auth";
 
 export interface IrrigationUsageSummary {
   totalWaterLiters: number;
@@ -29,17 +30,34 @@ export interface PlotIrrigationStatistics extends IrrigationUsageSummary {
 export class IrrigationRecordService {
   private readonly apiUrl = "/api/irrigation-records";
 
+  private readonly authService = inject(AuthService);
+
   private readonly recordsSubject = new BehaviorSubject<IrrigationRecord[]>([]);
 
   readonly records$ = this.recordsSubject.asObservable();
 
-  constructor(private readonly http: HttpClient) {}
+  // Incremented on every reset; responses from an older session are ignored.
+  private sessionEpoch = 0;
+
+  constructor(private readonly http: HttpClient) {
+    this.authService.sessionChanged$.subscribe(() => this.reset());
+  }
+
+  // تفريغ السجلات المحفوظة في الذاكرة (يُستدعى تلقائياً عند تغيّر المستخدم)
+  reset(): void {
+    this.sessionEpoch++;
+    this.recordsSubject.next([]);
+  }
 
   // تحميل جميع سجلات الري من قاعدة البيانات
   loadRecords(): Observable<IrrigationRecord[]> {
+    const epoch = this.sessionEpoch;
+
     return this.http.get<IrrigationRecord[]>(this.apiUrl).pipe(
       tap((records) => {
-        this.recordsSubject.next(records);
+        if (epoch === this.sessionEpoch) {
+          this.recordsSubject.next(records);
+        }
       }),
     );
   }
@@ -68,8 +86,12 @@ export class IrrigationRecordService {
 
   // إضافة سجل ري جديد
   addRecord(data: CreateIrrigationRecord): Observable<IrrigationRecord> {
+    const epoch = this.sessionEpoch;
+
     return this.http.post<IrrigationRecord>(this.apiUrl, data).pipe(
       tap((newRecord) => {
+        if (epoch !== this.sessionEpoch) return;
+
         this.recordsSubject.next([
           newRecord,
           ...this.recordsSubject.value.filter(
@@ -82,8 +104,12 @@ export class IrrigationRecordService {
 
   // حذف سجل ري
   deleteRecord(recordId: number): Observable<void> {
+    const epoch = this.sessionEpoch;
+
     return this.http.delete<void>(`${this.apiUrl}/${recordId}`).pipe(
       tap(() => {
+        if (epoch !== this.sessionEpoch) return;
+
         const updatedRecords = this.recordsSubject.value.filter(
           (record) => record.id !== recordId,
         );

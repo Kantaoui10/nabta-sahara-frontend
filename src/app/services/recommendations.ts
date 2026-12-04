@@ -1,4 +1,3 @@
-
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import {
@@ -21,6 +20,7 @@ import { WeatherData } from "../models/weather.model";
 
 import { PlotStore } from "./plot-store";
 import { WeatherService } from "./weather";
+import { AuthService } from "./auth";
 
 type CropCategory = "WHEAT" | "DATE_PALM" | "TOMATO" | "UNKNOWN";
 
@@ -56,6 +56,11 @@ interface RecommendationApiResponse
   id: number;
 }
 
+interface CachedWeather {
+  data: WeatherData;
+  fetchedAt: number;
+}
+
 @Injectable({
   providedIn: "root",
 })
@@ -63,11 +68,15 @@ export class RecommendationsService {
   private readonly http = inject(HttpClient);
   private readonly plotStore = inject(PlotStore);
   private readonly weatherService = inject(WeatherService);
+  private readonly authService = inject(AuthService);
 
   private readonly apiUrl =
     "/api/recommendations";
 
-  private readonly weatherCache = new Map<string, WeatherData>();
+  // Weather older than this is refreshed in the background (the old value is used meanwhile).
+  private readonly WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+
+  private readonly weatherCache = new Map<string, CachedWeather>();
   private readonly pendingWeather = new Set<string>();
 
   readonly changes$ = new Subject<void>();
@@ -81,6 +90,9 @@ export class RecommendationsService {
   private savedRecommendationsLoaded = false;
 
   private savedRecommendationsRequest?: Observable<Recommendation[]>;
+
+  // Incremented on every reset; responses from an older session are ignored.
+  private sessionEpoch = 0;
 
   private readonly WIND_THRESHOLD = 30;
   private readonly RAIN_THRESHOLD = 60;
@@ -117,6 +129,24 @@ export class RecommendationsService {
     "DATE_PALM_FRUIT_DEVELOPMENT",
   ]);
 
+  constructor() {
+    this.authService.sessionChanged$.subscribe(() => this.reset());
+  }
+
+  /**
+   * تفريغ كل البيانات الخاصة بالمستخدم (يُستدعى تلقائياً عند تغيّر المستخدم).
+   */
+  reset(): void {
+    this.sessionEpoch++;
+
+    this.savedRecommendationsSubject.next([]);
+    this.savedRecommendationsLoaded = false;
+    this.savedRecommendationsRequest = undefined;
+
+    this.weatherCache.clear();
+    this.pendingWeather.clear();
+  }
+
   /**
    * تحميل جميع التوصيات المحفوظة من قاعدة البيانات.
    * يتم تنفيذ طلب واحد فقط ما دامت البيانات محملة أو قيد التحميل.
@@ -130,7 +160,9 @@ export class RecommendationsService {
       return this.savedRecommendationsRequest;
     }
 
-    this.savedRecommendationsRequest = this.http
+    const epoch = this.sessionEpoch;
+
+    const request$ = this.http
       .get<RecommendationApiResponse[]>(this.apiUrl)
       .pipe(
         map((items) =>
@@ -140,6 +172,10 @@ export class RecommendationsService {
           }))
         ),
         tap((recommendations) => {
+          if (epoch !== this.sessionEpoch) {
+            return;
+          }
+
           // دمج نتائج GET مع القائمة الحالية لتجنب فقدان
           // التوصيات التي وصلت عبر المزامنة أثناء التحميل.
           this.mergeSavedRecommendations(recommendations);
@@ -147,12 +183,16 @@ export class RecommendationsService {
           this.savedRecommendationsLoaded = true;
         }),
         finalize(() => {
-          this.savedRecommendationsRequest = undefined;
+          if (this.savedRecommendationsRequest === request$) {
+            this.savedRecommendationsRequest = undefined;
+          }
         }),
         shareReplay(1)
       );
 
-    return this.savedRecommendationsRequest;
+    this.savedRecommendationsRequest = request$;
+
+    return request$;
   }
 
   /**
@@ -227,9 +267,10 @@ export class RecommendationsService {
         continue;
       }
 
-      const weather = this.weatherCache.get(cityId);
+      const cached = this.weatherCache.get(cityId);
 
-      if (!weather) {
+      // Missing or stale: (re)load in the background; stale data is still used meanwhile.
+      if (!cached || this.isWeatherStale(cached)) {
         this.loadWeather(cityId);
       }
 
@@ -237,7 +278,7 @@ export class RecommendationsService {
         ...this.createRecommendationsForPlot(
           plot,
           cityId,
-          weather
+          cached?.data
         )
       );
     }
@@ -251,6 +292,8 @@ export class RecommendationsService {
   synchronizeRecommendations(
     recommendations: Recommendation[]
   ): Observable<Recommendation[]> {
+    const epoch = this.sessionEpoch;
+
     const requests: RecommendationSyncRequest[] =
       recommendations.map((recommendation) => ({
         plotId: recommendation.plotId,
@@ -285,7 +328,9 @@ export class RecommendationsService {
           }))
         ),
         tap((savedRecommendations) => {
-          this.mergeSavedRecommendations(savedRecommendations);
+          if (epoch === this.sessionEpoch) {
+            this.mergeSavedRecommendations(savedRecommendations);
+          }
         })
       );
   }
@@ -297,6 +342,8 @@ export class RecommendationsService {
     recommendationId: string,
     status: RecommendationStatus
   ): Observable<Recommendation> {
+    const epoch = this.sessionEpoch;
+
     return this.http
       .patch<RecommendationApiResponse>(
         `${this.apiUrl}/${recommendationId}/status`,
@@ -308,7 +355,9 @@ export class RecommendationsService {
           id: String(item.id),
         })),
         tap((updatedRecommendation) => {
-          this.mergeSavedRecommendations([updatedRecommendation]);
+          if (epoch === this.sessionEpoch) {
+            this.mergeSavedRecommendations([updatedRecommendation]);
+          }
         })
       );
   }
@@ -524,13 +573,19 @@ export class RecommendationsService {
     return `${plotId}:${type}:${date}`;
   }
 
+  private isWeatherStale(entry: CachedWeather): boolean {
+    return Date.now() - entry.fetchedAt > this.WEATHER_CACHE_TTL_MS;
+  }
+
   /**
    * تحميل بيانات الطقس وتخزينها مؤقتاً.
    */
   private loadWeather(cityId: string): void {
+    const cached = this.weatherCache.get(cityId);
+
     if (
-      this.weatherCache.has(cityId) ||
-      this.pendingWeather.has(cityId)
+      this.pendingWeather.has(cityId) ||
+      (cached && !this.isWeatherStale(cached))
     ) {
       return;
     }
@@ -539,7 +594,10 @@ export class RecommendationsService {
 
     this.weatherService.getWeather(cityId).subscribe({
       next: (weather) => {
-        this.weatherCache.set(cityId, weather);
+        this.weatherCache.set(cityId, {
+          data: weather,
+          fetchedAt: Date.now(),
+        });
         this.pendingWeather.delete(cityId);
 
         this.changes$.next();

@@ -6,6 +6,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { Subscription } from "rxjs";
 import { AuthService } from "../../services/auth";
 import { PlotStore } from "../../services/plot-store";
+import { AuthUser } from "../../models/auth.model";
 
 @Component({
   selector: "app-profile",
@@ -96,19 +97,8 @@ export class Profile implements OnInit, OnDestroy {
     this.subs.unsubscribe();
   }
 
-  private getStoredUser(): any {
-    let user: any = this.authService.currentUser();
-    if (!user) {
-      try {
-        const raw = localStorage.getItem("nabta_sahara_auth_user");
-        if (raw) user = JSON.parse(raw);
-      } catch {}
-    }
-    return user;
-  }
-
   private loadUserFields(): void {
-    const user = this.getStoredUser();
+    const user: AuthUser | null = this.authService.currentUser();
     this.fullName = user?.fullName || (user?.email ? user.email.split("@")[0] : "") || "";
     this.farmName = user?.farmName || "";
     this.email = user?.email || "";
@@ -134,12 +124,8 @@ export class Profile implements OnInit, OnDestroy {
       return;
     }
 
-    const current = this.getStoredUser() || {};
-    const token =
-      current?.token ||
-      current?.accessToken ||
-      localStorage.getItem("nabta_sahara_token") ||
-      "";
+    const current = this.authService.currentUser();
+    const token = current?.token || "";
 
     let headers = new HttpHeaders({ "Content-Type": "application/json" });
     if (token) {
@@ -155,29 +141,17 @@ export class Profile implements OnInit, OnDestroy {
     this.cdr.detectChanges();
 
     this.http
-      .put<any>(this.apiUrl, { fullName: cleanName, farmName: cleanFarm }, { headers })
+      .put<Partial<AuthUser>>(this.apiUrl, { fullName: cleanName, farmName: cleanFarm }, { headers })
       .subscribe({
         next: (res) => {
-          const merged = {
-            ...current,
-            ...res,
+          // The server has saved the change; mirror it in the local session.
+          const updated = this.authService.updateProfile({
             fullName: res?.fullName ?? cleanName,
             farmName: res?.farmName ?? cleanFarm,
-            token: res?.token || token || current?.token,
-          };
-          try {
-            localStorage.setItem("nabta_sahara_auth_user", JSON.stringify(merged));
-          } catch {}
-          if (typeof (this.authService as any).setCurrentUser === "function") {
-            (this.authService as any).setCurrentUser(merged);
-          } else if (typeof (this.authService as any).updateProfile === "function") {
-            (this.authService as any).updateProfile({
-              fullName: merged.fullName,
-              farmName: merged.farmName,
-            });
-          }
-          this.fullName = merged.fullName;
-          this.farmName = merged.farmName;
+          });
+
+          this.fullName = updated?.fullName ?? cleanName;
+          this.farmName = updated?.farmName ?? cleanFarm;
           this.initialFullName = this.fullName;
           this.initialFarmName = this.farmName;
           this.isSaving = false;

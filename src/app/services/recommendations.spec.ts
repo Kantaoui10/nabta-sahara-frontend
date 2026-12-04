@@ -37,7 +37,7 @@ describe("RecommendationsService", () => {
   let weather: WeatherData;
   let httpTestingController: HttpTestingController;
 
-  const apiUrl = "http://localhost:8080/api/recommendations";
+  const apiUrl = "/api/recommendations";
 
   const plot: Plot = {
     id: 1,
