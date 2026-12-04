@@ -9,7 +9,7 @@
 
 .recommendations-page {
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   animation: ns-fade-in 150ms ease both;
   padding: 28px 32px 80px;
@@ -65,8 +65,8 @@
 .summary-card {
   min-width: 0;
   padding: 18px 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -88,7 +88,7 @@
   height: 20px;
 }
 
-.plots-icon   { background: var(--brand-pale); color: var(--brand-primary); }
+.plots-icon   { background: var(--brand-soft); color: var(--brand-primary); }
 .pending-icon { background: #FFFBEB; color: #D97706; }
 .high-icon    { background: #FEF2F2; color: #DC2626; }
 .applied-icon { background: #F0FDF4; color: #16A34A; }
@@ -120,8 +120,8 @@
 .filter-section {
   min-width: 0;
   padding: 20px 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -154,9 +154,9 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 9px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 12px;
@@ -201,9 +201,9 @@
   appearance: none;
   height: 38px;
   padding: 0 32px 0 12px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 9px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 12.5px;
@@ -246,8 +246,8 @@
    ===================================================== */
 .recommendation-card {
   min-width: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -273,7 +273,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .type-label {
@@ -302,7 +302,7 @@
 .icon-sun         { background: #FFFBEB; color: #D97706; }
 .icon-wind        { background: #F5F3FF; color: #7C3AED; }
 .icon-cloud-rain  { background: #EFF6FF; color: #3B82F6; }
-.icon-leaf        { background: var(--brand-pale); color: var(--brand-primary); }
+.icon-leaf        { background: var(--brand-soft); color: var(--brand-primary); }
 
 /* Priority badge */
 .priority-badge {
@@ -315,12 +315,12 @@
 
 .priority-high   { background: #FEE2E2; color: #991B1B; }
 .priority-medium { background: #FEF3C7; color: #92400E; }
-.priority-low    { background: var(--brand-pale); color: var(--brand-primary); }
+.priority-low    { background: var(--brand-soft); color: var(--brand-primary); }
 
 /* Content */
 .recommendation-content {
   padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .recommendation-content h3 {
@@ -345,8 +345,8 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--border-soft);
-  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-surface-2);
 }
 
 .plot-name {
@@ -376,7 +376,7 @@
 .plot-information > span::before {
   content: '·';
   margin-inline-end: 8px;
-  color: var(--border-soft);
+  color: var(--border-default);
 }
 
 /* Weather Data */
@@ -385,7 +385,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .weather-data > div {
@@ -410,7 +410,7 @@
 /* Suggested Action */
 .suggested-action {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-default);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -494,9 +494,9 @@
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 8px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 12px;
@@ -517,7 +517,7 @@
   padding: 7px 12px;
   border: 1.5px solid rgba(45,106,79,0.25);
   border-radius: 8px;
-  background: var(--brand-pale);
+  background: var(--brand-soft);
   color: var(--brand-primary);
   font-family: inherit;
   font-size: 12px;
@@ -536,9 +536,9 @@
   align-items: center;
   gap: 5px;
   padding: 7px 12px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 8px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 12px;
@@ -564,8 +564,8 @@
    Irrigation History
    ===================================================== */
 .irrigation-history {
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-default);
+  background: var(--bg-surface-2);
 }
 
 .irrigation-history-toggle {
@@ -599,7 +599,7 @@
 .irrigation-history-toggle-content svg {
   width: 16px;
   height: 16px;
-  color: var(--brand-accent);
+  color: var(--brand-primary);
   flex-shrink: 0;
 }
 
@@ -672,9 +672,9 @@
 
 .irrigation-record-item {
   padding: 10px 12px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-default);
   border-radius: 9px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -729,8 +729,8 @@
   align-items: center;
   gap: 14px;
   padding: 56px 32px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   text-align: center;
@@ -799,7 +799,7 @@
    ===================================================== */
 :host-context([data-theme='dark']) .filter-field select {
   background-color: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -885,4 +885,102 @@
   .recommendations-page { animation: none; }
   .history-chevron { transition: none; }
   .recommendation-card { transition: none; }
+}
+
+/* =====================================================
+   Figma v3 — Master-Detail Layout
+   ===================================================== */
+.recommendations-master-detail {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-6);
+  min-height: 500px;
+}
+
+.recommendations-list-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.recommendations-detail-panel {
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  min-height: 400px;
+}
+
+.detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 200px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.detail-empty-icon {
+  font-size: 36px;
+  opacity: 0.4;
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.detail-title {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: var(--lh-h3);
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-row-label {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.detail-row-value {
+  font-size: var(--text-body);
+  color: var(--text-primary);
+  line-height: var(--lh-body);
+}
+
+@media (max-width: 1024px) {
+  .recommendations-master-detail {
+    grid-template-columns: 1fr;
+  }
+  .recommendations-detail-panel {
+    position: static;
+  }
 }

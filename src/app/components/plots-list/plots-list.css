@@ -9,7 +9,7 @@
 
 .plots-page {
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   animation: ns-fade-in 150ms ease both;
 }
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 7px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 11px 18px;
   background: var(--brand-primary);
   color: #fff;
@@ -92,8 +92,8 @@
 .stat-card {
   min-width: 0;
   padding: 18px 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -174,9 +174,9 @@
   width: 100%;
   height: 40px;
   padding-inline: 36px 14px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 13px;
@@ -203,9 +203,9 @@
   appearance: none;
   height: 40px;
   padding: 0 32px 0 12px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 13px;
@@ -284,8 +284,8 @@
 
 .plot-card {
   min-width: 0;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -315,7 +315,7 @@
   place-items: center;
   font-size: 24px;
   border-radius: 13px;
-  background: var(--brand-pale);
+  background: var(--brand-soft);
 }
 
 .btn-delete-plot {
@@ -378,7 +378,7 @@
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--brand-pale);
+  background: var(--brand-soft);
   color: var(--brand-primary);
   font-size: 11.5px;
   font-weight: 600;
@@ -399,7 +399,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--border-default);
 }
 
 .metric-item {
@@ -448,9 +448,9 @@
   max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
   box-shadow: 0 20px 60px rgba(10,25,16,0.3);
   overscroll-behavior: contain;
 }
@@ -498,7 +498,7 @@
 }
 
 .modal-close:hover {
-  background: var(--border-soft);
+  background: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -525,9 +525,9 @@
 .form-field select {
   height: 42px;
   padding: 0 14px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 13px;
@@ -598,7 +598,7 @@
   gap: 6px;
   padding: 10px 20px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--brand-primary);
   color: #fff;
   font-family: inherit;
@@ -625,9 +625,9 @@
   align-items: center;
   gap: 6px;
   padding: 10px 18px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 13px;
@@ -652,7 +652,7 @@
   align-items: center;
   padding: 10px 20px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: #DC2626;
   color: #fff;
   font-family: inherit;
@@ -680,7 +680,7 @@
 :host-context([data-theme='dark']) .select-wrap select,
 :host-context([data-theme='dark']) .filter-select {
   background: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -747,4 +747,95 @@
   .plots-page { animation: none; }
   .plot-card { transition: none; }
   .modal-backdrop { animation: none; }
+}
+
+/* =====================================================
+   Figma v3 — Plot Card: field-map image at top
+   ===================================================== */
+.plot-card-image {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--bg-inset);
+  flex-shrink: 0;
+}
+
+.plot-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plot-card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  opacity: 0.35;
+  background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-inset) 100%);
+}
+
+/* =====================================================
+   Figma v3 — Moisture / status progress bar
+   ===================================================== */
+.plot-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-inset);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: var(--space-2);
+}
+
+.plot-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.plot-progress-fill.level-high   { background: var(--status-success); }
+.plot-progress-fill.level-medium { background: var(--status-warning); }
+.plot-progress-fill.level-low    { background: var(--status-danger);  }
+.plot-progress-fill.level-water  { background: var(--water-primary);  }
+
+/* =====================================================
+   Figma v3 — Irriguer (irrigate) button on card
+   ===================================================== */
+.btn-irrigate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--water-primary, #1E88E5);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-irrigate:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-irrigate:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-irrigate svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
 }

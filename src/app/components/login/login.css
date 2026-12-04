@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   direction: ltr;
-  background: var(--bg-page, #F4F7F5);
+  background: var(--bg-canvas);
 }
 
 /* =====================================================
@@ -130,7 +130,7 @@
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  background: var(--bg-page, #F4F7F5);
+  background: var(--bg-canvas);
 }
 
 /* =====================================================
@@ -156,8 +156,8 @@
 .theme-pill {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border-soft, #DEE9E0);
-  background: var(--bg-card, #fff);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
   color: var(--text-secondary, #4A6355);
   font-size: 11.5px;
   font-weight: 600;
@@ -183,8 +183,8 @@
 .auth-box {
   width: 100%;
   max-width: 420px;
-  background: var(--bg-card, #fff);
-  border: 1px solid var(--border-soft, #DEE9E0);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: 20px;
   padding: 36px 32px;
   box-shadow: 0 4px 24px rgba(15,35,24,0.08), 0 1px 4px rgba(15,35,24,0.04);
@@ -264,8 +264,8 @@
   height: 44px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1.5px solid var(--border-soft, #DEE9E0);
-  background: var(--bg-card, #fff);
+  border: 1.5px solid var(--border-default);
+  background: var(--bg-surface);
   color: var(--text-primary, #0F1F17);
   font-size: 13.5px;
   font-family: inherit;
@@ -372,7 +372,7 @@
 }
 
 .forgot-btn:hover {
-  color: var(--brand-accent, #40916C);
+  color: var(--brand-primary);
   text-decoration: underline;
 }
 
@@ -427,8 +427,8 @@
   height: 42px;
   padding: 0 12px;
   border-radius: 9px;
-  border: 1.5px solid var(--border-soft, #DEE9E0);
-  background: var(--bg-card, #fff);
+  border: 1.5px solid var(--border-default);
+  background: var(--bg-surface);
   color: var(--text-primary, #0F1F17);
   font-size: 13px;
   font-family: inherit;
@@ -489,7 +489,7 @@
 }
 
 .auth-switch a:hover {
-  color: var(--brand-accent, #40916C);
+  color: var(--brand-primary);
   text-decoration: underline;
 }
 
@@ -513,14 +513,14 @@
    Dark Mode
    ===================================================== */
 :host-context([data-theme='dark']) .auth-box {
-  background: var(--bg-card);
-  border-color: var(--border-soft);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
 }
 
 :host-context([data-theme='dark']) .form-group input,
 :host-context([data-theme='dark']) .forgot-input {
   background: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -534,13 +534,13 @@
 }
 
 :host-context([data-theme='dark']) .password-toggle:hover {
-  background: var(--bg-subtle);
+  background: var(--bg-surface-2);
 }
 
 :host-context([data-theme='dark']) .lang-pill,
 :host-context([data-theme='dark']) .theme-pill {
-  background: var(--bg-card);
-  border-color: var(--border-soft);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
   color: var(--text-secondary);
 }
 

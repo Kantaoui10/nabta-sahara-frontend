@@ -9,7 +9,7 @@
 
 .weather-page {
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   animation: ns-fade-in 150ms ease both;
   padding: 28px 32px 80px;
@@ -61,8 +61,8 @@
 .section-card {
   min-width: 0;
   padding: 22px 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -134,9 +134,9 @@
   appearance: none;
   height: 42px;
   padding: 0 36px 0 14px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 13px;
@@ -179,7 +179,7 @@
   display: block;
   width: 20px;
   height: 20px;
-  border: 2.5px solid var(--border-soft);
+  border: 2.5px solid var(--border-default);
   border-top-color: var(--brand-primary);
   border-radius: 50%;
   flex-shrink: 0;
@@ -237,7 +237,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 28px 32px;
-  background: linear-gradient(135deg, #0F2318 0%, #1A4D30 60%, #2D6A4F 100%);
+  background: linear-gradient(135deg, #0F2318 0%, #1A4D30 60%, var(--brand-primary) 100%);
   border-radius: var(--radius-lg);
   color: #fff;
   position: relative;
@@ -323,8 +323,8 @@
 .metric-card {
   min-width: 0;
   padding: 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -403,8 +403,8 @@
 .forecast-day {
   min-width: 0;
   padding: 16px 12px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
   border-radius: 13px;
   display: flex;
   flex-direction: column;
@@ -430,7 +430,7 @@
 .forecast-icon {
   width: 32px;
   height: 32px;
-  color: var(--brand-accent);
+  color: var(--brand-primary);
 }
 
 .forecast-icon svg {
@@ -514,7 +514,7 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .alert-warning .alert-icon {
@@ -529,7 +529,7 @@
 
 .alert-info .alert-icon,
 .alert-ok .alert-icon {
-  background: var(--brand-pale);
+  background: var(--brand-soft);
   color: var(--brand-primary);
 }
 
@@ -565,7 +565,7 @@
    ===================================================== */
 :host-context([data-theme='dark']) .form-field select {
   background-color: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
   color: var(--text-primary);
 }
 
@@ -658,4 +658,97 @@
   .weather-page { animation: none; }
   .forecast-day { transition: none; }
   .loading-spinner { animation: none; border-top-color: var(--brand-primary); }
+}
+
+/* =====================================================
+   Figma v3 — 24h Temperature Line Chart container
+   ===================================================== */
+.weather-chart-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.weather-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.weather-chart-title {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.weather-chart-canvas {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+/* =====================================================
+   Figma v3 — Colored Alert Cards (Météo page)
+   ===================================================== */
+.weather-alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.weather-alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+}
+
+.weather-alert-card.alert-danger {
+  background: var(--status-danger-bg);
+  border-color: rgba(214,69,69,0.2);
+  color: var(--status-danger);
+}
+
+.weather-alert-card.alert-warning {
+  background: var(--status-warning-bg);
+  border-color: rgba(201,133,14,0.2);
+  color: var(--status-warning);
+}
+
+.weather-alert-card.alert-info {
+  background: var(--status-info-bg);
+  border-color: rgba(30,136,229,0.2);
+  color: var(--status-info);
+}
+
+.weather-alert-card.alert-success {
+  background: var(--status-success-bg);
+  border-color: rgba(46,158,91,0.2);
+  color: var(--status-success);
+}
+
+.weather-alert-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.weather-alert-body { flex: 1; min-width: 0; }
+
+.weather-alert-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.weather-alert-desc {
+  font-size: var(--text-caption);
+  opacity: 0.8;
+  line-height: 1.5;
 }

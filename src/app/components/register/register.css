@@ -14,7 +14,7 @@
 .auth-shell {
   display: flex;
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-canvas);
   color: var(--text-primary);
 }
 
@@ -143,9 +143,9 @@
 
 .theme-pill {
   padding: 7px 14px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 999px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 12px;
@@ -181,7 +181,7 @@
 }
 
 .lang-pill.active {
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
@@ -255,9 +255,9 @@
 .form-group input {
   height: 42px;
   padding: 0 14px;
-  border: 1.5px solid var(--border-soft);
+  border: 1.5px solid var(--border-default);
   border-radius: 10px;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 14px;
@@ -365,7 +365,7 @@
    ===================================================== */
 :host-context([data-theme='dark']) .form-group input {
   background: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
 }
 
 :host-context([data-theme='dark']) .auth-alert {

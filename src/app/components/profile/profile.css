@@ -9,7 +9,7 @@
 
 .profile-page {
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   animation: ns-fade-in 150ms ease both;
   padding: 28px 32px 80px;
@@ -63,8 +63,8 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   flex-wrap: wrap;
@@ -119,7 +119,7 @@
 .profile-role-badge {
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--brand-pale);
+  background: var(--brand-soft);
   color: var(--brand-primary);
   font-size: 11px;
   font-weight: 700;
@@ -153,7 +153,7 @@
   min-width: 100px;
   padding: 12px 16px;
   background: var(--bg-inset);
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-default);
   border-radius: 11px;
   display: flex;
   flex-direction: column;
@@ -186,8 +186,8 @@
   flex-direction: column;
   gap: 18px;
   padding: 24px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
@@ -208,9 +208,9 @@
 .field-group input {
   height: 42px;
   padding: 0 14px;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 14px;
@@ -232,7 +232,7 @@
 }
 
 .field-group input[readonly]:focus {
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
   box-shadow: none;
 }
 
@@ -247,7 +247,7 @@
    ===================================================== */
 .status-banner {
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
@@ -286,7 +286,7 @@
   align-items: center;
   padding: 11px 24px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--brand-primary);
   color: #fff;
   font-family: inherit;
@@ -315,7 +315,7 @@
    ===================================================== */
 :host-context([data-theme='dark']) .field-group input {
   background: var(--bg-inset);
-  border-color: var(--border-soft);
+  border-color: var(--border-default);
 }
 
 :host-context([data-theme='dark']) .field-group input[readonly] {
